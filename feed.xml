@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>cowmc 博客</title>
+<link>https://www.cowmc.net/blog</link>
+<description>cowmc 的项目笔记与踩坑记录</description>
+<language>zh-cn</language>
+<lastBuildDate>Sat, 31 Oct 2026 10:00:00 +0800</lastBuildDate>
+<item>
+<title>把中转站改成个人站</title>
+<link>https://www.cowmc.net/blog/personal-site</link>
+<guid>https://www.cowmc.net/blog/personal-site</guid>
+<pubDate>Sat, 31 Oct 2026 10:00:00 +0800</pubDate>
+<description>加了作品与博客两块，线路仍然是主角。顺手记一下静态站的取舍与构建方式。</description>
+</item>
+<item>
+<title>881 个技能，怎么塞进一条工作流</title>
+<link>https://www.cowmc.net/blog/pentest-bundle</link>
+<guid>https://www.cowmc.net/blog/pentest-bundle</guid>
+<pubDate>Sat, 24 Oct 2026 10:00:00 +0800</pubDate>
+<description>Pentest Bundle v10.5.1 的架构笔记：技能库、Agent 并行、断点续传、WSTG 知识库与决策树。</description>
+</item>
+<item>
+<title>给 Zero 2W 的 Kali 换一个能用的 Boot 分区</title>
+<link>https://www.cowmc.net/blog/kali-pi-zero2w</link>
+<guid>https://www.cowmc.net/blog/kali-pi-zero2w</guid>
+<pubDate>Sun, 18 Oct 2026 10:00:00 +0800</pubDate>
+<description>从「开机没 IP」到「SSH 直接登录」的完整排查。</description>
+</item>
+</channel>
+</rss>

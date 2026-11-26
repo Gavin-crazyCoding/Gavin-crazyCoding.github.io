@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把中转站改成个人站 · cowmc</title>
+<meta name="description" content="一个只卖 API 的站点，浪费了一个域名、一套设计，还有一台一直开着的服务器。">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141c" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.cowmc.net/blog/personal-site">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="cowmc">
+<meta property="og:title" content="把中转站改成个人站 · cowmc">
+<meta property="og:description" content="一个只卖 API 的站点，浪费了一个域名、一套设计，还有一台一直开着的服务器。">
+<meta property="og:url" content="https://www.cowmc.net/blog/personal-site">
+<meta property="og:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="把中转站改成个人站 · cowmc">
+<meta name="twitter:description" content="一个只卖 API 的站点，浪费了一个域名、一套设计，还有一台一直开着的服务器。">
+<meta name="twitter:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+
+<link rel="stylesheet" href="/assets/style.8461ec23bc.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "把中转站改成个人站", "datePublished": "2026-10-31", "author": {"@type": "Person", "name": "Gavin"}, "publisher": {"@type": "Organization", "name": "cowmc"}, "mainEntityOfPage": "https://www.cowmc.net/blog/personal-site"}</script>
+<link rel="alternate" type="application/rss+xml" title="cowmc 博客 RSS" href="/feed.xml">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/"><span class="logo">C</span> cowmc</a>
+    <div class="topbar-actions">
+      <button class="login-btn" id="authBtn" type="button" aria-haspopup="dialog">登录</button>
+      <button class="hamburger" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="t">导航</span>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭菜单">&times;</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="/" data-nav><span class="idx">01</span>首页</a>
+    <a href="/services" data-nav><span class="idx">02</span>AI 中转</a>
+    <a href="/demo" data-nav><span class="idx">03</span>在线体验</a>
+    <a href="/claude" data-nav><span class="idx">04</span>Claude Code</a>
+    <a href="/mc" data-nav><span class="idx">05</span>MC 服务器</a>
+    <a href="/quota" data-nav><span class="idx">06</span>额度展示</a>
+    <a href="/config" data-nav><span class="idx">07</span>接入配置</a>
+    <a href="/projects" data-nav><span class="idx">08</span>其他作品</a>
+    <a href="/blog" data-nav><span class="idx">09</span>博客</a>
+    <a href="/more" data-nav><span class="idx">10</span>其他入口</a>
+  </nav>
+  <div class="drawer-foot">
+    <span class="t">快捷入口</span>
+    <div class="drawer-gated" data-gate="admin" data-render="drawer">
+      <span class="locked-item">Clash 控制台 · 登录后可见</span>
+      <span class="locked-item">樱花隧道面板 · 登录后可见</span>
+    </div>
+  </div>
+</aside>
+
+<header class="post-head">
+  <div class="wrap article-wrap">
+    <p class="breadcrumb"><a href="/">首页</a><span class="sep">/</span><a href="/blog">博客</a><span class="sep">/</span>建站</p>
+    <h1>把中转站改成个人站</h1>
+    <p class="dek">一个只卖 API 的站点，浪费了一个域名、一套设计，还有一台一直开着的服务器。</p>
+    <div class="post-meta">
+      <span>2026-10-31</span><span class="sep">·</span><span>建站</span><span class="sep">·</span><span>约 5 分钟</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap article-wrap">
+  <article class="prose">
+
+<p>这个站原来只有一个身份：AI 中转站的落地页。八个页面，从线路对比到接入配置，全都在解释同一件事——怎么用我的 API。</p>
+<p>它确实把该说的事说清楚了。但域名只有一个，服务器一直开着，手上还有些别的东西，全塞进八个线路页面里也不合适。于是加了两块：作品与博客。</p>
+
+<h2>主线没有变</h2>
+<p>首页第一屏还是「一个 Key，打通全部主流大模型」，接着是会员站实景、接入流程、适用场景。线路仍然是这个站的主角，作品和文章放在后面——访客要是来用 API 的，不该被我的项目笔记挡路。</p>
+<p>变化只在导航和页面数量：新增「其他作品」与「博客」两个入口，原来的八个页面一个没少，顺序上还往前排了。</p>
+
+<h2>作品只是顺带</h2>
+<p>作品页放了一个闭源付费工具（Pentest Bundle）和一个开源仓库（树莓派 Kali 的 Boot 分区修复）。更早的练手项目没有搬上来——自己回头看都觉得拿不出手的东西，没必要占版面。</p>
+
+<h2>为什么博客是静态的</h2>
+<p>博客可以很轻松地套一个 WordPress 或者 Hexo，但我选了最笨的办法：每篇文章就是一个 HTML 文件，写进目录，构建一次，全站生效。</p>
+<p>原因有三个。第一，没有数据库就没有后台可打，站点被扫的成本直接降到只剩静态文件。第二，nginx 直接吐文件，首字节时间稳定，不需要 PHP 或 Node 常驻。第三，内容和代码在同一个目录里，改版时不用担心主题把排版吃掉。</p>
+<p>代价是写作体验一般。没有后台编辑器，没有草稿箱，改一个错别字要重新构建、重新上传。但一年写不了几十篇，这个代价可以接受。</p>
+
+<h2>设计上没有推倒重来</h2>
+<p>上一版刚按参考站的设计系统重做过：oklch 色彩空间、24px 圆角卡片、Geist 字体自托管、亮暗双主题。这次只是在这套令牌上加了几个组件——文章排版、作品卡、价格卡、时间线——没有引入新的颜色，也没有换字体。</p>
+<p>一致性比新鲜感重要。读者从首页点到文章，不应该有「换了一个网站」的感觉。</p>
+
+<h2>接下来</h2>
+<ul>
+  <li>给博客加 RSS 和按标签归档，现在只有时间线。</li>
+  <li>把 Pentest Bundle 的文档搬一部分上来，购买前能先看清它到底怎么工作。</li>
+  <li>补几篇真正踩过坑的长文，而不是项目简介的扩写。</li>
+</ul>
+<p>站点先服务好来用 API 的人，剩下的慢慢补。</p>
+
+  </article>
+  <div class="post-foot">
+    <div class="post-tags"><span class="chip">静态站</span><span class="chip">设计系统</span><span class="chip">nginx</span></div>
+    <a class="sec-more" href="/blog">← 返回博客</a>
+  </div>
+  <nav class="post-nav">
+    <a href="/blog/pentest-bundle"><span class="k">上一篇</span>881 个技能，怎么塞进一条工作流</a>
+    <a class="next" href="/blog"><span class="k">下一篇</span>回到博客列表</a>
+  </nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="/">首页</a>
+      <a href="/services">AI 中转</a>
+      <a href="/demo">在线体验</a>
+      <a href="/claude">Claude Code</a>
+      <a href="/mc">MC 服务器</a>
+      <a href="/quota">额度展示</a>
+      <a href="/config">接入配置</a>
+      <a href="/projects">其他作品</a>
+      <a href="/blog">博客</a>
+      <a href="/more">其他入口</a>
+    </div>
+    <p class="foot-contact"><span data-contact-label>写封信来</span> · <a href="mailto:vibecoder@cowmc.net" title="写信给 cowmc">vibecoder@cowmc.net</a></p>
+    <p>© 2026 cowmc.net · AI 聚合中转服务</p>
+  </div>
+</footer>
+
+<script src="/assets/app.dde0e2a736.js"></script>
+</body>
+</html>

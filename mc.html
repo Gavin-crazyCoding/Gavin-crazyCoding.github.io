@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MC 服务器 · 牛之欢乐 · cowmc</title>
+<meta name="description" content="cowmc MC 服务器（中转站独有特色）：CowJoyFactory 牛之欢乐小游戏服务器，mc.cowmc.net，Minecraft Java 版，支持 1.8 – 26.2，实时状态与加入步骤。">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141c" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.cowmc.net/mc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cowmc">
+<meta property="og:title" content="MC 服务器 · 牛之欢乐 · cowmc">
+<meta property="og:description" content="cowmc MC 服务器（中转站独有特色）：CowJoyFactory 牛之欢乐小游戏服务器，mc.cowmc.net，Minecraft Java 版，支持 1.8 – 26.2，实时状态与加入步骤。">
+<meta property="og:url" content="https://www.cowmc.net/mc">
+<meta property="og:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MC 服务器 · 牛之欢乐 · cowmc">
+<meta name="twitter:description" content="cowmc MC 服务器（中转站独有特色）：CowJoyFactory 牛之欢乐小游戏服务器，mc.cowmc.net，Minecraft Java 版，支持 1.8 – 26.2，实时状态与加入步骤。">
+<meta name="twitter:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+
+<link rel="stylesheet" href="/assets/style.8461ec23bc.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/"><span class="logo">C</span> cowmc</a>
+    <div class="topbar-actions">
+      <button class="login-btn" id="authBtn" type="button" aria-haspopup="dialog">登录</button>
+      <button class="hamburger" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="t">导航</span>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭菜单">&times;</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="/" data-nav><span class="idx">01</span>首页</a>
+    <a href="/services" data-nav><span class="idx">02</span>AI 中转</a>
+    <a href="/demo" data-nav><span class="idx">03</span>在线体验</a>
+    <a href="/claude" data-nav><span class="idx">04</span>Claude Code</a>
+    <a href="/mc" data-nav><span class="idx">05</span>MC 服务器</a>
+    <a href="/quota" data-nav><span class="idx">06</span>额度展示</a>
+    <a href="/config" data-nav><span class="idx">07</span>接入配置</a>
+    <a href="/projects" data-nav><span class="idx">08</span>其他作品</a>
+    <a href="/blog" data-nav><span class="idx">09</span>博客</a>
+    <a href="/more" data-nav><span class="idx">10</span>其他入口</a>
+  </nav>
+  <div class="drawer-foot">
+    <span class="t">快捷入口</span>
+    <div class="drawer-gated" data-gate="admin" data-render="drawer">
+      <span class="locked-item">Clash 控制台 · 登录后可见</span>
+      <span class="locked-item">樱花隧道面板 · 登录后可见</span>
+    </div>
+  </div>
+</aside>
+
+<header class="hero page">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="/">首页</a><span class="sep">/</span>MC 服务器</p>
+    <h1>MC 服务器 · 牛之欢乐</h1>
+    <p class="sub">CowJoyFactory · 牛之欢乐 —— Minecraft Java 版小游戏服务器。AI 中转之外的一处休闲角落：同一品牌，同一套基础设施，API 调罢，欢迎进来放松一局。</p>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+
+    <div class="card">
+      <div class="card-head"><h3>mc.cowmc.net</h3><div class="tags"><span class="tag tag-green">Minecraft</span><span class="tag tag-blue">Java 版</span></div></div>
+      <p>服务器地址。端口无需填写，SRV 记录已配置，自动解析。</p>
+      <div class="endpoint">
+        <code>mc.cowmc.net</code>
+        <button class="copy" type="button" data-copy="mc.cowmc.net">复制</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>服务器状态</h3><span class="status-pill loading" id="mcStatusPill"><span class="dot"></span>查询中…</span></div>
+      <div class="status-main">
+        <img class="mc-icon" id="mcIcon" alt="服务器图标" hidden>
+        <div class="status-rows">
+          <div class="srow"><span class="k">在线玩家</span><span class="v" id="mcPlayers">—</span></div>
+          <div class="srow"><span class="k">支持版本</span><span class="v" id="mcVersion">—</span></div>
+          <div class="srow"><span class="k">服务器</span><span class="v" id="mcName">—</span></div>
+        </div>
+      </div>
+      <p class="status-foot">每 60 秒自动刷新 · 数据直接来自服务器本身</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>此处特色</h2>
+  <p class="lead">多数中转站止于 API 调用——cowmc 索性把 MC 服务器也搬了上来，权当品牌下的一块休闲角落。</p>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-head"><h3>独一份的组合</h3><span class="tag tag-green">特色</span></div>
+      <p>同类 AI 中转站几乎都只做接口转发；在 cowmc，同一个品牌下还运营着一台「牛之欢乐」小游戏服务器。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>品牌同源</h3><span class="tag tag-blue">基础设施</span></div>
+      <p>与 AI 中转共用 cowmc.net 域名与同一套基础设施，入口统一、长期维护，连服务器名字都带着 cow。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>随手可玩</h3><span class="tag tag-amber">放松</span></div>
+      <p>调完 API、写完代码，直接切换到 mc.cowmc.net，跟奶牛们玩一局小游戏。</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>加入步骤</h2>
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>启动客户端</h4>
+        <p>打开 Minecraft Java 版客户端（服务器支持 1.8 – 26.2 的广泛版本区间，保持客户端较新即可）。</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>添加服务器</h4>
+        <p>进入「多人游戏」→ 点击「添加服务器」。</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>填写地址并加入</h4>
+        <p>服务器地址填入 <code>mc.cowmc.net</code>，端口留空（SRV 自动解析），点击「完成」后双击进入。</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>服务器信息</h2>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-head"><h3>小游戏服务器</h3><span class="tag tag-green">玩法</span></div>
+      <p>国际版 Java 版小游戏服务器，最多支持 500 名玩家同时在线的网络架构。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>版本区间 1.8 – 26.2</h3><span class="tag tag-blue">兼容广</span></div>
+      <p>从经典版本到最新版本都支持，主流客户端基本可以直接加入。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>地址稳定</h3><span class="tag tag-amber">免端口</span></div>
+      <p>使用域名 mc.cowmc.net 加入，SRV 已配置，后端调整无需修改客户端配置。</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>常见问题</h2>
+  <div class="acc">
+    <details>
+      <summary>无法连接 / 连接超时怎么办？</summary>
+      <div class="acc-body">
+        <p>依次检查：本机网络是否正常；客户端版本是否过新或过旧；稍后重试（服务器维护或重启期间可能短暂无法连接）。</p>
+      </div>
+    </details>
+    <details>
+      <summary>需要填写端口吗？</summary>
+      <div class="acc-body">
+        <p>不需要。SRV 记录已配置，地址只填 <code>mc.cowmc.net</code>，端口留空即可。</p>
+      </div>
+    </details>
+    <details>
+      <summary>我的客户端版本能进吗？</summary>
+      <div class="acc-body">
+        <p>服务器支持 1.8 – 26.2 的广泛版本区间，主流版本基本都可以直接加入；若提示版本不兼容，更换游戏版本后重试。</p>
+      </div>
+    </details>
+    <details>
+      <summary>手机版 / 基岩版能进吗？</summary>
+      <div class="acc-body">
+        <p>当前入口为 Java 版服务器，请使用 Minecraft Java 版客户端加入。</p>
+      </div>
+    </details>
+    <details>
+      <summary>页面上的「在线玩家」是怎么来的？</summary>
+      <div class="acc-body">
+        <p>页面定时查询服务器状态，数据直接来自服务器本身；查询失败时会显示「暂时离线」，不影响正常加入游戏。</p>
+      </div>
+    </details>
+  </div>
+  <p class="note">维护或重启之时，或许短暂连不上，稍后再试便是。</p>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="/">首页</a>
+      <a href="/services">AI 中转</a>
+      <a href="/demo">在线体验</a>
+      <a href="/claude">Claude Code</a>
+      <a href="/mc">MC 服务器</a>
+      <a href="/quota">额度展示</a>
+      <a href="/config">接入配置</a>
+      <a href="/projects">其他作品</a>
+      <a href="/blog">博客</a>
+      <a href="/more">其他入口</a>
+    </div>
+    <p class="foot-contact"><span data-contact-label>写封信来</span> · <a href="mailto:vibecoder@cowmc.net" title="写信给 cowmc">vibecoder@cowmc.net</a></p>
+    <p>© 2026 cowmc.net · AI 聚合中转服务 · <a href="#" data-gal-open title="藏着一个模式">旮旯</a></p>
+    <p class="foot-icp"><a href="https://icp.h-acker.cc/?keyword=20267891" target="_blank" rel="noopener">HackICP备20267891号</a></p>
+  </div>
+</footer>
+
+<script src="/assets/app.dde0e2a736.js"></script>
+</body>
+</html>

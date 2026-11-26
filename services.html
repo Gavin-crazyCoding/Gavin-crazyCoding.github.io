@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>服务入口 · cowmc</title>
+<meta name="description" content="cowmc 服务入口：pro.cowmc.net 一站提供免费体验与会员使用，注册领 64 位密钥、1 亿 Token 余额全体共享；另有 ICP 备案批量查询 icp.cowmc.net，全部兼容 OpenAI 与 Anthropic 接口。">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141c" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.cowmc.net/services">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cowmc">
+<meta property="og:title" content="服务入口 · cowmc">
+<meta property="og:description" content="cowmc 服务入口：pro.cowmc.net 一站提供免费体验与会员使用，注册领 64 位密钥、1 亿 Token 余额全体共享；另有 ICP 备案批量查询。">
+<meta property="og:url" content="https://www.cowmc.net/services">
+<meta property="og:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="服务入口 · cowmc">
+<meta name="twitter:description" content="cowmc 服务入口：pro.cowmc.net 一站提供免费体验与会员使用，注册领 64 位密钥、1 亿 Token 余额全体共享；另有 ICP 备案批量查询。">
+<meta name="twitter:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+
+<link rel="stylesheet" href="/assets/style.8461ec23bc.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/"><span class="logo">C</span> cowmc</a>
+    <div class="topbar-actions">
+      <button class="login-btn" id="authBtn" type="button" aria-haspopup="dialog">登录</button>
+      <button class="hamburger" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="t">导航</span>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭菜单">&times;</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="/" data-nav><span class="idx">01</span>首页</a>
+    <a href="/services" data-nav><span class="idx">02</span>AI 中转</a>
+    <a href="/demo" data-nav><span class="idx">03</span>在线体验</a>
+    <a href="/claude" data-nav><span class="idx">04</span>Claude Code</a>
+    <a href="/mc" data-nav><span class="idx">05</span>MC 服务器</a>
+    <a href="/quota" data-nav><span class="idx">06</span>额度展示</a>
+    <a href="/config" data-nav><span class="idx">07</span>接入配置</a>
+    <a href="/projects" data-nav><span class="idx">08</span>其他作品</a>
+    <a href="/blog" data-nav><span class="idx">09</span>博客</a>
+    <a href="/more" data-nav><span class="idx">10</span>其他入口</a>
+  </nav>
+  <div class="drawer-foot">
+    <span class="t">快捷入口</span>
+    <div class="drawer-gated" data-gate="admin" data-render="drawer">
+      <span class="locked-item">Clash 控制台 · 登录后可见</span>
+      <span class="locked-item">樱花隧道面板 · 登录后可见</span>
+    </div>
+  </div>
+</aside>
+
+<header class="hero page">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="/">首页</a><span class="sep">/</span>服务入口</p>
+    <h1>服务入口</h1>
+    <p class="sub">一门之内，免费与会员并肩。<b>pro.cowmc.net</b> 注册即领 64 位密钥，<b data-stat="balance" data-stat-fallback="1">—</b> 亿 Token 余额由全体共享，<b data-stat="models" data-stat-fallback="416">—</b> 座模型、<b data-stat="providers" data-stat-fallback="43">—</b> 条来路自动择优——OpenAI 与 Anthropic 双协议，皆通。</p>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-head"><h3>pro.cowmc.net</h3><div class="tags"><span class="tag tag-blue">免费体验</span><span class="tag tag-purple">会员</span></div></div>
+      <p>统一站点：注册领 64 位密钥与 sk-cp 调用子密钥，免费体验与会员使用共用一站，全体用户共享 1 亿 Token 余额。兼容 OpenAI 与 Anthropic 接口。</p>
+      <div class="endpoint">
+        <code>https://pro.cowmc.net/v1</code>
+        <button class="copy" type="button" data-copy="https://pro.cowmc.net/v1">复制</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>ai.cowmc.net</h3><span class="tag tag-purple">会员站</span></div>
+      <p>会员站点，兼容 OpenAI 与 Anthropic 接口，适合高频调用与团队使用。免费体验与通用场景推荐直接用上面的 pro.cowmc.net。</p>
+      <div class="endpoint">
+        <code>https://ai.cowmc.net/v1</code>
+        <button class="copy" type="button" data-copy="https://ai.cowmc.net/v1">复制</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>icp.cowmc.net</h3><span class="tag tag-green">配套工具</span></div>
+      <p>ICP 备案批量查询：网页或 API / MCP 两种方式，按主体或备案号查询、批量导出，与 AI 中转相互独立。</p>
+      <div class="endpoint">
+        <code>https://icp.cowmc.net</code>
+        <button class="copy" type="button" data-copy="https://icp.cowmc.net">复制</button>
+      </div>
+    </div>
+
+  </div>
+  <p class="note">昔日分散的 free 公共线路与电信 / 移动 / 联通三线，已尽数归入 pro.cowmc.net。一门既入，不必再辨来路。</p>
+</section>
+
+
+<section class="wrap">
+  <h2>三步开始</h2>
+  <p class="lead">从领密钥到第一个回答，不过三步。</p>
+  <div class="pipe-steps">
+    <div class="pstep"><span class="pstep-num">1</span><div><h3>领一枚密钥</h3><p>打开 pro.cowmc.net 注册，即领 64 位密钥与 sk-cp 调用子密钥，1 亿 Token 与你共享。</p></div></div>
+    <div class="pstep"><span class="pstep-num">2</span><div><h3>择一条模型</h3><p>可直呼 <code>gpt-6-astra</code> 之名，也可交给 <code>auto</code>，让路由在 <b data-stat="providers" data-stat-fallback="43">—</b> 条来路间替你择优。</p></div></div>
+    <div class="pstep"><span class="pstep-num">3</span><div><h3>接入，或先聊</h3><p>改一处 Base URL，便可用 SDK / Claude Code 调用；懒得配置，就到「在线体验」坐下便聊。</p></div></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>站点对比</h2>
+  <p class="lead">三处各司其职，按需取用即可。</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>站点</th><th>适用用户</th><th>接口兼容</th><th>特点</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>pro.cowmc.net</td><td>所有用户（免费 + 会员）</td><td>OpenAI + Anthropic</td><td>一站统一，注册领 64 位密钥，<b data-stat="balance" data-stat-fallback="1">—</b> 亿余额共享，<b data-stat="models" data-stat-fallback="416">—</b> 模型</td></tr>
+        <tr><td>ai.cowmc.net</td><td>会员</td><td>OpenAI + Anthropic</td><td>会员站点，适合高频调用与团队使用</td></tr>
+        <tr><td>icp.cowmc.net</td><td>所有用户</td><td>Web + REST API + MCP</td><td>ICP 备案批量查询，与 AI 中转相互独立</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<section class="wrap">
+  <h2>眼见为实</h2>
+  <p class="lead">pro.cowmc.net 界面实景：模型目录、用量分析与路由策略一屏尽览，注册便可亲自翻看。</p>
+  <figure class="shot shot-main">
+    <div class="shot-frame">
+      <img src="/assets/img/preview-models.png" alt="pro.cowmc.net 站点模型目录界面截图" width="1440" height="900" loading="lazy" data-lightbox>
+    </div>
+    <figcaption>模型目录 · <b data-stat="models" data-stat-fallback="416">—</b> 座模型，依可靠性、速度、智能三维评分，次第登场</figcaption>
+  </figure>
+</section>
+
+<section class="wrap">
+  <h2>常见问题</h2>
+  <div class="acc">
+    <details>
+      <summary>免费与会员，还要分开选线路吗？</summary>
+      <div class="acc-body">
+        <p>不用。pro.cowmc.net 一站同时提供免费体验与会员使用，全体注册用户共享 1 亿 Token 余额池。原先独立的 free 公共线路与电信 / 移动 / 联通运营商线路已移除并并入此站。</p>
+        <p>Claude Code 等 Anthropic 协议工具直接走 pro.cowmc.net（Base URL 不带 /v1），配置见「Claude Code 接入」板块。</p>
+      </div>
+    </details>
+    <details>
+      <summary>API Key 从哪里获取？</summary>
+      <div class="acc-body">
+        <p>打开 pro.cowmc.net 注册即领 64 位十六进制密钥（用于登录），登录后生成 <code>sk-cp-</code> 开头的调用子密钥用于 API 请求。一个账号可生成多个子密钥供团队分发。</p>
+      </div>
+    </details>
+    <details>
+      <summary>支持哪些模型？</summary>
+      <div class="acc-body">
+        <p>聚合多家主流大模型，具体可用列表可通过 OpenAI 兼容接口 <code>GET /v1/models</code> 查询（需携带 API Key）。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="/">首页</a>
+      <a href="/services">AI 中转</a>
+      <a href="/demo">在线体验</a>
+      <a href="/claude">Claude Code</a>
+      <a href="/mc">MC 服务器</a>
+      <a href="/quota">额度展示</a>
+      <a href="/config">接入配置</a>
+      <a href="/projects">其他作品</a>
+      <a href="/blog">博客</a>
+      <a href="/more">其他入口</a>
+    </div>
+    <p class="foot-contact"><span data-contact-label>写封信来</span> · <a href="mailto:vibecoder@cowmc.net" title="写信给 cowmc">vibecoder@cowmc.net</a></p>
+    <p>© 2026 cowmc.net · AI 聚合中转服务 · <a href="#" data-gal-open title="藏着一个模式">旮旯</a></p>
+    <p class="foot-icp"><a href="https://icp.h-acker.cc/?keyword=20267891" target="_blank" rel="noopener">HackICP备20267891号</a></p>
+  </div>
+</footer>
+
+<script>window.__cowmcStatSnapshot={"balance":100000000,"models":525,"providers":37,"routes":525,"updatedAt":"2026-11-26 14:27 · GitHub Pages 镜像采集","source":"本地快照"};</script>
+<script src="/assets/app.dde0e2a736.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>其他入口 · cowmc</title>
+<meta name="description" content="cowmc 其他入口：ICP 备案批量查询（网页 / API / MCP），以及 Clash 控制台、樱花隧道管理面板与运维 SSH 隧道。">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141c" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.cowmc.net/more">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cowmc">
+<meta property="og:title" content="其他入口 · cowmc">
+<meta property="og:description" content="cowmc 其他入口：ICP 备案批量查询（网页 / API / MCP），以及 Clash 控制台、樱花隧道管理面板与运维 SSH 隧道。">
+<meta property="og:url" content="https://www.cowmc.net/more">
+<meta property="og:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="其他入口 · cowmc">
+<meta name="twitter:description" content="cowmc 其他入口：ICP 备案批量查询（网页 / API / MCP），以及 Clash 控制台、樱花隧道管理面板与运维 SSH 隧道。">
+<meta name="twitter:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+
+<link rel="stylesheet" href="/assets/style.8461ec23bc.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/"><span class="logo">C</span> cowmc</a>
+    <div class="topbar-actions">
+      <button class="login-btn" id="authBtn" type="button" aria-haspopup="dialog">登录</button>
+      <button class="hamburger" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="t">导航</span>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭菜单">&times;</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="/" data-nav><span class="idx">01</span>首页</a>
+    <a href="/services" data-nav><span class="idx">02</span>AI 中转</a>
+    <a href="/demo" data-nav><span class="idx">03</span>在线体验</a>
+    <a href="/claude" data-nav><span class="idx">04</span>Claude Code</a>
+    <a href="/mc" data-nav><span class="idx">05</span>MC 服务器</a>
+    <a href="/quota" data-nav><span class="idx">06</span>额度展示</a>
+    <a href="/config" data-nav><span class="idx">07</span>接入配置</a>
+    <a href="/projects" data-nav><span class="idx">08</span>其他作品</a>
+    <a href="/blog" data-nav><span class="idx">09</span>博客</a>
+    <a href="/more" data-nav><span class="idx">10</span>其他入口</a>
+  </nav>
+  <div class="drawer-foot">
+    <span class="t">快捷入口</span>
+    <div class="drawer-gated" data-gate="admin" data-render="drawer">
+      <span class="locked-item">Clash 控制台 · 登录后可见</span>
+      <span class="locked-item">樱花隧道面板 · 登录后可见</span>
+    </div>
+  </div>
+</aside>
+
+<header class="hero page">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="/">首页</a><span class="sep">/</span>其他入口</p>
+    <h1>其他入口</h1>
+    <p class="sub">ICP 备案查询等公开工具，与需登录的运维入口并列于此，各走各路，与 AI 中转互不相扰。</p>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-head"><h3>ICP 备案批量查询</h3><span class="tag tag-green">公开工具</span></div>
+      <p>icp.cowmc.net：通过网页或 API / MCP 批量查询 ICP 备案，无需登录即可使用。</p>
+      <div class="endpoint">
+        <code>https://icp.cowmc.net</code>
+        <button class="copy" type="button" data-copy="https://icp.cowmc.net">复制</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>给我们写信</h3><span class="tag tag-blue">联系邮箱</span></div>
+      <p>不论建议、反馈，还是只想打声招呼，都寄到这里。信箱常开，来者不拒。</p>
+      <div class="endpoint">
+        <code>vibecoder@cowmc.net</code>
+        <button class="copy" type="button" data-copy="vibecoder@cowmc.net">复制</button>
+      </div>
+      <p style="margin:14px 0 0"><a class="btn" href="mailto:vibecoder@cowmc.net">写一封邮件</a></p>
+    </div>
+
+    <div class="card" data-gate="admin" data-render="link" data-item="clash">
+      <div class="card-head"><h3>Clash 控制台</h3><span class="tag tag-amber">控制面板</span></div>
+      <p>Clash 控制面板，用于控制是否启动国外路由中转；打开后需鉴权登录。</p>
+      <div class="gated-slot">
+        <div class="gated-lock"><span class="g-ico">🔒</span><span class="g-text">管理员专属 · 需管理员登录</span><button class="g-btn" type="button">登录查看</button></div>
+      </div>
+    </div>
+
+    <div class="card" data-gate="admin" data-render="link" data-item="frpc">
+      <div class="card-head"><h3>樱花隧道面板</h3><span class="tag tag-blue">隧道面板</span></div>
+      <p>樱花隧道管理面板。</p>
+      <div class="gated-slot">
+        <div class="gated-lock"><span class="g-ico">🔒</span><span class="g-text">管理员专属 · 需管理员登录</span><button class="g-btn" type="button">登录查看</button></div>
+      </div>
+    </div>
+
+    <div class="card" data-gate="admin" data-render="endpoint" data-item="ssh">
+      <div class="card-head"><h3>服务器 SSH 隧道</h3><span class="tag tag-purple">SSH</span></div>
+      <p>服务器 SSH 隧道（运维使用）。</p>
+      <div class="gated-slot">
+        <div class="gated-lock"><span class="g-ico">🔒</span><span class="g-text">管理员专属 · 需管理员登录</span><button class="g-btn" type="button">登录查看</button></div>
+      </div>
+    </div>
+
+  </div>
+  <p class="note">备案查询对所有来客敞开；控制面板与 SSH 入口，则只待管理员登录后开启。</p>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="/">首页</a>
+      <a href="/services">AI 中转</a>
+      <a href="/demo">在线体验</a>
+      <a href="/claude">Claude Code</a>
+      <a href="/mc">MC 服务器</a>
+      <a href="/quota">额度展示</a>
+      <a href="/config">接入配置</a>
+      <a href="/projects">其他作品</a>
+      <a href="/blog">博客</a>
+      <a href="/more">其他入口</a>
+    </div>
+    <p class="foot-contact"><span data-contact-label>写封信来</span> · <a href="mailto:vibecoder@cowmc.net" title="写信给 cowmc">vibecoder@cowmc.net</a></p>
+    <p>© 2026 cowmc.net · AI 聚合中转服务 · <a href="#" data-gal-open title="藏着一个模式">旮旯</a></p>
+    <p class="foot-icp"><a href="https://icp.h-acker.cc/?keyword=20267891" target="_blank" rel="noopener">HackICP备20267891号</a></p>
+  </div>
+</footer>
+
+<script src="/assets/app.dde0e2a736.js"></script>
+</body>
+</html>

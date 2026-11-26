@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图像生成额度 · 额度展示 · cowmc</title>
+<meta name="description" content="cowmc 图像生成模型清单：FLUX.1 / FLUX.2、Stable Diffusion XL、Lucid Origin、Phoenix 等 9 个模型，兼容 OpenAI 图像生成协议。">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141c" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.cowmc.net/quota/image">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cowmc">
+<meta property="og:title" content="图像生成额度 · 额度展示 · cowmc">
+<meta property="og:description" content="cowmc 图像生成模型清单：FLUX.1 / FLUX.2、Stable Diffusion XL、Lucid Origin、Phoenix 等 9 个模型，兼容 OpenAI 图像生成协议。">
+<meta property="og:url" content="https://www.cowmc.net/quota/image">
+<meta property="og:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="图像生成额度 · 额度展示 · cowmc">
+<meta name="twitter:description" content="cowmc 图像生成模型清单：FLUX.1 / FLUX.2、Stable Diffusion XL、Lucid Origin、Phoenix 等 9 个模型，兼容 OpenAI 图像生成协议。">
+<meta name="twitter:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+
+<link rel="stylesheet" href="/assets/style.8461ec23bc.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/"><span class="logo">C</span> cowmc</a>
+    <div class="topbar-actions">
+      <button class="login-btn" id="authBtn" type="button" aria-haspopup="dialog">登录</button>
+      <button class="hamburger" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="t">导航</span>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭菜单">&times;</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="/" data-nav><span class="idx">01</span>首页</a>
+    <a href="/services" data-nav><span class="idx">02</span>AI 中转</a>
+    <a href="/demo" data-nav><span class="idx">03</span>在线体验</a>
+    <a href="/claude" data-nav><span class="idx">04</span>Claude Code</a>
+    <a href="/mc" data-nav><span class="idx">05</span>MC 服务器</a>
+    <a href="/quota" data-nav><span class="idx">06</span>额度展示</a>
+    <a href="/config" data-nav><span class="idx">07</span>接入配置</a>
+    <a href="/projects" data-nav><span class="idx">08</span>其他作品</a>
+    <a href="/blog" data-nav><span class="idx">09</span>博客</a>
+    <a href="/more" data-nav><span class="idx">10</span>其他入口</a>
+  </nav>
+  <div class="drawer-foot">
+    <span class="t">快捷入口</span>
+    <div class="drawer-gated" data-gate="admin" data-render="drawer">
+      <span class="locked-item">Clash 控制台 · 登录后可见</span>
+      <span class="locked-item">樱花隧道面板 · 登录后可见</span>
+    </div>
+  </div>
+</aside>
+
+<header class="hero page">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="/">首页</a><span class="sep">/</span><a href="/quota">额度展示</a><span class="sep">/</span>图像生成</p>
+    <h1>图像生成额度</h1>
+    <p class="sub">文本生成图像模型：FLUX.1 [schnell]、FLUX.2、Stable Diffusion XL、SDXL Lightning、Lucid Origin、Phoenix 1.0 等，实时同步自路由后台。</p>
+    
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="stats">
+    <div class="stat"><span class="num" data-quota-stat="imageModels">9</span><span class="lbl">图像生成模型</span></div>
+    <div class="stat"><span class="num" data-quota-stat="imageProviders">1</span><span class="lbl">覆盖供应商</span></div>
+  </div>
+  <p class="live-badge" data-quota data-quota-updated><span class="dot"></span>实时数据加载中…</p>
+  <nav class="qtabs"><a href="/quota/chat">对话模型</a><a href="/quota/embeddings">嵌入模型</a><a href="/quota/image" class="active">图像生成</a><a href="/quota/video">视频生成</a><a href="/quota/audio">语音模型</a><a href="/quota/fusion">融合路由</a></nav>
+  <div class="qsearch-box" data-quota-search="local" data-quota-search-scope="image">
+    <input class="qsearch" type="search" placeholder="在图像模型中搜索…" aria-label="页内搜索" autocomplete="off" spellcheck="false">
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>模型清单</h2>
+  <p class="lead">文本生成图像模型：FLUX 系列、Stable Diffusion XL、DreamShaper、Lucid Origin、Phoenix 等。</p>
+  <div class="qgrid" data-quota-list="image">
+<div class="qitem col"><span class="qhead"><span class="qdot" style="background:#F6821F"></span><span class="qname" title="FLUX.1 [schnell]">FLUX.1 [schnell]</span></span><span class="qsub" title="Cloudflare · 每天共享 10,000 Neurons">Cloudflare · 每天共享 10,000 Neurons</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#F6821F"></span><span class="qname" title="Stable Diffusion XL">Stable Diffusion XL</span></span><span class="qsub" title="Cloudflare · 每天共享 10,000 Neurons">Cloudflare · 每天共享 10,000 Neurons</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#F6821F"></span><span class="qname" title="FLUX.2 [Klein] 9B">FLUX.2 [Klein] 9B</span></span><span class="qsub" title="Cloudflare Workers AI · 免费分配 · 每天重置">Cloudflare Workers AI · 免费分配 · 每天重置</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#F6821F"></span><span class="qname" title="FLUX.2 [Klein] 4B">FLUX.2 [Klein] 4B</span></span><span class="qsub" title="Cloudflare Workers AI · 免费分配 · 每天重置">Cloudflare Workers AI · 免费分配 · 每天重置</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#F6821F"></span><span class="qname" title="SDXL Lightning">SDXL Lightning</span></span><span class="qsub" title="Cloudflare · 每天共享 10,000 Neurons">Cloudflare · 每天共享 10,000 Neurons</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#F6821F"></span><span class="qname" title="DreamShaper 8 LCM">DreamShaper 8 LCM</span></span><span class="qsub" title="Cloudflare · 每天共享 10,000 Neurons">Cloudflare · 每天共享 10,000 Neurons</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#F6821F"></span><span class="qname" title="FLUX.2 [dev]">FLUX.2 [dev]</span></span><span class="qsub" title="Cloudflare Workers AI · 免费分配 · 每天重置">Cloudflare Workers AI · 免费分配 · 每天重置</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#F6821F"></span><span class="qname" title="Lucid Origin">Lucid Origin</span></span><span class="qsub" title="Cloudflare Workers AI · 免费分配 · 每天重置">Cloudflare Workers AI · 免费分配 · 每天重置</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#F6821F"></span><span class="qname" title="Phoenix 1.0">Phoenix 1.0</span></span><span class="qsub" title="Cloudflare Workers AI · 免费分配 · 每天重置">Cloudflare Workers AI · 免费分配 · 每天重置</span></div>
+  </div>
+  <p class="note">额度数据实时同步自路由后台，仅供参详；实际可用模型与调度，仍以路由实时评分为准。OpenAI 与 Anthropic 双协议，各线路皆通。</p>
+</section>
+
+<section class="wrap">
+  <h2>接入方式</h2>
+  <p class="lead">经图像生成端点调用，兼容 OpenAI 图像生成协议。</p>
+  <div class="grid">
+    <div class="card">
+  <div class="card-head"><h3>调用端点</h3><span class="tag tag-blue">OpenAI 兼容</span></div>
+  <p>OpenAI 兼容图像生成端点。</p>
+  <div class="endpoint"><code>https://ai.cowmc.net/v1/images/generations</code><button class="copy" type="button" data-copy="https://ai.cowmc.net/v1/images/generations">复制</button></div>
+  
+</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="/">首页</a>
+      <a href="/services">AI 中转</a>
+      <a href="/demo">在线体验</a>
+      <a href="/claude">Claude Code</a>
+      <a href="/mc">MC 服务器</a>
+      <a href="/quota">额度展示</a>
+      <a href="/config">接入配置</a>
+      <a href="/projects">其他作品</a>
+      <a href="/blog">博客</a>
+      <a href="/more">其他入口</a>
+    </div>
+    <p class="foot-contact"><span data-contact-label>写封信来</span> · <a href="mailto:vibecoder@cowmc.net" title="写信给 cowmc">vibecoder@cowmc.net</a></p>
+    <p>© 2026 cowmc.net · AI 聚合中转服务</p>
+  </div>
+</footer>
+
+<script src="/assets/app.dde0e2a736.js"></script>
+</body>
+</html>

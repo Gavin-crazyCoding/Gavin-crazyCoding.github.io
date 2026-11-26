@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 接入 · cowmc</title>
+<meta name="description" content="Claude Code 等 Anthropic 协议工具接入 cowmc：通过 pro.cowmc.net 的 Anthropic 兼容端点，注册领 64 位密钥即可使用，附完整配置步骤与排查指南。">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141c" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.cowmc.net/claude">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cowmc">
+<meta property="og:title" content="Claude Code 接入 · cowmc">
+<meta property="og:description" content="Claude Code 等 Anthropic 协议工具接入 cowmc：通过 pro.cowmc.net 的 Anthropic 兼容端点，注册领 64 位密钥即可使用。">
+<meta property="og:url" content="https://www.cowmc.net/claude">
+<meta property="og:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Code 接入 · cowmc">
+<meta name="twitter:description" content="Claude Code 等 Anthropic 协议工具接入 cowmc：通过 pro.cowmc.net 的 Anthropic 兼容端点，注册领 64 位密钥即可使用。">
+<meta name="twitter:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+
+<link rel="stylesheet" href="/assets/style.8461ec23bc.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/"><span class="logo">C</span> cowmc</a>
+    <div class="topbar-actions">
+      <button class="login-btn" id="authBtn" type="button" aria-haspopup="dialog">登录</button>
+      <button class="hamburger" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="t">导航</span>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭菜单">&times;</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="/" data-nav><span class="idx">01</span>首页</a>
+    <a href="/services" data-nav><span class="idx">02</span>AI 中转</a>
+    <a href="/demo" data-nav><span class="idx">03</span>在线体验</a>
+    <a href="/claude" data-nav><span class="idx">04</span>Claude Code</a>
+    <a href="/mc" data-nav><span class="idx">05</span>MC 服务器</a>
+    <a href="/quota" data-nav><span class="idx">06</span>额度展示</a>
+    <a href="/config" data-nav><span class="idx">07</span>接入配置</a>
+    <a href="/projects" data-nav><span class="idx">08</span>其他作品</a>
+    <a href="/blog" data-nav><span class="idx">09</span>博客</a>
+    <a href="/more" data-nav><span class="idx">10</span>其他入口</a>
+  </nav>
+  <div class="drawer-foot">
+    <span class="t">快捷入口</span>
+    <div class="drawer-gated" data-gate="admin" data-render="drawer">
+      <span class="locked-item">Clash 控制台 · 登录后可见</span>
+      <span class="locked-item">樱花隧道面板 · 登录后可见</span>
+    </div>
+  </div>
+</aside>
+
+<header class="hero page">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="/">首页</a><span class="sep">/</span>Claude Code 接入</p>
+    <h1>Claude Code 工具接入</h1>
+    <p class="sub">Claude Code 等 Anthropic 协议工具，直接接入 pro.cowmc.net：领一枚 64 位密钥，1 亿余额与你共享，不必再按运营商分辨来路。</p>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-head"><h3>pro.cowmc.net</h3><div class="tags"><span class="tag tag-blue">Anthropic 兼容</span><span class="tag tag-purple">双协议</span></div></div>
+      <p>统一站点，Anthropic 协议 Base URL 不带 <code>/v1</code>（SDK 会自动追加 <code>/v1/messages</code>）。注册领 64 位密钥后生成的 <code>sk-cp-</code> 子密钥即为调用 Key。</p>
+      <div class="endpoint">
+        <code>https://pro.cowmc.net</code>
+        <button class="copy" type="button" data-copy="https://pro.cowmc.net">复制</button>
+      </div>
+    </div>
+
+  </div>
+  <p class="note">昔日电信 / 移动 / 联通三线已尽数并入 pro.cowmc.net；免费与会员同门往来，不必再辨来路。</p>
+</section>
+
+<section class="wrap">
+  <h2>完整接入步骤</h2>
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>安装 Claude Code</h4>
+        <p>已安装 Node.js（18+）后，执行：</p>
+        <div class="code-block">
+          <div class="code-head"><span>安装</span><button class="copy" type="button" data-copy="npm install -g @anthropic-ai/claude-code">复制</button></div>
+          <pre><code>npm install -g @anthropic-ai/claude-code</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>配置环境变量</h4>
+        <p>在 pro.cowmc.net 注册并生成 <code>sk-cp-</code> 子密钥，填入下面的 Key 即可（Base URL 用 pro.cowmc.net，不带 <code>/v1</code>）：</p>
+        <div class="code-block">
+          <div class="code-head"><span>环境变量</span><button class="copy" type="button" data-copy="export ANTHROPIC_BASE_URL=&quot;https://pro.cowmc.net&quot;
+export ANTHROPIC_AUTH_TOKEN=&quot;你的 sk-cp- 子密钥&quot;">复制</button></div>
+          <pre><code>export ANTHROPIC_BASE_URL="https://pro.cowmc.net"
+export ANTHROPIC_AUTH_TOKEN="你的 sk-cp- 子密钥"</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>启动并验证</h4>
+        <p>终端运行 <code>claude</code>，按提示完成初始化，即可开始对话。若提示鉴权失败，请检查 Key 与线路域名是否匹配。</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>持久化配置</h2>
+  <p class="lead">想让配置每次开终端都在，写进 shell 配置文件即可（Zsh 为 ~/.zshrc，Bash 为 ~/.bashrc）：</p>
+  <div class="code-block">
+    <div class="code-head">
+      <span>写入 ~/.zshrc 并生效</span>
+      <button class="copy" type="button" data-copy="echo 'export ANTHROPIC_BASE_URL=&quot;https://pro.cowmc.net&quot;' &gt;&gt; ~/.zshrc
+echo 'export ANTHROPIC_AUTH_TOKEN=&quot;你的 sk-cp- 子密钥&quot;' &gt;&gt; ~/.zshrc
+source ~/.zshrc">复制</button>
+    </div>
+    <pre><code>echo 'export ANTHROPIC_BASE_URL="https://pro.cowmc.net"' &gt;&gt; ~/.zshrc
+echo 'export ANTHROPIC_AUTH_TOKEN="你的 sk-cp- 子密钥"' &gt;&gt; ~/.zshrc
+source ~/.zshrc</code></pre>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>常见问题</h2>
+  <div class="acc">
+    <details>
+      <summary>报 401 Unauthorized？</summary>
+      <div class="acc-body">
+        <p>Key 缺失或无效：检查 <code>ANTHROPIC_AUTH_TOKEN</code> 是否已正确填为 <code>sk-cp-</code> 开头的调用子密钥（不是 64 位登录密钥），复制时不要带空格或换行。</p>
+      </div>
+    </details>
+    <details>
+      <summary>TLS 握手失败，或连接被重置</summary>
+      <div class="acc-body">
+        <p>请确认 <code>ANTHROPIC_BASE_URL</code> 为 <code>https://pro.cowmc.net</code>，不要手动追加 <code>/v1</code> 或多写层级；SDK 会自动拼接 <code>/v1/messages</code>。</p>
+      </div>
+    </details>
+    <details>
+      <summary>响应迟缓，或偶发超时</summary>
+      <div class="acc-body">
+        <p>路由会在 40+ 提供方与反代线路间自动择优，单点故障自动切走；高峰期可稍后重试，或改用 <code>auto</code> 模型让路由器挑选当前最优线路。</p>
+      </div>
+    </details>
+    <details>
+      <summary>不装客户端，也能快速验证吗？</summary>
+      <div class="acc-body">
+        <p>用 curl 直接请求 Anthropic 协议的 <code>/v1/messages</code> 即可验证线路与 Key：</p>
+      </div>
+      <div class="code-block">
+        <div class="code-head"><span>curl 验证</span><button class="copy" type="button" data-copy="curl https://pro.cowmc.net/v1/messages \
+  -H &quot;x-api-key: $ANTHROPIC_AUTH_TOKEN&quot; \
+  -H &quot;anthropic-version: 2023-06-01&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;model&quot;:&quot;auto&quot;,&quot;max_tokens&quot;:128,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;你好&quot;}]}'">复制</button></div>
+        <pre><code>curl https://pro.cowmc.net/v1/messages \
+  -H "x-api-key: $ANTHROPIC_AUTH_TOKEN" \
+  -H "anthropic-version: 2023-06-01" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"auto","max_tokens":128,"messages":[{"role":"user","content":"你好"}]}'</code></pre>
+      </div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="/">首页</a>
+      <a href="/services">AI 中转</a>
+      <a href="/demo">在线体验</a>
+      <a href="/claude">Claude Code</a>
+      <a href="/mc">MC 服务器</a>
+      <a href="/quota">额度展示</a>
+      <a href="/config">接入配置</a>
+      <a href="/projects">其他作品</a>
+      <a href="/blog">博客</a>
+      <a href="/more">其他入口</a>
+    </div>
+    <p class="foot-contact"><span data-contact-label>写封信来</span> · <a href="mailto:vibecoder@cowmc.net" title="写信给 cowmc">vibecoder@cowmc.net</a></p>
+    <p>© 2026 cowmc.net · AI 聚合中转服务 · <a href="#" data-gal-open title="藏着一个模式">旮旯</a></p>
+    <p class="foot-icp"><a href="https://icp.h-acker.cc/?keyword=20267891" target="_blank" rel="noopener">HackICP备20267891号</a></p>
+  </div>
+</footer>
+
+<script src="/assets/app.dde0e2a736.js"></script>
+</body>
+</html>

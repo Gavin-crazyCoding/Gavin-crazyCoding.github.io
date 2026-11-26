@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>融合路由 · 额度展示 · cowmc</title>
+<meta name="description" content="cowmc 融合路由（fusion）：一组模型并行作答、评审模型综合最优答案，兼容 OpenAI 对话协议，model 设为 fusion 即可。">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141c" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.cowmc.net/quota/fusion">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cowmc">
+<meta property="og:title" content="融合路由 · 额度展示 · cowmc">
+<meta property="og:description" content="cowmc 融合路由（fusion）：一组模型并行作答、评审模型综合最优答案，兼容 OpenAI 对话协议，model 设为 fusion 即可。">
+<meta property="og:url" content="https://www.cowmc.net/quota/fusion">
+<meta property="og:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="融合路由 · 额度展示 · cowmc">
+<meta name="twitter:description" content="cowmc 融合路由（fusion）：一组模型并行作答、评审模型综合最优答案，兼容 OpenAI 对话协议，model 设为 fusion 即可。">
+<meta name="twitter:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+
+<link rel="stylesheet" href="/assets/style.8461ec23bc.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/"><span class="logo">C</span> cowmc</a>
+    <div class="topbar-actions">
+      <button class="login-btn" id="authBtn" type="button" aria-haspopup="dialog">登录</button>
+      <button class="hamburger" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="t">导航</span>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭菜单">&times;</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="/" data-nav><span class="idx">01</span>首页</a>
+    <a href="/services" data-nav><span class="idx">02</span>AI 中转</a>
+    <a href="/demo" data-nav><span class="idx">03</span>在线体验</a>
+    <a href="/claude" data-nav><span class="idx">04</span>Claude Code</a>
+    <a href="/mc" data-nav><span class="idx">05</span>MC 服务器</a>
+    <a href="/quota" data-nav><span class="idx">06</span>额度展示</a>
+    <a href="/config" data-nav><span class="idx">07</span>接入配置</a>
+    <a href="/projects" data-nav><span class="idx">08</span>其他作品</a>
+    <a href="/blog" data-nav><span class="idx">09</span>博客</a>
+    <a href="/more" data-nav><span class="idx">10</span>其他入口</a>
+  </nav>
+  <div class="drawer-foot">
+    <span class="t">快捷入口</span>
+    <div class="drawer-gated" data-gate="admin" data-render="drawer">
+      <span class="locked-item">Clash 控制台 · 登录后可见</span>
+      <span class="locked-item">樱花隧道面板 · 登录后可见</span>
+    </div>
+  </div>
+</aside>
+
+<header class="hero page">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="/">首页</a><span class="sep">/</span><a href="/quota">额度展示</a><span class="sep">/</span>融合路由</p>
+    <h1>融合路由</h1>
+    <p class="sub">集众模型之长，合成一答：一组并行作答，评审模型综其精华——调用时把 model 设为「fusion」即可。</p>
+    
+  </div>
+</header>
+
+<section class="wrap">
+  <nav class="qtabs"><a href="/quota/chat">对话模型</a><a href="/quota/embeddings">嵌入模型</a><a href="/quota/image">图像生成</a><a href="/quota/video">视频生成</a><a href="/quota/audio">语音模型</a><a href="/quota/fusion" class="active">融合路由</a></nav>
+</section>
+
+<section class="wrap">
+  <h2>工作原理</h2>
+  <p class="lead">一组模型并行落笔，评审模型再综合成更优的答案。调用 API 时将 model 设为「fusion」，便可一用。</p>
+  <div class="grid">
+    <div class="card">
+      <div class="card-head"><h3>模型组并行作答</h3><span class="tag tag-blue">第 1 步</span></div>
+      <p>按当前路由策略挑选一组多样化的模型（1–8 个），同时生成各自的回答。</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>评审模型综合</h3><span class="tag tag-purple">第 2 步</span></div>
+      <p>评审模型（默认使用排名最高的可用模型）把多个回答综合为一个更优的最终答案。</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>可审计的细节</h3><span class="tag tag-green">x_fusion</span></div>
+      <p>开启「暴露模型组细节」后，响应的 x_fusion 字段会附上每个模型的回答以及评审的元数据。</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>参数速览</h2>
+  <div class="table-wrap">
+    <table>
+      <tr><th>参数</th><th>可选值</th><th>说明</th></tr>
+      <tr><td>模型组来源</td><td>自动（回退链） / 指定模型组</td><td>自动模式从回退链中挑选一组多样化模型并按策略排序。</td></tr>
+      <tr><td>模型组规模</td><td>1 – 8</td><td>自动挑选的多样化模型数量。</td></tr>
+      <tr><td>评审模型</td><td>自动 / 指定</td><td>默认使用排名最高的可用模型。</td></tr>
+      <tr><td>策略</td><td>综合</td><td>将模型组回答综合为一个答案。</td></tr>
+      <tr><td>暴露模型组细节</td><td>开 / 关</td><td>在响应的 x_fusion 字段中附上各模型回答与评审元数据。</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>如何使用</h2>
+  <p class="lead">发一条寻常的对话请求，把 model 设为「fusion」即可；下面是默认配置的调用示例。</p>
+  <div class="code-block">
+    <div class="code-head">
+      <span>融合路由调用示例（curl）</span>
+      <button class="copy" type="button" data-copy="curl https://ai.cowmc.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer 你的 API Key&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{
+    &quot;model&quot;: &quot;fusion&quot;,
+    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;你好&quot;}]
+  }&#x27; ">复制</button>
+    </div>
+    <pre><code>curl https://ai.cowmc.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer 你的 API Key&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{
+    &quot;model&quot;: &quot;fusion&quot;,
+    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;你好&quot;}]
+  }&#x27; </code></pre>
+  </div>
+  <p class="note">此为默认配置，任何请求都能以 fusion 字段覆写；pro.cowmc.net 一站同样支持融合路由，领一枚 64 位密钥即可调用。</p>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="/">首页</a>
+      <a href="/services">AI 中转</a>
+      <a href="/demo">在线体验</a>
+      <a href="/claude">Claude Code</a>
+      <a href="/mc">MC 服务器</a>
+      <a href="/quota">额度展示</a>
+      <a href="/config">接入配置</a>
+      <a href="/projects">其他作品</a>
+      <a href="/blog">博客</a>
+      <a href="/more">其他入口</a>
+    </div>
+    <p class="foot-contact"><span data-contact-label>写封信来</span> · <a href="mailto:vibecoder@cowmc.net" title="写信给 cowmc">vibecoder@cowmc.net</a></p>
+    <p>© 2026 cowmc.net · AI 聚合中转服务</p>
+  </div>
+</footer>
+
+<script src="/assets/app.dde0e2a736.js"></script>
+</body>
+</html>

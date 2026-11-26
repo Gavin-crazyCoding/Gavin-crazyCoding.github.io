@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>其他作品 · cowmc</title>
+<meta name="description" content="cowmc 的其他作品：闭源付费工具 Pentest Bundle（AI 渗透测试工作流，¥120）与 Kali 树莓派 Boot 修复；主业是 cowmc AI 聚合中转。">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141c" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.cowmc.net/projects">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cowmc">
+<meta property="og:title" content="其他作品 · cowmc">
+<meta property="og:description" content="cowmc 的其他作品：闭源付费工具 Pentest Bundle（AI 渗透测试工作流，¥120）与 Kali 树莓派 Boot 修复；主业是 cowmc AI 聚合中转。">
+<meta property="og:url" content="https://www.cowmc.net/projects">
+<meta property="og:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="其他作品 · cowmc">
+<meta name="twitter:description" content="cowmc 的其他作品：闭源付费工具 Pentest Bundle（AI 渗透测试工作流，¥120）与 Kali 树莓派 Boot 修复；主业是 cowmc AI 聚合中转。">
+<meta name="twitter:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+
+<link rel="stylesheet" href="/assets/style.8461ec23bc.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/"><span class="logo">C</span> cowmc</a>
+    <div class="topbar-actions">
+      <button class="login-btn" id="authBtn" type="button" aria-haspopup="dialog">登录</button>
+      <button class="hamburger" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="t">导航</span>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭菜单">&times;</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="/" data-nav><span class="idx">01</span>首页</a>
+    <a href="/services" data-nav><span class="idx">02</span>AI 中转</a>
+    <a href="/demo" data-nav><span class="idx">03</span>在线体验</a>
+    <a href="/claude" data-nav><span class="idx">04</span>Claude Code</a>
+    <a href="/mc" data-nav><span class="idx">05</span>MC 服务器</a>
+    <a href="/quota" data-nav><span class="idx">06</span>额度展示</a>
+    <a href="/config" data-nav><span class="idx">07</span>接入配置</a>
+    <a href="/projects" data-nav><span class="idx">08</span>其他作品</a>
+    <a href="/blog" data-nav><span class="idx">09</span>博客</a>
+    <a href="/more" data-nav><span class="idx">10</span>其他入口</a>
+  </nav>
+  <div class="drawer-foot">
+    <span class="t">快捷入口</span>
+    <div class="drawer-gated" data-gate="admin" data-render="drawer">
+      <span class="locked-item">Clash 控制台 · 登录后可见</span>
+      <span class="locked-item">樱花隧道面板 · 登录后可见</span>
+    </div>
+  </div>
+</aside>
+
+<header class="hero page">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="/">首页</a><span class="sep">/</span>其他作品</p>
+    <h1>其他作品</h1>
+    <p class="sub">主业仍是 cowmc 的 AI 聚合中转。这里只放顺手做下的两件：一个闭源的安全工作流，一个开源仓库。Minecraft 时期的练手，就留在抽屉里。</p>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="product">
+    <div class="product-grid">
+      <div>
+        <div class="card-head" style="justify-content:flex-start">
+          <span class="tag tag-purple">付费作品</span>
+          <span class="tag tag-green">v10.5.1</span>
+          <span class="tag tag-blue">闭源 · 未开源</span>
+        </div>
+        <h3>Pentest Bundle · AI 增强型渗透测试工作流</h3>
+        <p class="p-sub">把 881 个安全技能、51 个专业 Agent、33 个 MCP 工具和 22 份 OWASP WSTG 知识库，编排成一条从备案校验、授权确认、情报收集，到漏洞验证与报告生成的完整流水线。在 Claude Code 里一条命令启动，剩下的交给工作流。</p>
+        <ul class="p-list">
+          <li><strong>881 个技能 · 29 个领域</strong>：Web、API、云、AD 内网、逆向、取证、无线、工控，按目标类型自动加载。</li>
+          <li><strong>51 个 Agent 并行侦察</strong>：OSINT、端口服务、Web 端点、AI 攻击面四路同时跑，中断可断点续传。</li>
+          <li><strong>22 份 WSTG v4.2 知识库</strong>：覆盖 98 个测试场景，评估阶段按漏洞类型动态检索，不靠模型瞎猜。</li>
+          <li><strong>30+ 攻击链模板 · 12 棵决策树</strong>：把单点漏洞串成利用链，按侦察结果选择下一条测试路径。</li>
+          <li><strong>工程化收尾</strong>：CVSS 3.1 评分、证据 A/B/C/F 分级、报告质量校验、Payload 成功率自优化。</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Kali Linux</span>
+          <span class="chip">Claude Code</span>
+          <span class="chip">MCP</span>
+          <span class="chip">OWASP WSTG</span>
+          <span class="chip">CVSS 3.1</span>
+          <span class="chip">RAG 知识库</span>
+        </div>
+      </div>
+
+      <aside class="price-box">
+        <span class="pb-label">个人授权 · 一次买断</span>
+        <div class="price"><span class="cur">¥</span><span class="num">120</span><span class="unit">/ 永久</span></div>
+        <div class="pb-rows">
+          <div><span>授权期限</span><b>永久有效</b></div>
+          <div><span>版本更新</span><b>免费一年</b></div>
+          <div><span>技术支持</span><b>QQ 远程</b></div>
+          <div><span>交付形式</span><b>安装包 + 图文教程</b></div>
+          <div><span>运行环境</span><b>Kali Linux</b></div>
+        </div>
+        <button class="btn" type="button" data-copy="3829289416">复制 QQ 号 · 联系购买</button>
+        <a class="btn btn-ghost" href="#install">查看安装步骤</a>
+        <p class="note" style="margin:0;font-size:12px">加好友备注「Pentest Bundle」。虚拟商品，交付后不支持退款。</p>
+      </aside>
+    </div>
+
+    <div class="spec-grid">
+      <div class="spec"><span class="n">881</span><span class="l">安全技能</span></div>
+      <div class="spec"><span class="n">51</span><span class="l">专业 Agent</span></div>
+      <div class="spec"><span class="n">33</span><span class="l">MCP 工具</span></div>
+      <div class="spec"><span class="n">2887</span><span class="l">H1 真实报告</span></div>
+      <div class="spec"><span class="n">22</span><span class="l">WSTG 知识库</span></div>
+      <div class="spec"><span class="n">30+</span><span class="l">攻击链模板</span></div>
+      <div class="spec"><span class="n">12</span><span class="l">决策树</span></div>
+      <div class="spec"><span class="n">19</span><span class="l">SRC Playbook</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>它如何运转</h2>
+  <p class="lead">九个阶段，前两个不碰目标——先把合规与授权说清楚，方才举步。</p>
+  <div class="tl">
+    <div class="tl-item"><h4>Phase -1 · ICP 备案校验</h4><p>自动查询目标是否在工信部备案，识别 com.cn / co.uk 等双后缀。查到备案就停下来，强制确认授权并提示法律风险。</p></div>
+    <div class="tl-item"><h4>Phase 0 · 授权确认</h4><p>分步询问授权级别、测试深度、渗透程度、测试范围与是否走代理。答案决定后面哪些步骤会被跳过。</p></div>
+    <div class="tl-item"><h4>Phase 1 · 项目初始化</h4><p>建立标准目录（reports / poc / evidence / cache），同时初始化项目级 RAG 知识库，把 CVE 索引、攻击模式、证据模板装进去。</p></div>
+    <div class="tl-item"><h4>Phase 2 · MCP 服务自检</h4><p>检测 HexStrike 等 MCP 服务是否在线，未启动则拉起；用健康检查接口判断，而不是靠进程名猜。</p></div>
+    <div class="tl-item"><h4>Phase 3 · 目标分析</h4><p>按域名、端口与指纹判断目标类型：Web、API、云平台还是内网资产，路由到对应的技能集。</p></div>
+    <div class="tl-item"><h4>Phase 4 · 多 Agent 并行侦察</h4><p>osint-collector、recon-advisor、web-hunter、ai-recon 四路并行，结果落到 cache/intelligence，失败自动续传。</p></div>
+    <div class="tl-item"><h4>Phase 5 · 漏洞评估</h4><p>按漏洞类型动态加载 WSTG 知识库与决策树，先验证再定性；误报要有排除依据，结论要能复现。</p></div>
+    <div class="tl-item"><h4>Phase 6 · 利用验证</h4><p>严格跟随授权级别：仅发现就止步，验证利用只出 PoC，后渗透才允许提权与横向。越权一步都不走。</p></div>
+    <div class="tl-item"><h4>Phase 7 · 报告生成</h4><p>CVSS 3.1 评分、证据分级、修复建议、复现步骤与截图，输出 Markdown 报告，PoC 与证据分目录归档。</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 id="install">安装：三步开始</h2>
+  <p class="lead">只需一台 Kali Linux（虚拟机亦可）、Node.js 与 Claude Code。Windows / macOS 原生环境暂不支持。</p>
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">1</span>
+      <div class="step-body">
+        <h4>解压到 skills 目录</h4>
+        <p>拿到安装包后放进 <code>~/.claude/skills/</code>，Claude Code 会自动识别技能。</p>
+        <div class="code-block">
+          <div class="code-head"><span>bash</span><button class="copy" type="button" data-copy="mkdir -p ~/.claude/skills &amp;&amp; unzip pentest-bundle.zip -d ~/.claude/skills/">复制</button></div>
+          <pre><code>mkdir -p ~/.claude/skills
+unzip pentest-bundle.zip -d ~/.claude/skills/</code></pre>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-num">2</span>
+      <div class="step-body">
+        <h4>配置模型密钥</h4>
+        <p>工作流本身不带模型，需要接一个 Anthropic 兼容端点。DeepSeek 便宜、国内稳定，是教程里的默认选择。</p>
+        <div class="code-block">
+          <div class="code-head"><span>bash</span><button class="copy" type="button" data-copy="export ANTHROPIC_AUTH_TOKEN=&quot;你的密钥&quot;&#10;export ANTHROPIC_BASE_URL=&quot;https://api.deepseek.com/anthropic&quot;&#10;export ANTHROPIC_MODEL=&quot;deepseek-v4-flash&quot;">复制</button></div>
+          <pre><code>export ANTHROPIC_AUTH_TOKEN="你的密钥"
+export ANTHROPIC_BASE_URL="https://api.deepseek.com/anthropic"
+export ANTHROPIC_MODEL="deepseek-v4-flash"</code></pre>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-num">3</span>
+      <div class="step-body">
+        <h4>启动工作流</h4>
+        <p>在 Kali 终端里运行 <code>claude</code>，用斜杠命令指定目标。加 <code>--quick</code> 只做信息收集，<code>--deep</code> 走完整链路。</p>
+        <div class="code-block">
+          <div class="code-head"><span>bash</span><button class="copy" type="button" data-copy="/pentest-bundle example.com">复制</button></div>
+          <pre><code>/pentest-bundle example.com
+/pentest-bundle example.com --deep
+/pentest-bundle example.com --quick</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <span class="ci">!</span>
+    <div><strong>使用边界：</strong>本工具只用于已获得书面授权的安全测试、SRC 众测与自有环境自查。工作流内置备案校验与授权确认，但授权责任始终在使用者。未授权测试可能触犯《刑法》第 285 条与《网络安全法》第 27 条，作者不承担由此产生的任何后果。</div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>开源之作</h2>
+  <p class="lead">GitHub 上公开可查的仓库。只放真正在用的，练手之作仍留在本地。</p>
+
+  <div class="grid">
+
+    <div class="card repo-card">
+      <div class="repo-top">
+        <span class="lang-dot" style="background:oklch(0.62 0.14 60)"></span>
+        <span class="repo-name">kali-pitail-boot-fix-kali-</span>
+        <span class="tag tag-amber">树莓派</span>
+      </div>
+      <p>树莓派 Zero 2W 的 Kali Linux Boot 分区修复。官方镜像按国外热点逻辑写网络配置，国内环境下开机拿不到内网 IP、SSH 连不上。仓库提供改好的 Boot 分区替换包，附 SSH root 登录、无线接口与 WPA 配置文件的改法。</p>
+      <div class="repo-meta">
+        <span>Shell / 配置</span>
+        <span>2026-05 更新</span>
+        <span>含替换包 zip</span>
+      </div>
+      <a class="go" href="https://github.com/Gavin-crazyCoding/kali-pitail-boot-fix-kali-" target="_blank" rel="noopener">在 GitHub 查看 →</a>
+    </div>
+
+    <div class="card repo-card">
+      <div class="repo-top">
+        <span class="lang-dot" style="background:oklch(0.55 0.02 260)"></span>
+        <span class="repo-name">Gavin-crazyCoding</span>
+        <span class="tag">主页</span>
+      </div>
+      <p>更多仓库、提交记录与更新都在 GitHub 主页。这边只挑在维护的项目放，不搬练手代码。</p>
+      <div class="repo-meta">
+        <span>GitHub</span>
+        <span>公开仓库</span>
+      </div>
+      <a class="go" href="https://github.com/Gavin-crazyCoding" target="_blank" rel="noopener">打开主页 →</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>仍在运转</h2>
+  <p class="lead">作品之外，日常守着的是 cowmc 这条 AI 聚合线路——416 座模型、双协议、实时额度，是个长期使用中的项目。</p>
+  <a class="feature-banner" href="/services">
+    <div class="fb-left">
+      <span class="tag tag-green">运行中</span>
+      <h3>cowmc · AI 聚合中转</h3>
+      <p>OpenAI 与 Anthropic 双协议、公共 / 会员 / 国内优化三条线路、按实时评分自动调度。每月 <b data-quota-inline="monthlyTokensShort">4.1B</b>（<b data-quota-inline="monthlyYi">41</b> 亿）Token 额度，额度与模型目录都从路由后台实时同步。</p>
+    </div>
+    <span class="fb-cta">查看线路 →</span>
+  </a>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="/">首页</a>
+      <a href="/services">AI 中转</a>
+      <a href="/demo">在线体验</a>
+      <a href="/claude">Claude Code</a>
+      <a href="/mc">MC 服务器</a>
+      <a href="/quota">额度展示</a>
+      <a href="/config">接入配置</a>
+      <a href="/projects">其他作品</a>
+      <a href="/blog">博客</a>
+      <a href="/more">其他入口</a>
+    </div>
+    <p class="foot-contact"><span data-contact-label>写封信来</span> · <a href="mailto:vibecoder@cowmc.net" title="写信给 cowmc">vibecoder@cowmc.net</a></p>
+    <p>© 2026 cowmc.net · AI 聚合中转服务 · <a href="#" data-gal-open title="藏着一个模式">旮旯</a></p>
+    <p class="foot-icp"><a href="https://icp.h-acker.cc/?keyword=20267891" target="_blank" rel="noopener">HackICP备20267891号</a></p>
+  </div>
+</footer>
+
+<script src="/assets/app.dde0e2a736.js"></script>
+</body>
+</html>

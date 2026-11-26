@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>嵌入模型额度 · 额度展示 · cowmc</title>
+<meta name="description" content="cowmc 嵌入模型额度清单：BGE、Gemini Embedding、Qwen3-Embedding、SEA-LION 等 19 个模型，兼容 OpenAI 嵌入协议。">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141c" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.cowmc.net/quota/embeddings">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cowmc">
+<meta property="og:title" content="嵌入模型额度 · 额度展示 · cowmc">
+<meta property="og:description" content="cowmc 嵌入模型额度清单：BGE、Gemini Embedding、Qwen3-Embedding、SEA-LION 等 19 个模型，兼容 OpenAI 嵌入协议。">
+<meta property="og:url" content="https://www.cowmc.net/quota/embeddings">
+<meta property="og:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="嵌入模型额度 · 额度展示 · cowmc">
+<meta name="twitter:description" content="cowmc 嵌入模型额度清单：BGE、Gemini Embedding、Qwen3-Embedding、SEA-LION 等 19 个模型，兼容 OpenAI 嵌入协议。">
+<meta name="twitter:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+
+<link rel="stylesheet" href="/assets/style.8461ec23bc.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/"><span class="logo">C</span> cowmc</a>
+    <div class="topbar-actions">
+      <button class="login-btn" id="authBtn" type="button" aria-haspopup="dialog">登录</button>
+      <button class="hamburger" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="t">导航</span>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭菜单">&times;</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="/" data-nav><span class="idx">01</span>首页</a>
+    <a href="/services" data-nav><span class="idx">02</span>AI 中转</a>
+    <a href="/demo" data-nav><span class="idx">03</span>在线体验</a>
+    <a href="/claude" data-nav><span class="idx">04</span>Claude Code</a>
+    <a href="/mc" data-nav><span class="idx">05</span>MC 服务器</a>
+    <a href="/quota" data-nav><span class="idx">06</span>额度展示</a>
+    <a href="/config" data-nav><span class="idx">07</span>接入配置</a>
+    <a href="/projects" data-nav><span class="idx">08</span>其他作品</a>
+    <a href="/blog" data-nav><span class="idx">09</span>博客</a>
+    <a href="/more" data-nav><span class="idx">10</span>其他入口</a>
+  </nav>
+  <div class="drawer-foot">
+    <span class="t">快捷入口</span>
+    <div class="drawer-gated" data-gate="admin" data-render="drawer">
+      <span class="locked-item">Clash 控制台 · 登录后可见</span>
+      <span class="locked-item">樱花隧道面板 · 登录后可见</span>
+    </div>
+  </div>
+</aside>
+
+<header class="hero page">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="/">首页</a><span class="sep">/</span><a href="/quota">额度展示</a><span class="sep">/</span>嵌入模型</p>
+    <h1>嵌入模型额度</h1>
+    <p class="sub">向量化与检索场景的嵌入模型：BGE、Gemini Embedding、Qwen3-Embedding、SEA-LION ModernBERT 等系列，同一系列内自动回退，实时同步自路由后台。</p>
+    
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="stats">
+    <div class="stat"><span class="num" data-quota-stat="embedModels">15</span><span class="lbl">嵌入模型</span></div>
+    <div class="stat"><span class="num" data-quota-stat="embedProviders">4</span><span class="lbl">覆盖供应商</span></div>
+    <div class="stat"><span class="num">多系列</span><span class="lbl">BGE / Gemini / Qwen3 等</span></div>
+  </div>
+  <p class="live-badge" data-quota data-quota-updated><span class="dot"></span>实时数据加载中…</p>
+  <nav class="qtabs"><a href="/quota/chat">对话模型</a><a href="/quota/embeddings" class="active">嵌入模型</a><a href="/quota/image">图像生成</a><a href="/quota/video">视频生成</a><a href="/quota/audio">语音模型</a><a href="/quota/fusion">融合路由</a></nav>
+  <div class="qsearch-box" data-quota-search="local" data-quota-search-scope="embeddings">
+    <input class="qsearch" type="search" placeholder="在嵌入模型中搜索…" aria-label="页内搜索" autocomplete="off" spellcheck="false">
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>模型清单</h2>
+  <p class="lead">嵌入模型只在同一系列内回退：同一模型可由别家提供；不同模型的向量并不相容，故路由绝不会在请求中途换模。</p>
+  <div class="qgrid" data-quota-list="embeddings">
+<div class="qitem col"><span class="qhead"><span class="qdot" style="background:#8fa3bf"></span><span class="qname" title="BGE-base-en-v1.5">BGE-base-en-v1.5</span></span><span class="qsub" title="每天 10,000 Neurons（共享）">每天 10,000 Neurons（共享）</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#8fa3bf"></span><span class="qname" title="BGE-Large-en-V1.5">BGE-Large-en-V1.5</span></span><span class="qsub" title="每天 10,000 Neurons（共享）">每天 10,000 Neurons（共享）</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#8fa3bf"></span><span class="qname" title="BGE-M3">BGE-M3</span></span><span class="qsub" title="每天 10,000 Neurons（共享）">每天 10,000 Neurons（共享）</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#8fa3bf"></span><span class="qname" title="bge-small-en-v1.5">bge-small-en-v1.5</span></span><span class="qsub" title="每天 10,000 Neurons（共享）">每天 10,000 Neurons（共享）</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#8fa3bf"></span><span class="qname" title="embed-english-light-v3.0">embed-english-light-v3.0</span></span><span class="qsub" title="每月 1,000 次调用（与对话共享）">每月 1,000 次调用（与对话共享）</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#8fa3bf"></span><span class="qname" title="embed-english-v3.0">embed-english-v3.0</span></span><span class="qsub" title="每月 1,000 次调用（与对话共享）">每月 1,000 次调用（与对话共享）</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#8fa3bf"></span><span class="qname" title="embed-multilingual-light-v3.0">embed-multilingual-light-v3.0</span></span><span class="qsub" title="每月 1,000 次调用（与对话共享）">每月 1,000 次调用（与对话共享）</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#8fa3bf"></span><span class="qname" title="embed-multilingual-v3.0">embed-multilingual-v3.0</span></span><span class="qsub" title="每月 1,000 次调用（与对话共享）">每月 1,000 次调用（与对话共享）</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#8fa3bf"></span><span class="qname" title="embed-v4.0">embed-v4.0</span></span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#8fa3bf"></span><span class="qname" title="Embedding-300M">Embedding-300M</span></span><span class="qsub" title="每天 10,000 Neurons（共享）">每天 10,000 Neurons（共享）</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#8fa3bf"></span><span class="qname" title="Gemini Embedding 001">Gemini Embedding 001</span></span><span class="qsub" title="100 次/分钟 · 每天 1,000 次">100 次/分钟 · 每天 1,000 次</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#8fa3bf"></span><span class="qname" title="Gemini Embedding 2">Gemini Embedding 2</span></span><span class="qsub" title="免费层限额">免费层限额</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#8fa3bf"></span><span class="qname" title="Llama-Nemotron-Embed-VL-1B-v2">Llama-Nemotron-Embed-VL-1B-v2</span></span><span class="qsub" title="~40 次/分钟">~40 次/分钟</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#8fa3bf"></span><span class="qname" title="Nemotron-3-Embed-1B">Nemotron-3-Embed-1B</span></span><span class="qsub" title="20 次/分钟 · 共享免费每日上限">20 次/分钟 · 共享免费每日上限</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#8fa3bf"></span><span class="qname" title="plamo-embedding-1b">plamo-embedding-1b</span></span><span class="qsub" title="每天 10,000 Neurons（共享）">每天 10,000 Neurons（共享）</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#8fa3bf"></span><span class="qname" title="Qwen3-Embedding-0.6B">Qwen3-Embedding-0.6B</span></span><span class="qsub" title="每天 10,000 Neurons（共享）">每天 10,000 Neurons（共享）</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#8fa3bf"></span><span class="qname" title="SEA-LION E5-Embed-600M">SEA-LION E5-Embed-600M</span></span><span class="qsub" title="免费 · 10 次/分钟">免费 · 10 次/分钟</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#8fa3bf"></span><span class="qname" title="SEA-LION ModernBERT-Embed-300M">SEA-LION ModernBERT-Embed-300M</span></span><span class="qsub" title="免费 · 10 次/分钟">免费 · 10 次/分钟</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#8fa3bf"></span><span class="qname" title="SEA-LION ModernBERT-Embed-600M">SEA-LION ModernBERT-Embed-600M</span></span><span class="qsub" title="免费 · 10 次/分钟">免费 · 10 次/分钟</span></div>
+  </div>
+  <p class="note">额度数据实时同步自路由后台，仅供参详；实际可用模型与调度，仍以路由实时评分为准。OpenAI 与 Anthropic 双协议，各线路皆通。</p>
+</section>
+
+<section class="wrap">
+  <h2>接入方式</h2>
+  <p class="lead">在 POST /v1/embeddings 中使用 model：「auto」会路由到默认系列；指定系列名（或提供方模型 ID）会固定该系列，并按顺序尝试其中的提供方。</p>
+  <div class="grid">
+    <div class="card">
+  <div class="card-head"><h3>调用端点</h3><span class="tag tag-blue">OpenAI 兼容</span></div>
+  <p>OpenAI 兼容嵌入端点。</p>
+  <div class="endpoint"><code>https://ai.cowmc.net/v1/embeddings</code><button class="copy" type="button" data-copy="https://ai.cowmc.net/v1/embeddings">复制</button></div>
+  
+</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="/">首页</a>
+      <a href="/services">AI 中转</a>
+      <a href="/demo">在线体验</a>
+      <a href="/claude">Claude Code</a>
+      <a href="/mc">MC 服务器</a>
+      <a href="/quota">额度展示</a>
+      <a href="/config">接入配置</a>
+      <a href="/projects">其他作品</a>
+      <a href="/blog">博客</a>
+      <a href="/more">其他入口</a>
+    </div>
+    <p class="foot-contact"><span data-contact-label>写封信来</span> · <a href="mailto:vibecoder@cowmc.net" title="写信给 cowmc">vibecoder@cowmc.net</a></p>
+    <p>© 2026 cowmc.net · AI 聚合中转服务</p>
+  </div>
+</footer>
+
+<script src="/assets/app.dde0e2a736.js"></script>
+</body>
+</html>

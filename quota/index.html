@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>额度展示 · cowmc</title>
+<meta name="description" content="cowmc 额度展示：实时同步自路由后台——每月词元额度、可调度模型数、供应商与 6 大模型类别（对话 / 嵌入 / 图像 / 视频 / 音频 / 融合）。">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141c" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.cowmc.net/quota">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cowmc">
+<meta property="og:title" content="额度展示 · cowmc">
+<meta property="og:description" content="cowmc 额度展示：实时同步自路由后台——每月词元额度、可调度模型数、供应商与 6 大模型类别（对话 / 嵌入 / 图像 / 视频 / 音频 / 融合）。">
+<meta property="og:url" content="https://www.cowmc.net/quota">
+<meta property="og:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="额度展示 · cowmc">
+<meta name="twitter:description" content="cowmc 额度展示：实时同步自路由后台——每月词元额度、可调度模型数、供应商与 6 大模型类别（对话 / 嵌入 / 图像 / 视频 / 音频 / 融合）。">
+<meta name="twitter:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+
+<link rel="stylesheet" href="/assets/style.8461ec23bc.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/"><span class="logo">C</span> cowmc</a>
+    <div class="topbar-actions">
+      <button class="login-btn" id="authBtn" type="button" aria-haspopup="dialog">登录</button>
+      <button class="hamburger" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="t">导航</span>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭菜单">&times;</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="/" data-nav><span class="idx">01</span>首页</a>
+    <a href="/services" data-nav><span class="idx">02</span>AI 中转</a>
+    <a href="/demo" data-nav><span class="idx">03</span>在线体验</a>
+    <a href="/claude" data-nav><span class="idx">04</span>Claude Code</a>
+    <a href="/mc" data-nav><span class="idx">05</span>MC 服务器</a>
+    <a href="/quota" data-nav><span class="idx">06</span>额度展示</a>
+    <a href="/config" data-nav><span class="idx">07</span>接入配置</a>
+    <a href="/projects" data-nav><span class="idx">08</span>其他作品</a>
+    <a href="/blog" data-nav><span class="idx">09</span>博客</a>
+    <a href="/more" data-nav><span class="idx">10</span>其他入口</a>
+  </nav>
+  <div class="drawer-foot">
+    <span class="t">快捷入口</span>
+    <div class="drawer-gated" data-gate="admin" data-render="drawer">
+      <span class="locked-item">Clash 控制台 · 登录后可见</span>
+      <span class="locked-item">樱花隧道面板 · 登录后可见</span>
+    </div>
+  </div>
+</aside>
+
+<header class="hero page">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="/">首页</a><span class="sep">/</span>额度展示</p>
+    <h1>额度展示</h1>
+    <p class="sub">资源总览，一目了然——路由可调度的模型与额度皆实时同步自后台：每月词元额度约 <b data-quota-inline="monthlyTokensShort">4.1B</b>（<b data-quota-inline="monthlyYi">41</b> 亿），覆盖六大类别。OpenAI 与 Anthropic 双协议，各线路皆通。</p>
+    
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="qsearch-box" data-quota-search="global">
+    <input class="qsearch" type="search" placeholder="搜索模型名或供应商（跨 6 大类）…" aria-label="搜索模型" autocomplete="off" spellcheck="false">
+    <span class="qsearch-hint" hidden></span>
+  </div>
+  <div class="qsearch-results" data-quota-search-results hidden></div>
+</section>
+
+<section class="wrap">
+  <div class="stats">
+    <div class="stat"><span class="num" data-quota-stat="monthlyTokens">4.1B</span><span class="lbl">每月词元额度（<span data-quota-stat="monthlyYi">41</span> 亿）</span></div>
+    <div class="stat"><span class="num" data-quota-stat="routable">332</span><span class="lbl">可调度模型</span></div>
+    <div class="stat"><span class="num" data-quota-stat="unlimited">257</span><span class="lbl">无限额度模型</span></div>
+    <div class="stat"><span class="num" data-quota-stat="providers">26</span><span class="lbl">覆盖供应商</span></div>
+    <div class="stat"><span class="num">6</span><span class="lbl">模型类别</span></div>
+  </div>
+  <p class="live-badge" data-quota data-quota-updated><span class="dot"></span>实时数据加载中…</p>
+</section>
+
+<section class="wrap">
+  <h2>类别总览</h2>
+  <p class="lead">每一类各自成篇，可单独收藏与分享。</p>
+  <div class="grid">
+<a class="card link" href="/quota/chat"><div class="card-head"><h3>对话模型</h3><span class="tag tag-blue" data-quota-count="chat">332 个模型</span></div><p>主力对话与代码模型：Gemini、GLM、Llama、Qwen、Mistral 等，额度合计约 <span data-quota-inline="monthlyTokensShort">4.1B</span> Token / 月，另有 <span data-quota-inline="unlimitedCount">257</span> 个模型无限额度。</p><span class="go">查看额度 →</span></a><a class="card link" href="/quota/embeddings"><div class="card-head"><h3>嵌入模型</h3><span class="tag tag-purple" data-quota-count="embeddings">15 个模型</span></div><p>向量化与检索场景，含 BGE、Gemini Embedding、Qwen3-Embedding 等系列。</p><span class="go">查看额度 →</span></a><a class="card link" href="/quota/image"><div class="card-head"><h3>图像生成</h3><span class="tag tag-green" data-quota-count="image">9 个模型</span></div><p>文本生成图像：FLUX 系列、Stable Diffusion XL、Lucid Origin、Phoenix 等。</p><span class="go">查看额度 →</span></a><a class="card link" href="/quota/video"><div class="card-head"><h3>视频生成</h3><span class="tag tag-amber" data-quota-count="video">即将上线</span></div><p>文本转视频生成端点已就绪，模型列表将随目录同步更新。</p><span class="go">查看额度 →</span></a><a class="card link" href="/quota/audio"><div class="card-head"><h3>语音模型</h3><span class="tag tag-blue" data-quota-count="audio">14 个模型</span></div><p>语音合成与语音识别：MeloTTS、Deepgram Aura、Gemini TTS、Whisper 等。</p><span class="go">查看额度 →</span></a><a class="card link" href="/quota/fusion"><div class="card-head"><h3>融合路由</h3><span class="tag tag-purple">多模型</span></div><p>一组模型并行作答、评审模型综合最优答案——把 model 设为 fusion 即可。</p><span class="go">查看额度 →</span></a>
+  </div>
+  <p class="note">额度数据实时同步自路由后台，仅供参详；实际可用模型与调度，仍以路由实时评分为准。OpenAI 与 Anthropic 双协议，各线路皆通。</p>
+</section>
+
+<section class="wrap">
+  <h2>如何使用</h2>
+  <p class="lead">额度即你在线路上的可用模型资源；若要真正调用，照下面两步走便是。</p>
+  <div class="grid">
+    <div class="card">
+      <div class="card-head"><h3>一 · 领取密钥</h3><span class="tag tag-blue">入门</span></div>
+      <p>联系管理员获取公共或会员线路的 API Key；会员线路每月享有 每月 <b data-quota-inline="monthlyTokensShort">4.1B</b>（<b data-quota-inline="monthlyYi">41</b> 亿）Token 额度。</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>二 · 指向地址</h3><span class="tag tag-purple">双协议</span></div>
+      <p>把客户端 Base URL 指向对应线路（OpenAI 协议带 /v1，Anthropic 协议不带 /v1），填入 Key 即可。</p>
+      <span class="go"><a href="/config">查看接入配置 →</a></span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="/">首页</a>
+      <a href="/services">AI 中转</a>
+      <a href="/demo">在线体验</a>
+      <a href="/claude">Claude Code</a>
+      <a href="/mc">MC 服务器</a>
+      <a href="/quota">额度展示</a>
+      <a href="/config">接入配置</a>
+      <a href="/projects">其他作品</a>
+      <a href="/blog">博客</a>
+      <a href="/more">其他入口</a>
+    </div>
+    <p class="foot-contact"><span data-contact-label>写封信来</span> · <a href="mailto:vibecoder@cowmc.net" title="写信给 cowmc">vibecoder@cowmc.net</a></p>
+    <p>© 2026 cowmc.net · AI 聚合中转服务</p>
+  </div>
+</footer>
+
+<script src="/assets/app.dde0e2a736.js"></script>
+</body>
+</html>

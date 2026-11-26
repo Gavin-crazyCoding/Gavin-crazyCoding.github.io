@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>语音模型额度 · 额度展示 · cowmc</title>
+<meta name="description" content="cowmc 语音模型清单：MeloTTS、Deepgram Aura 1/2、Gemini TTS、Whisper Large v3 等 12 个语音合成与识别模型。">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141c" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.cowmc.net/quota/audio">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cowmc">
+<meta property="og:title" content="语音模型额度 · 额度展示 · cowmc">
+<meta property="og:description" content="cowmc 语音模型清单：MeloTTS、Deepgram Aura 1/2、Gemini TTS、Whisper Large v3 等 12 个语音合成与识别模型。">
+<meta property="og:url" content="https://www.cowmc.net/quota/audio">
+<meta property="og:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="语音模型额度 · 额度展示 · cowmc">
+<meta name="twitter:description" content="cowmc 语音模型清单：MeloTTS、Deepgram Aura 1/2、Gemini TTS、Whisper Large v3 等 12 个语音合成与识别模型。">
+<meta name="twitter:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+
+<link rel="stylesheet" href="/assets/style.8461ec23bc.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/"><span class="logo">C</span> cowmc</a>
+    <div class="topbar-actions">
+      <button class="login-btn" id="authBtn" type="button" aria-haspopup="dialog">登录</button>
+      <button class="hamburger" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="t">导航</span>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭菜单">&times;</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="/" data-nav><span class="idx">01</span>首页</a>
+    <a href="/services" data-nav><span class="idx">02</span>AI 中转</a>
+    <a href="/demo" data-nav><span class="idx">03</span>在线体验</a>
+    <a href="/claude" data-nav><span class="idx">04</span>Claude Code</a>
+    <a href="/mc" data-nav><span class="idx">05</span>MC 服务器</a>
+    <a href="/quota" data-nav><span class="idx">06</span>额度展示</a>
+    <a href="/config" data-nav><span class="idx">07</span>接入配置</a>
+    <a href="/projects" data-nav><span class="idx">08</span>其他作品</a>
+    <a href="/blog" data-nav><span class="idx">09</span>博客</a>
+    <a href="/more" data-nav><span class="idx">10</span>其他入口</a>
+  </nav>
+  <div class="drawer-foot">
+    <span class="t">快捷入口</span>
+    <div class="drawer-gated" data-gate="admin" data-render="drawer">
+      <span class="locked-item">Clash 控制台 · 登录后可见</span>
+      <span class="locked-item">樱花隧道面板 · 登录后可见</span>
+    </div>
+  </div>
+</aside>
+
+<header class="hero page">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="/">首页</a><span class="sep">/</span><a href="/quota">额度展示</a><span class="sep">/</span>语音模型</p>
+    <h1>语音模型额度</h1>
+    <p class="sub">语音合成与语音识别的模型：MeloTTS、Deepgram Aura、Gemini TTS、Whisper Large v3 / Nova-3 等，实时同步自路由后台。</p>
+    
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="stats">
+    <div class="stat"><span class="num" data-quota-stat="audioModels">14</span><span class="lbl">语音模型</span></div>
+    <div class="stat"><span class="num" data-quota-stat="audioTts">10</span><span class="lbl">语音合成（TTS）</span></div>
+    <div class="stat"><span class="num" data-quota-stat="audioStt">4</span><span class="lbl">语音识别（STT）</span></div>
+  </div>
+  <p class="live-badge" data-quota data-quota-updated><span class="dot"></span>实时数据加载中…</p>
+  <nav class="qtabs"><a href="/quota/chat">对话模型</a><a href="/quota/embeddings">嵌入模型</a><a href="/quota/image">图像生成</a><a href="/quota/video">视频生成</a><a href="/quota/audio" class="active">语音模型</a><a href="/quota/fusion">融合路由</a></nav>
+  <div class="qsearch-box" data-quota-search="local" data-quota-search-scope="audio">
+    <input class="qsearch" type="search" placeholder="在语音模型中搜索…" aria-label="页内搜索" autocomplete="off" spellcheck="false">
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>模型清单</h2>
+  <p class="lead">文本转语音与语音转文本模型：MeloTTS、Deepgram Aura 系列、Gemini TTS、Whisper 系列等。</p>
+  <div class="qgrid" data-quota-list="audio">
+<div class="qitem col"><span class="qhead"><span class="qdot" style="background:#F6821F"></span><span class="qname" title="MeloTTS">MeloTTS</span></span><span class="qsub" title="Cloudflare · MP3 输出 · 多语言">Cloudflare · MP3 输出 · 多语言</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#F6821F"></span><span class="qname" title="Deepgram Aura 1 (Cloudflare Workers AI)">Deepgram Aura 1 (Cloudflare Workers AI)</span></span><span class="qsub" title="Cloudflare · MP3 输出 · 英文 · 共享 10,000 Neurons/天">Cloudflare · MP3 输出 · 英文 · 共享 10,000 Neurons/天</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#F6821F"></span><span class="qname" title="Deepgram Aura 2 · 英语 (Cloudflare Workers AI)">Deepgram Aura 2 · 英语 (Cloudflare Workers AI)</span></span><span class="qsub" title="Cloudflare · MP3 输出 · 英文 · 共享 10,000 Neurons/天">Cloudflare · MP3 输出 · 英文 · 共享 10,000 Neurons/天</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#F6821F"></span><span class="qname" title="Deepgram Aura 2 · 西班牙语 (Cloudflare Workers AI)">Deepgram Aura 2 · 西班牙语 (Cloudflare Workers AI)</span></span><span class="qsub" title="Cloudflare · MP3 输出 · 西班牙语 · 共享 10,000 Neurons/天">Cloudflare · MP3 输出 · 西班牙语 · 共享 10,000 Neurons/天</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#4285F4"></span><span class="qname" title="Gemini 3.1 Flash TTS Preview">Gemini 3.1 Flash TTS Preview</span></span><span class="qsub" title="Google · WAV/PCM · 30+ 音色">Google · WAV/PCM · 30+ 音色</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#4285F4"></span><span class="qname" title="Gemini 2.5 Flash TTS">Gemini 2.5 Flash TTS</span></span><span class="qsub" title="Google · WAV/PCM · 30+ 音色">Google · WAV/PCM · 30+ 音色</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#F55036"></span><span class="qname" title="Whisper Large v3 Turbo (Groq)">Whisper Large v3 Turbo (Groq)</span></span><span class="qsub" title="Groq · 免费额度 · 25 MB 上传">Groq · 免费额度 · 25 MB 上传</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#F55036"></span><span class="qname" title="Whisper Large v3 (Groq)">Whisper Large v3 (Groq)</span></span><span class="qsub" title="Groq · 免费额度 · 25 MB 上传">Groq · 免费额度 · 25 MB 上传</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#F6821F"></span><span class="qname" title="Whisper Large v3 Turbo (Cloudflare Workers AI)">Whisper Large v3 Turbo (Cloudflare Workers AI)</span></span><span class="qsub" title="Cloudflare · Workers AI 免费额度">Cloudflare · Workers AI 免费额度</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#F6821F"></span><span class="qname" title="Whisper (Cloudflare Workers AI)">Whisper (Cloudflare Workers AI)</span></span><span class="qsub" title="Cloudflare · Workers AI 免费额度">Cloudflare · Workers AI 免费额度</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#F6821F"></span><span class="qname" title="Deepgram Nova-3 (Cloudflare Workers AI)">Deepgram Nova-3 (Cloudflare Workers AI)</span></span><span class="qsub" title="Cloudflare · Workers AI 免费额度">Cloudflare · Workers AI 免费额度</span></div><div class="qitem col"><span class="qhead"><span class="qdot" style="background:#F6821F"></span><span class="qname" title="Whisper Tiny English (Cloudflare Workers AI)">Whisper Tiny English (Cloudflare Workers AI)</span></span><span class="qsub" title="Cloudflare · Workers AI 免费额度">Cloudflare · Workers AI 免费额度</span></div>
+  </div>
+  <p class="note">额度数据实时同步自路由后台，仅供参详；实际可用模型与调度，仍以路由实时评分为准。OpenAI 与 Anthropic 双协议，各线路皆通。</p>
+</section>
+
+<section class="wrap">
+  <h2>接入方式</h2>
+  <p class="lead">语音合成走 /v1/audio/speech；语音识别（Whisper / Deepgram）亦备有 OpenAI 兼容端点。</p>
+  <div class="grid">
+    <div class="card">
+  <div class="card-head"><h3>调用端点</h3><span class="tag tag-blue">OpenAI 兼容</span></div>
+  <p>OpenAI 兼容语音合成端点。</p>
+  <div class="endpoint"><code>https://ai.cowmc.net/v1/audio/speech</code><button class="copy" type="button" data-copy="https://ai.cowmc.net/v1/audio/speech">复制</button></div>
+  
+</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="/">首页</a>
+      <a href="/services">AI 中转</a>
+      <a href="/demo">在线体验</a>
+      <a href="/claude">Claude Code</a>
+      <a href="/mc">MC 服务器</a>
+      <a href="/quota">额度展示</a>
+      <a href="/config">接入配置</a>
+      <a href="/projects">其他作品</a>
+      <a href="/blog">博客</a>
+      <a href="/more">其他入口</a>
+    </div>
+    <p class="foot-contact"><span data-contact-label>写封信来</span> · <a href="mailto:vibecoder@cowmc.net" title="写信给 cowmc">vibecoder@cowmc.net</a></p>
+    <p>© 2026 cowmc.net · AI 聚合中转服务</p>
+  </div>
+</footer>
+
+<script src="/assets/app.dde0e2a736.js"></script>
+</body>
+</html>

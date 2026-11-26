@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 在线体验 · cowmc</title>
+<meta name="description" content="cowmc AI 在线体验：免注册、免 API Key，直接对话体验真实中转线路；支持自选免费模型（auto 智能路由 / 极速 / 均衡 / 通用），流式输出、多轮上下文。">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141c" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.cowmc.net/demo">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cowmc">
+<meta property="og:title" content="AI 在线体验 · cowmc">
+<meta property="og:description" content="cowmc AI 在线体验：免注册、免 API Key，直接对话体验真实中转线路；支持自选免费模型（auto 智能路由 / 极速 / 均衡 / 通用），流式输出、多轮上下文。">
+<meta property="og:url" content="https://www.cowmc.net/demo">
+<meta property="og:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 在线体验 · cowmc">
+<meta name="twitter:description" content="cowmc AI 在线体验：免注册、免 API Key，直接对话体验真实中转线路；支持自选免费模型（auto 智能路由 / 极速 / 均衡 / 通用），流式输出、多轮上下文。">
+<meta name="twitter:image" content="https://www.cowmc.net/assets/img/preview-models.png">
+
+<link rel="stylesheet" href="/assets/style.8461ec23bc.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/"><span class="logo">C</span> cowmc</a>
+    <div class="topbar-actions">
+      <button class="login-btn" id="authBtn" type="button" aria-haspopup="dialog">登录</button>
+      <button class="hamburger" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="t">导航</span>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭菜单">&times;</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="/" data-nav><span class="idx">01</span>首页</a>
+    <a href="/services" data-nav><span class="idx">02</span>AI 中转</a>
+    <a href="/demo" data-nav><span class="idx">03</span>在线体验</a>
+    <a href="/claude" data-nav><span class="idx">04</span>Claude Code</a>
+    <a href="/mc" data-nav><span class="idx">05</span>MC 服务器</a>
+    <a href="/quota" data-nav><span class="idx">06</span>额度展示</a>
+    <a href="/config" data-nav><span class="idx">07</span>接入配置</a>
+    <a href="/projects" data-nav><span class="idx">08</span>其他作品</a>
+    <a href="/blog" data-nav><span class="idx">09</span>博客</a>
+    <a href="/more" data-nav><span class="idx">10</span>其他入口</a>
+  </nav>
+  <div class="drawer-foot">
+    <span class="t">快捷入口</span>
+    <div class="drawer-gated" data-gate="admin" data-render="drawer">
+      <span class="locked-item">Clash 控制台 · 登录后可见</span>
+      <span class="locked-item">樱花隧道面板 · 登录后可见</span>
+    </div>
+  </div>
+</aside>
+
+<header class="hero page">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="/">首页</a><span class="sep">/</span>AI 在线体验</p>
+    <h1>AI 在线体验</h1>
+    <p class="sub">免注册、免密钥，打开就能聊。这里跑的正是 cowmc 线路背后的真实模型——觉得合手，便把同一套接口带去正式接入。</p>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="chat">
+    <div class="chat-head">
+      <div class="chat-title"><span class="dot"></span>cowmc AI 在线体验</div>
+      <img class="demo-gal-portrait" id="demoGalPortrait" src="/assets/gal-act-idle.webp" alt="大肥鱼立绘" title="大肥鱼演出模式" hidden>
+      <div class="chat-actions">
+        <button class="gal-toggle" id="chatGal" type="button" aria-pressed="false">大肥鱼演出</button>
+        <label class="model-pick">模型
+          <select id="chatModel" aria-label="选择模型">
+            <optgroup label="免费体验 · 可直接选择">
+              <option value="auto" selected>auto · 智能路由（推荐）</option>
+              <option value="agnes-2.5-flash">agnes-2.5-flash · 极速</option>
+              <option value="aion-3.0-mini">aion-3.0-mini · 轻快</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite · 均衡</option>
+              <option value="deepseek-v4-flash">deepseek-v4-flash · 通用</option>
+            </optgroup>
+            <optgroup label="会员专享 · 完整列表（开通后可用）" data-member="1">
+              <option disabled>Claude Opus 4.5 · 会员</option>
+              <option disabled>Claude Sonnet 4.5 · 会员</option>
+              <option disabled>GPT-5.6 Luna · 会员</option>
+              <option disabled>Kimi K3 · 会员</option>
+              <option disabled>GLM-5.3 · 会员</option>
+              <option disabled>DeepSeek V4 Pro · 会员</option>
+            </optgroup>
+          </select>
+        </label>
+        <button class="chat-clear" id="chatClear" type="button">清空对话</button>
+      </div>
+    </div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-input">
+      <textarea id="chatText" rows="1" maxlength="2000" placeholder="输入你的问题，Enter 发送 / Shift+Enter 换行（单条最多 2000 字）"></textarea>
+      <button class="chat-send" id="chatSend" type="button">发送</button>
+    </div>
+    <div class="chat-foot">免费体验由 cowmc AI 中转驱动 · 单条最多 2000 字、回复最多 512 tokens · 每 IP 限 10 次/分钟 · AI 生成内容仅供参考</div>
+  </div>
+  <p class="hint-models">下拉框的「会员专享」分组为<strong>完整会员模型列表</strong>（实时同步，共 <b id="memberTotal">200+</b> 个），全部展示、不可点选；免费体验目前开放 5 个轻量模型。想用 Claude、GPT、Gemini 等高级模型？<a href="/services">前往服务入口</a> 开通会员线路，或 <a href="/config">查看接入配置</a> 直接接入。</p>
+</section>
+
+<section class="wrap">
+  <h2>为何值得一试</h2>
+  <p class="lead">演示背后，便是 cowmc 对外提供的同一条线路——绝非缩水，所见即所得。</p>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-head"><h3>免 Key 直用</h3><span class="tag tag-green">零门槛</span></div>
+      <p>不用注册、不用申请密钥、不用装任何东西——打开页面就能对话，先感受效果，再谈接入。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>多模型自由切换</h3><span class="tag tag-blue">自由</span></div>
+      <p>auto 智能路由自动挑当前最优；想指定也行，极速 / 均衡 / 通用多款免费模型任你切换对比。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>与正式线路同源</h3><span class="tag tag-purple">真实</span></div>
+      <p>演示走的就是正式中转的同一条链路，模型能力与响应风格完全一致，体验即预览。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>双协议无缝迁移</h3><span class="tag tag-amber">兼容</span></div>
+      <p>正式接入同时兼容 OpenAI 与 Anthropic 两套协议，Claude Code 等工具改两行环境变量即可用。</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>从体验到接入，三步足矣</h2>
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>先聊几轮</h4>
+        <p>在上面随便问点什么，感受响应速度与回答质量；不满意就换个模型再试。</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>获取 API Key</h4>
+        <p>联系管理员获取公共或会员线路的 Key——会员线路每月享有 每月 <b data-quota-inline="monthlyTokensShort">4.1B</b>（<b data-quota-inline="monthlyYi">41</b> 亿）Token 额度。</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>指向接入地址</h4>
+        <p>把客户端 Base URL 指向对应线路，填入 Key 即可调用；完整示例见 <a href="/config">接入配置</a>。</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>常见问题</h2>
+  <div class="acc">
+    <details>
+      <summary>演示要收费吗？</summary>
+      <div class="acc-body">
+        <p>完全免费，无需登录。为保护免费资源，单条消息限 2000 字、回复最多 512 tokens、每 IP 每分钟 10 次；正式线路的额度则充足得多，见 <a href="/quota">额度展示</a>。</p>
+      </div>
+    </details>
+    <details>
+      <summary>有些模型为何点不得？</summary>
+      <div class="acc-body">
+        <p>「会员专享」分组展示的是完整会员模型清单（实时同步）——Claude、GPT、Gemini 等高级模型属于会员线路资源，不在免费体验范围内，因此全部灰色显示、不可点选。接入会员线路后即可正常调用。</p>
+      </div>
+    </details>
+    <details>
+      <summary>体验与正式接入，差在哪？</summary>
+      <div class="acc-body">
+        <p>模型能力同源。正式线路提供更多模型（含高级模型）、更大上下文、更高并发，并支持 OpenAI + Anthropic 双协议，适合真正跑业务。</p>
+      </div>
+    </details>
+    <details>
+      <summary>回复偶尔失败或迟缓？</summary>
+      <div class="acc-body">
+        <p>免费上游偶有波动属正常现象。可以点击气泡上的「重试」，或切换到其他模型（<code>agnes-2.5-flash</code> 通常最快）再试。</p>
+      </div>
+    </details>
+  </div>
+  <p class="note">想领密钥、取 1 亿共享余额，或用 SDK 接入？见 <a href="https://pro.cowmc.net" target="_blank" rel="noopener">pro 站点</a>、<a href="/services">服务入口</a> 与 <a href="/claude">Claude Code 接入</a>。</p>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="/">首页</a>
+      <a href="/services">AI 中转</a>
+      <a href="/demo">在线体验</a>
+      <a href="/claude">Claude Code</a>
+      <a href="/mc">MC 服务器</a>
+      <a href="/quota">额度展示</a>
+      <a href="/config">接入配置</a>
+      <a href="/projects">其他作品</a>
+      <a href="/blog">博客</a>
+      <a href="/more">其他入口</a>
+    </div>
+    <p class="foot-contact"><span data-contact-label>写封信来</span> · <a href="mailto:vibecoder@cowmc.net" title="写信给 cowmc">vibecoder@cowmc.net</a></p>
+    <p>© 2026 cowmc.net · AI 聚合中转服务 · <a href="#" data-gal-open title="藏着一个模式">旮旯</a></p>
+    <p class="foot-icp"><a href="https://icp.h-acker.cc/?keyword=20267891" target="_blank" rel="noopener">HackICP备20267891号</a></p>
+  </div>
+</footer>
+
+<script src="/assets/app.dde0e2a736.js"></script>
+</body>
+</html>
