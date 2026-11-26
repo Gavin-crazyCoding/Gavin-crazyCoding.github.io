@@ -141,12 +141,12 @@ cowmcBindCopy();
       iconEl.dataset.loaded = '1';
       iconEl.addEventListener('load', function () { iconEl.hidden = false; });
       iconEl.addEventListener('error', function () { iconEl.dataset.loaded = ''; });
-      iconEl.src = '/api/mc-icon.png';
+      iconEl.src = window.__cowmcApiBase + '/api/mc-icon.png';
     }
     if (live) live.textContent = online ? ('当前在线 ' + players + ' · 版本 ' + ver) : '服务器暂时离线';
   }
   function load() {
-    fetch('/api/mc-status', { cache: 'no-store' }).then(function (r) {
+    fetch(window.__cowmcApiBase + '/api/mc-status', { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(render).catch(function () {
@@ -490,7 +490,7 @@ cowmcBindCopy();
     }
     return '其他';
   }
-  fetch('/api/models').then(function (res) {
+  fetch(window.__cowmcApiBase + '/api/models').then(function (res) {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return res.json();
   }).then(function (j) {
@@ -1264,7 +1264,7 @@ cowmcBindCopy();
   /* 仅当页面存在额度钩子时才请求，避免无谓的上游查询 */
   if (!document.querySelector('[data-quota-stat],[data-quota-inline],[data-quota-count],[data-quota-list],[data-quota-updated],[data-quota-search]')) return;
 
-  fetch('/api/quota', { cache: 'no-store' }).then(function (res) {
+  fetch(window.__cowmcApiBase + '/api/quota', { cache: 'no-store' }).then(function (res) {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return res.json();
   }).then(function (d) {
@@ -4134,7 +4134,7 @@ cowmcBindCopy();
   if (window.__cowmcStats) return;
   window.__cowmcStats = true;
 
-  var API = '/api/stats';
+  var API = window.__cowmcApiBase + '/api/stats';
   var nodes = document.querySelectorAll('[data-stat]');
   if (!nodes.length) return;
 
