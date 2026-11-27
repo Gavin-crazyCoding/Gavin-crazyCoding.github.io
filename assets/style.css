@@ -124,11 +124,13 @@ p code,.lead code,.note code,summary code,.pstep code,.card p code,.acc-body cod
 .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:52px}
 .brand{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;letter-spacing:-0.01em;color:var(--foreground);text-decoration:none}
 .brand:hover{opacity:.75;text-decoration:none}
-/* 参考站品牌标记：8px 实心圆点（隐藏原 "C" 字符）*/
+/* 站点中心图标：新徽章图（浏览器标签/主屏/顶栏统一）*/
 .logo{
-  width:8px;height:8px;border-radius:999px;flex:none;
-  background:var(--foreground);font-size:0;line-height:0;overflow:hidden;
+  width:28px;height:28px;border-radius:999px;flex:none;object-fit:cover;
+  display:block;overflow:hidden;
+  box-shadow:0 0 0 1px color-mix(in oklab,var(--foreground) 14%,transparent);
 }
+.brand:hover .logo{transform:rotate(-8deg);transition:transform .3s var(--ease-spring)}
 .topbar-actions{display:flex;align-items:center;gap:8px}
 
 /* 登录按钮（参考站 outline 按钮）*/
