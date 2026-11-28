@@ -37,15 +37,10 @@
   var VERIFY = 'https://www.cowmc.net/api/seal/verify';
   var host = location.hostname.toLowerCase().replace(/\.$/, '');
   var isLocal = host === 'localhost' || host === '127.0.0.1';
-  // 官方域名单写死在这里，不跟可被克隆者改写的 REAL 常量走：
-  // 只改 REAL 不会再把自己伪装成官方域、骗进可被 hook 的 wipe 分支。
-  var OFFICIAL_HOSTS = {
-    'www.cowmc.net': 1,
-    'cowmc.net': 1,
-    'pro.cowmc.net': 1,
-    'gavin-crazycoding.github.io': 1
-  };
-  var isOfficialHost = Object.prototype.hasOwnProperty.call(OFFICIAL_HOSTS, host);
+  // 官方域直接字符串比较，不查表、不用 hasOwnProperty：
+  // 克隆页可以改写 Object.prototype.hasOwnProperty 让查表恒为真。
+  var isOfficialHost = host === 'www.cowmc.net' || host === 'cowmc.net' ||
+                       host === 'pro.cowmc.net' || host === 'gavin-crazycoding.github.io';
   // 锁屏状态只认闭包变量：window.__cowmcSealLocked 仅供外部观察，
   // 克隆页预置它不会再让 lock() 提前返回（v4 的 82 字节绕过）。
   var _locked = false;
@@ -450,6 +445,6 @@ curl https://pro.cowmc.net/v1/messages \
 </footer>
 
 <script>window.__cowmcApiBase='https://www.cowmc.net';</script>
-<script src="/assets/app.b0499977ed.js"></script>
+<script src="/assets/app.e1adbaf5d9.js" integrity="sha384-aFiETqecRqbpOq+tverErepRkdei3jQFLBgIISJ8QVXXIEkNGGDm7Nts1O9ZTvEv"></script>
 </body>
 </html>

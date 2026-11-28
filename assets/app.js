@@ -4319,8 +4319,8 @@ cowmcBindCopy();
     if (!m) { location.replace('https://www.cowmc.net/?seal=missing'); return; }
     var declared = ((m.getAttribute('content') || '').split('|')[0] || '').toLowerCase();
     // 声明的域名必须既是官方域、又等于当前域名：克隆站改 meta 也过不了
-    var OFFICIAL = { 'www.cowmc.net': 1, 'cowmc.net': 1 };
-    if (!Object.prototype.hasOwnProperty.call(OFFICIAL, declared) || declared !== h) {
+    // 直接字符串比较：不查表、不依赖 hasOwnProperty（原型方法可被 hook）
+    if ((declared !== 'www.cowmc.net' && declared !== 'cowmc.net') || declared !== h) {
       location.replace('https://www.cowmc.net/?seal=missing');
       return;
     }
