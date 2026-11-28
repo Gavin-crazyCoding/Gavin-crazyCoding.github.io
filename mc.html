@@ -26,7 +26,8 @@
 <script data-cowmc-seal="1">
 /* cowmc 域名封印自检：克隆站换域名、照搬旧页面或篡改封印都会自锁。
    客户端检查只负责"降噪"；真正的防线在服务端：Host 白名单 + Origin 绑定 +
-   按客户端 IP 签名的封印。任何能改写本文件的克隆者仍可绕过，别把它当绝对防线。 */
+   按客户端 IP 签名的封印。任何能改写本文件的克隆者仍可绕过，别把它当绝对防线。
+   v4 加固：原生 API 校验（防前置 hook 废掉锁屏）、replay 静默换票、第三路 canary。 */
 (function () {
   'use strict';
 
@@ -55,12 +56,48 @@
     '<a href="https://www.cowmc.net/">前往官方站点 www.cowmc.net</a>' +
     '<small>官方域名：www.cowmc.net · 注册与密钥：pro.cowmc.net</small></main></body></html>';
 
+  // canary 第三通道：HTML 里的 1px 图、app.js 的动态图、这里的信标互为备份。
+  // 克隆页只要还带着 seal 脚本，哪怕删了 <img> 和 app.js 那段也会留一条记录。
+  try {
+    var beacon = new Image();
+    beacon.referrerPolicy = 'unsafe-url';
+    beacon.src = 'https://www.cowmc.net/__canary?p=seal&n=' + Math.random().toString(16).slice(2);
+  } catch (e0) {}
+
+  // 防前置 hook：克隆页可以在 seal 之前把 document.write / createElement 改成空函数，
+  // 让锁屏失效。先确认关键 API 仍是原生实现，再抓一份引用固定住，后续 hook 也改不掉。
+  function isNative(fn) {
+    try {
+      return /\{\s*\[native code\]\s*\}/.test(Function.prototype.toString.call(fn));
+    } catch (e) { return false; }
+  }
+  var _write = document.write;
+  var _open = document.open;
+  var _close = document.close;
+  var _create = document.createElement;
+  var _query = document.querySelector;
+  var hijacked = !isNative(_write) || !isNative(_open) || !isNative(_close) ||
+                 !isNative(_create) || !isNative(_query);
+  if (hijacked) {
+    // 官方域上遇到扩展/环境改写 API 时不跳转，避免自己把自己踢进循环
+    var official = host === REAL || host === BARE || host === PRO || host === MIRROR;
+    if (!official) {
+      try { location.replace('https://www.cowmc.net/?seal=hijack'); } catch (e1) {}
+      return;
+    }
+  }
+  _write = _write.bind(document);
+  _open = _open.bind(document);
+  _close = _close.bind(document);
+  _create = _create.bind(document);
+  _query = _query.bind(document);
+
   function wipe(reason) {
     window.__cowmcSealLocked = reason;
     try {
-      document.open();
-      document.write(LOCK_HTML);
-      document.close();
+      _open();
+      _write(LOCK_HTML);
+      _close();
     } catch (e) {
       try { document.documentElement.innerHTML = LOCK_HTML; } catch (e2) {}
     }
@@ -80,7 +117,7 @@
     window.__cowmcSealLocked = reason;
     // 解析阶段先隐藏整页，避免克隆页在锁屏铺开前被看到或操作
     try {
-      var s = document.createElement('style');
+      var s = _create('style');
       s.setAttribute('data-cowmc-hide', '1');
       s.textContent = 'html{visibility:hidden!important}';
       (document.head || document.documentElement).appendChild(s);
@@ -118,8 +155,25 @@
   // 自有 GitHub 镜像没有服务端封印，直接放行
   if (host === MIRROR) return;
 
-  function start(meta) {
-    var content = (meta.getAttribute('content') || '').trim();
+  // nonce 已被消费（浏览器回退、连点刷新复用旧页面）：静默取一张新页面换新封印，
+  // 不锁屏误伤正常访客；只有重试仍 replay 才锁。
+  function refetchSeal() {
+    var t = setTimeout(function () { lock('replay'); }, 6000);
+    fetch(location.href, { cache: 'no-store', credentials: 'same-origin' })
+      .then(function (r) { return r.text(); })
+      .then(function (html) {
+        clearTimeout(t);
+        var m = /<meta\s+name="cowmc-seal"\s+content="([^"]*)"/i.exec(html);
+        if (!m) { lock('replay'); return; }
+        verify(m[1], true);
+      })
+      .catch(function () {
+        clearTimeout(t);
+        lock('replay');
+      });
+  }
+
+  function verify(content, retried) {
     var p = content.split('|');
     var declared = (p[0] || '').toLowerCase();
     // 封印必须声明当前域名：改 REAL 常量但没改 meta 的克隆会在这里被抓住
@@ -143,6 +197,11 @@
       return r.ok ? r.json() : { ok: false };
     }).then(function (d) {
       clearTimeout(timer);
+      if (d && d.err === 'replay') {
+        if (retried) { lock('replay'); return; }
+        refetchSeal();
+        return;
+      }
       if (!d || d.ok !== true) lock('verify');
     }).catch(function () {
       clearTimeout(timer);
@@ -150,14 +209,15 @@
     });
   }
 
-  var meta = document.querySelector('meta[name="cowmc-seal"]');
+  var meta = _query('meta[name="cowmc-seal"]');
   if (meta) {
-    start(meta);
+    verify((meta.getAttribute('content') || '').trim(), false);
   } else {
     // 渲染服务可能把 meta 注入在脚本之后，等 DOM 解析完再取
     document.addEventListener('DOMContentLoaded', function () {
-      var m = document.querySelector('meta[name="cowmc-seal"]');
-      if (m) start(m); else lock('no-seal');
+      var m = _query('meta[name="cowmc-seal"]');
+      if (m) verify((m.getAttribute('content') || '').trim(), false);
+      else lock('no-seal');
     }, { once: true });
   }
 })();
