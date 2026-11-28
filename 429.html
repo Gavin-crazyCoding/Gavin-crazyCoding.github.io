@@ -45,8 +45,8 @@
 /* cowmc 域名封印自检：克隆站换域名、照搬旧页面或篡改封印都会自锁。
    客户端检查只负责"降噪"；真正的防线在服务端：Host 白名单 + Origin 绑定 +
    按客户端 IP 签名的封印。任何能改写本文件的克隆者仍可绕过，别把它当绝对防线。
-   v5 加固：锁屏状态改闭包私有（防预置 __cowmcSealLocked）、非官方域锁屏直接
-   location.replace 回官方站（不依赖 document.write，hook 掉写 API 也无效）。 */
+   v6 加固：官方域名写死成表（不跟可改的 REAL 走）、非官方域只跳转不回退 wipe、
+   执行证明 data-cowmc-seal-ran（seal 被改 type/src 没跑时由 app.js 兜底跳转）。 */
 (function () {
   'use strict';
 
