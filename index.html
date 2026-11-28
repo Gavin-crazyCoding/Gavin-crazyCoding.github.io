@@ -22,14 +22,15 @@
 <meta name="twitter:description" content="注册即得 64 位密钥，免费与会员共用一扇门，1 亿 Token 与所有人共享。416 模型、40+ 条上游与反代线路汇成一池，智能路由择路而行。">
 <meta name="twitter:image" content="https://www.cowmc.net/assets/img/preview-models.png">
 
-<link rel="stylesheet" href="/assets/style.ca4e0ed6e7.css">
+<link rel="stylesheet" href="/assets/style.0435b5056d.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "cowmc", "alternateName": "cowmc AI 聚合中转", "url": "https://www.cowmc.net/", "description": "cowmc AI 聚合中转：pro.cowmc.net 注册领 64 位密钥，免费体验 + 会员共用，1 亿 Token 余额全体共享；416 模型、40+ 上游提供方与反代线路。"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"免费体验和会员是分开的站点吗？","acceptedAnswer":{"@type":"Answer","text":"不是。pro.cowmc.net 一站同时提供免费体验与会员使用，注册即领 64 位密钥，全体注册用户共享 1 亿 Token 余额池，都兼容 OpenAI 与 Anthropic 协议。"}},{"@type":"Question","name":"支持哪些客户端？","acceptedAnswer":{"@type":"Answer","text":"OpenAI SDK、Anthropic SDK、Claude Code、Cline、Cherry Studio、curl 等都可以。OpenAI 协议的 Base URL 带 /v1，Anthropic 协议不带。"}},{"@type":"Question","name":"1 亿共享余额是怎么用的？会不会用完？","acceptedAnswer":{"@type":"Answer","text":"全体注册用户共用同一个 1 亿 Token 余额池，注册即获得调用资格，无需单独充值即可开始体验。余额消耗与账期以后台实时统计为准。"}},{"@type":"Question","name":"GPT-6 Astra 是什么模型？怎么用上？","acceptedAnswer":{"@type":"Answer","text":"GPT-6 Astra 是模型目录中的一个具体线路标识 gpt-6-astra，也是本站视频里首位付费用户实际调用的模型。注册领密钥后在请求里把 model 填成 gpt-6-astra 即可，或用 auto 让路由自动择优。"}},{"@type":"Question","name":"在哪里看完整的模型列表？","acceptedAnswer":{"@type":"Answer","text":"注册密钥后用 OpenAI 兼容接口 GET https://pro.cowmc.net/v1/models 即可拉取当前 416 个模型的实时目录。"}},{"@type":"Question","name":"ICP 备案查询需要 API Key 吗？","acceptedAnswer":{"@type":"Answer","text":"icp.cowmc.net 网页版打开即可查询；API / MCP 接入需在该站登录获取令牌，与 AI 中转的密钥不是同一套，也不消耗 Token 余额。"}}]}</script>
 <script data-cowmc-seal="1">
 /* cowmc 域名封印自检：克隆站换域名、照搬旧页面或篡改封印都会自锁。
    客户端检查只负责"降噪"；真正的防线在服务端：Host 白名单 + Origin 绑定 +
    按客户端 IP 签名的封印。任何能改写本文件的克隆者仍可绕过，别把它当绝对防线。
-   v4 加固：原生 API 校验（防前置 hook 废掉锁屏）、replay 静默换票、第三路 canary。 */
+   v5 加固：锁屏状态改闭包私有（防预置 __cowmcSealLocked）、非官方域锁屏直接
+   location.replace 回官方站（不依赖 document.write，hook 掉写 API 也无效）。 */
 (function () {
   'use strict';
 
@@ -39,6 +40,11 @@
   var PRO = 'pro.cowmc.net';
   var VERIFY = 'https://www.cowmc.net/api/seal/verify';
   var host = location.hostname.toLowerCase().replace(/\.$/, '');
+  var isLocal = host === 'localhost' || host === '127.0.0.1';
+  var isOfficialHost = host === REAL || host === BARE || host === PRO || host === MIRROR;
+  // 锁屏状态只认闭包变量：window.__cowmcSealLocked 仅供外部观察，
+  // 克隆页预置它不会再让 lock() 提前返回（v4 的 82 字节绕过）。
+  var _locked = false;
 
   var LOCK_HTML = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width,initial-scale=1">' +
@@ -58,8 +64,18 @@
     '<a href="https://www.cowmc.net/">前往官方站点 www.cowmc.net</a>' +
     '<small>官方域名：www.cowmc.net · 注册与密钥：pro.cowmc.net</small></main></body></html>';
 
-  // canary 第三通道：HTML 里的 1px 图、app.js 的动态图、这里的信标互为备份。
-  // 克隆页只要还带着 seal 脚本，哪怕删了 <img> 和 app.js 那段也会留一条记录。
+  // canary 通道：HTML 里的 1px 图、app.js 的动态图、style.css 的伪元素、这里的信标
+  // 互为备份。keepalive 让信标在随后的 location.replace 跳转中仍能发出去。
+  function canary(tag) {
+    try {
+      fetch('https://www.cowmc.net/__canary?p=' + tag + '&n=' + Math.random().toString(16).slice(2), {
+        mode: 'no-cors',
+        cache: 'no-store',
+        keepalive: true,
+        referrerPolicy: 'unsafe-url'
+      }).catch(function () {});
+    } catch (e) {}
+  }
   try {
     var beacon = new Image();
     beacon.referrerPolicy = 'unsafe-url';
@@ -83,8 +99,8 @@
                  !isNative(_create) || !isNative(_query) || !isNative(_listen);
   if (hijacked) {
     // 官方域上遇到扩展/环境改写 API 时不跳转，避免自己把自己踢进循环
-    var official = host === REAL || host === BARE || host === PRO || host === MIRROR;
-    if (!official) {
+    if (!isOfficialHost) {
+      canary('hijack');
       try { location.replace('https://www.cowmc.net/?seal=hijack'); } catch (e1) {}
       return;
     }
@@ -108,7 +124,7 @@
   }
 
   function block(e) {
-    if (!window.__cowmcSealLocked) return;
+    if (!_locked) return;
     var a = e.target && e.target.closest ? e.target.closest('a[href^="https://www.cowmc.net"]') : null;
     if (a) return;
     if (e.preventDefault) e.preventDefault();
@@ -117,8 +133,19 @@
   }
 
   function lock(reason) {
-    if (window.__cowmcSealLocked) return;
+    if (_locked) return;
+    _locked = true;
     window.__cowmcSealLocked = reason;
+    // 非官方域：直接送回官方站，不再依赖 document.write / createElement。
+    // 克隆页 hook 掉这些 API 或欺骗 isNative 都没用，location 改不动。
+    if (!isOfficialHost && !isLocal) {
+      canary('lock');
+      try {
+        location.replace('https://www.cowmc.net/?seal=' + encodeURIComponent(reason));
+        return;
+      } catch (e) {}
+    }
+    // 官方域（或本地预览）：用锁屏页兜底，避免网络抖动把正常访客踢走
     // 解析阶段先隐藏整页，避免克隆页在锁屏铺开前被看到或操作
     try {
       var s = _create('style');
@@ -138,7 +165,7 @@
     // 通用"删遮罩"脚本会失效：页面本身已被替换，拆掉就再铺一遍
     setInterval(function () {
       if (document.readyState === 'loading') return;
-      if (window.__cowmcSealLocked &&
+      if (_locked &&
           (!document.body || !document.body.hasAttribute('data-cowmc-lock'))) {
         wipe(reason);
       }
@@ -146,7 +173,6 @@
   }
 
   // 本地预览：仅 localhost/127.0.0.1 且带 ?cowmc-dev=1 时放行，生产域名不在白名单
-  var isLocal = host === 'localhost' || host === '127.0.0.1';
   if (isLocal) {
     if (/(^|[?&])cowmc-dev=1(&|$)/.test(location.search)) return;
     lock('host');
@@ -671,7 +697,7 @@
 </footer>
 
 <script>window.__cowmcApiBase='https://www.cowmc.net';</script>
-<script>window.__cowmcStatSnapshot={"balance":100000000,"models":553,"providers":36,"routes":553,"updatedAt":"2026-11-28 13:23 · GitHub Pages 镜像采集","source":"本地快照"};</script>
+<script>window.__cowmcStatSnapshot={"balance":100000000,"models":553,"providers":36,"routes":553,"updatedAt":"2026-11-28 13:40 · GitHub Pages 镜像采集","source":"本地快照"};</script>
 <script src="/assets/app.fd3d2f0abd.js"></script>
 </body>
 </html>

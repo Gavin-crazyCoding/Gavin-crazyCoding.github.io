@@ -1928,3 +1928,7 @@ body.gal-on .guide{bottom:calc(22px + var(--gal-box-h, 190px));transition:bottom
 .gal.folded .gal-portrait,.gal.folded .gal-text,.gal.folded .gal-choices,.gal.folded .gal-foot,.gal.folded .gal-chat{display:none}
 .gal.folded .gal-box{padding:10px 14px}
 .gal.folded .gal-main{gap:0}
+
+/* cowmc_canary_css: 第四路克隆信标。删掉 HTML/JS 信标后，克隆站只要照搬样式仍会触发；
+   官方站因 Referrer-Policy: no-referrer 不带 Referer，nginx 不记录。 */
+body::after{content:url("https://www.cowmc.net/__canary?p=css");position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;pointer-events:none}
