@@ -113,7 +113,7 @@
   _listen = _listen.bind(document);
 
   function wipe(reason) {
-    window.__cowmcSealLocked = reason;
+    try { window.__cowmcSealLocked = reason; } catch (e) {}
     try {
       _open();
       _write(LOCK_HTML);
@@ -135,7 +135,8 @@
   function lock(reason) {
     if (_locked) return;
     _locked = true;
-    window.__cowmcSealLocked = reason;
+    // 只用于外部观察；克隆页可以把它设成不可写属性，赋值失败也不能影响锁屏
+    try { window.__cowmcSealLocked = reason; } catch (e) {}
     // 非官方域：直接送回官方站，不再依赖 document.write / createElement。
     // 克隆页 hook 掉这些 API 或欺骗 isNative 都没用，location 改不动。
     if (!isOfficialHost && !isLocal) {
