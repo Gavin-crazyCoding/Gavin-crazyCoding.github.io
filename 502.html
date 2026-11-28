@@ -93,8 +93,9 @@
   var _close = document.close;
   var _create = document.createElement;
   var _query = document.querySelector;
+  var _listen = document.addEventListener;
   var hijacked = !isNative(_write) || !isNative(_open) || !isNative(_close) ||
-                 !isNative(_create) || !isNative(_query);
+                 !isNative(_create) || !isNative(_query) || !isNative(_listen);
   if (hijacked) {
     // 官方域上遇到扩展/环境改写 API 时不跳转，避免自己把自己踢进循环
     var official = host === REAL || host === BARE || host === PRO || host === MIRROR;
@@ -108,6 +109,7 @@
   _close = _close.bind(document);
   _create = _create.bind(document);
   _query = _query.bind(document);
+  _listen = _listen.bind(document);
 
   function wipe(reason) {
     window.__cowmcSealLocked = reason;
@@ -144,7 +146,7 @@
     });
     // DOM 解析完再整体替换；解析阶段 document.open 会重入解析器
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function () { wipe(reason); }, { once: true });
+      _listen('DOMContentLoaded', function () { wipe(reason); }, { once: true });
     } else {
       wipe(reason);
     }
@@ -231,7 +233,7 @@
     verify((meta.getAttribute('content') || '').trim(), false);
   } else {
     // 渲染服务可能把 meta 注入在脚本之后，等 DOM 解析完再取
-    document.addEventListener('DOMContentLoaded', function () {
+    _listen('DOMContentLoaded', function () {
       var m = _query('meta[name="cowmc-seal"]');
       if (m) verify((m.getAttribute('content') || '').trim(), false);
       else lock('no-seal');
