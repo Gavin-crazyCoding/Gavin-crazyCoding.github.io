@@ -4304,3 +4304,27 @@ cowmcBindCopy();
   }
   if (document.body) c(); else document.addEventListener('DOMContentLoaded', c, { once: true });
 })();
+
+/* cowmc_seal_proof: seal 被改 type/src 没执行时，由 app.js 兜底送回官方站。
+   只查"跑没跑"，不查"校验过没过"——校验失败由 seal 自己处理，避免误伤慢网络。 */
+(function () {
+  try {
+    var h = location.hostname.toLowerCase().replace(/\.$/, '');
+    if (h === 'gavin-crazycoding.github.io' || h === 'localhost' || h === '127.0.0.1') return;
+    if (!document.querySelector('meta[name="cowmc-seal"]')) return;
+    // 已经因缺封印被送回来过一次就不再跳，避免扩展拦截内联脚本时死循环
+    if (/(^|[?&])seal=missing(&|$)/.test(location.search)) return;
+    function check() {
+      try {
+        if (!document.documentElement.hasAttribute('data-cowmc-seal-ran')) {
+          location.replace('https://www.cowmc.net/?seal=missing');
+        }
+      } catch (e) {}
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { setTimeout(check, 500); }, { once: true });
+    } else {
+      setTimeout(check, 500);
+    }
+  } catch (e) {}
+})();

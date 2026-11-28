@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<meta name="cowmc-seal" content="www.cowmc.net|0|static-fallback|static-fallback">
 <meta charset="utf-8">
 <link rel="icon" href="/favicon.ico?v=5b2c123e2a">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=5b2c123e2a">
@@ -32,17 +33,24 @@
 (function () {
   'use strict';
 
-  var REAL = 'www.cowmc.net';
-  var BARE = 'cowmc.net';
   var MIRROR = 'gavin-crazycoding.github.io';
-  var PRO = 'pro.cowmc.net';
   var VERIFY = 'https://www.cowmc.net/api/seal/verify';
   var host = location.hostname.toLowerCase().replace(/\.$/, '');
   var isLocal = host === 'localhost' || host === '127.0.0.1';
-  var isOfficialHost = host === REAL || host === BARE || host === PRO || host === MIRROR;
+  // 官方域名单写死在这里，不跟可被克隆者改写的 REAL 常量走：
+  // 只改 REAL 不会再把自己伪装成官方域、骗进可被 hook 的 wipe 分支。
+  var OFFICIAL_HOSTS = {
+    'www.cowmc.net': 1,
+    'cowmc.net': 1,
+    'pro.cowmc.net': 1,
+    'gavin-crazycoding.github.io': 1
+  };
+  var isOfficialHost = Object.prototype.hasOwnProperty.call(OFFICIAL_HOSTS, host);
   // 锁屏状态只认闭包变量：window.__cowmcSealLocked 仅供外部观察，
   // 克隆页预置它不会再让 lock() 提前返回（v4 的 82 字节绕过）。
   var _locked = false;
+  // 执行证明：app.js 会检查这个属性，seal 被改 type/src 没跑时由 app.js 兜底跳转
+  try { document.documentElement.setAttribute('data-cowmc-seal-ran', '1'); } catch (e) {}
 
   var LOCK_HTML = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width,initial-scale=1">' +
@@ -100,7 +108,9 @@
     if (!isOfficialHost) {
       canary('hijack');
       try { location.replace('https://www.cowmc.net/?seal=hijack'); } catch (e1) {}
-      return;
+      // 跳转失败也不回退到可被 hook 的 wipe：直接清空页面并中断
+      try { document.documentElement.innerHTML = ''; } catch (e2) {}
+      throw new Error('cowmc-seal');
     }
   }
   _write = _write.bind(document);
@@ -141,8 +151,10 @@
       canary('lock');
       try {
         location.replace('https://www.cowmc.net/?seal=' + encodeURIComponent(reason));
-        return;
       } catch (e) {}
+      // 跳转失败也不回退到可被 hook 的 wipe：清空页面并中断
+      try { document.documentElement.innerHTML = ''; } catch (e2) {}
+      throw new Error('cowmc-seal');
     }
     // 官方域（或本地预览）：用锁屏页兜底，避免网络抖动把正常访客踢走
     // 解析阶段先隐藏整页，避免克隆页在锁屏铺开前被看到或操作
@@ -177,7 +189,7 @@
     lock('host');
     return;
   }
-  if (host !== REAL && host !== BARE && host !== MIRROR && host !== PRO) {
+  if (!isOfficialHost) {
     lock('host');
     return;
   }
@@ -231,7 +243,9 @@
         refetchSeal();
         return;
       }
-      if (!d || d.ok !== true) lock('verify');
+      if (!d || d.ok !== true) { lock('verify'); return; }
+      // 校验通过：给 app.js 留一个"封印确实跑过且通过"的标记
+      try { document.documentElement.setAttribute('data-cowmc-seal-ok', content); } catch (e) {}
     }).catch(function () {
       clearTimeout(timer);
       lock('network');
@@ -354,6 +368,6 @@
 </footer>
 
 <script>window.__cowmcApiBase='https://www.cowmc.net';</script>
-<script src="/assets/app.fd3d2f0abd.js"></script>
+<script src="/assets/app.bbefbdc796.js"></script>
 </body>
 </html>
