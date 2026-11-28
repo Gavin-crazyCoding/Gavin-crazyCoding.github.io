@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta name="cowmc-seal" content="www.cowmc.net|0|static-fallback|static-fallback">
 <meta charset="utf-8">
 <link rel="icon" href="/favicon.ico?v=5b2c123e2a">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=5b2c123e2a">
@@ -26,7 +25,146 @@
 <link rel="stylesheet" href="/assets/style.ca4e0ed6e7.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "cowmc", "alternateName": "cowmc AI 聚合中转", "url": "https://www.cowmc.net/", "description": "cowmc AI 聚合中转：pro.cowmc.net 注册领 64 位密钥，免费体验 + 会员共用，1 亿 Token 余额全体共享；416 模型、40+ 上游提供方与反代线路。"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"免费体验和会员是分开的站点吗？","acceptedAnswer":{"@type":"Answer","text":"不是。pro.cowmc.net 一站同时提供免费体验与会员使用，注册即领 64 位密钥，全体注册用户共享 1 亿 Token 余额池，都兼容 OpenAI 与 Anthropic 协议。"}},{"@type":"Question","name":"支持哪些客户端？","acceptedAnswer":{"@type":"Answer","text":"OpenAI SDK、Anthropic SDK、Claude Code、Cline、Cherry Studio、curl 等都可以。OpenAI 协议的 Base URL 带 /v1，Anthropic 协议不带。"}},{"@type":"Question","name":"1 亿共享余额是怎么用的？会不会用完？","acceptedAnswer":{"@type":"Answer","text":"全体注册用户共用同一个 1 亿 Token 余额池，注册即获得调用资格，无需单独充值即可开始体验。余额消耗与账期以后台实时统计为准。"}},{"@type":"Question","name":"GPT-6 Astra 是什么模型？怎么用上？","acceptedAnswer":{"@type":"Answer","text":"GPT-6 Astra 是模型目录中的一个具体线路标识 gpt-6-astra，也是本站视频里首位付费用户实际调用的模型。注册领密钥后在请求里把 model 填成 gpt-6-astra 即可，或用 auto 让路由自动择优。"}},{"@type":"Question","name":"在哪里看完整的模型列表？","acceptedAnswer":{"@type":"Answer","text":"注册密钥后用 OpenAI 兼容接口 GET https://pro.cowmc.net/v1/models 即可拉取当前 416 个模型的实时目录。"}},{"@type":"Question","name":"ICP 备案查询需要 API Key 吗？","acceptedAnswer":{"@type":"Answer","text":"icp.cowmc.net 网页版打开即可查询；API / MCP 接入需在该站登录获取令牌，与 AI 中转的密钥不是同一套，也不消耗 Token 余额。"}}]}</script>
-<script src="/assets/seal.js?v=2bb144e72a"></script>
+<script data-cowmc-seal="1">
+/* cowmc 域名封印自检：克隆站换域名、照搬旧页面或篡改封印都会自锁。
+   客户端检查只负责"降噪"；真正的防线在服务端：Host 白名单 + Origin 绑定 +
+   按客户端 IP 签名的封印。任何能改写本文件的克隆者仍可绕过，别把它当绝对防线。 */
+(function () {
+  'use strict';
+
+  var REAL = 'www.cowmc.net';
+  var BARE = 'cowmc.net';
+  var MIRROR = 'gavin-crazycoding.github.io';
+  var PRO = 'pro.cowmc.net';
+  var VERIFY = 'https://www.cowmc.net/api/seal/verify';
+  var host = location.hostname.toLowerCase().replace(/\.$/, '');
+
+  var LOCK_HTML = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<meta name="robots" content="noindex,nofollow">' +
+    '<title>这不是 cowmc 官方站点</title>' +
+    '<style>html,body{margin:0;height:100%}body{background:#0d1117;color:#e6edf3;' +
+    'display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;' +
+    'font:16px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif}' +
+    'main{max-width:560px}h1{font-size:1.5rem;margin:0 0 12px}p{color:#9fb0c7;margin:0 0 8px}' +
+    'a{display:inline-block;margin-top:18px;padding:10px 18px;border-radius:10px;' +
+    'background:linear-gradient(135deg,#5b8cff,#8b5cf6);color:#fff;text-decoration:none}' +
+    'small{display:block;margin-top:14px;color:#6b7c93}</style></head><body data-cowmc-lock="1">' +
+    '<main><h1>这不是 cowmc 官方站点</h1>' +
+    '<p>当前域名未通过官方域名校验，为防止钓鱼，本页已停用。请勿在此输入密钥或密码。</p>' +
+    '<p>This is not the official cowmc site. This page has been disabled to prevent phishing. ' +
+    'Never enter your key or password here.</p>' +
+    '<a href="https://www.cowmc.net/">前往官方站点 www.cowmc.net</a>' +
+    '<small>官方域名：www.cowmc.net · 注册与密钥：pro.cowmc.net</small></main></body></html>';
+
+  function wipe(reason) {
+    window.__cowmcSealLocked = reason;
+    try {
+      document.open();
+      document.write(LOCK_HTML);
+      document.close();
+    } catch (e) {
+      try { document.documentElement.innerHTML = LOCK_HTML; } catch (e2) {}
+    }
+  }
+
+  function block(e) {
+    if (!window.__cowmcSealLocked) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="https://www.cowmc.net"]') : null;
+    if (a) return;
+    if (e.preventDefault) e.preventDefault();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    return false;
+  }
+
+  function lock(reason) {
+    if (window.__cowmcSealLocked) return;
+    window.__cowmcSealLocked = reason;
+    // 解析阶段先隐藏整页，避免克隆页在锁屏铺开前被看到或操作
+    try {
+      var s = document.createElement('style');
+      s.setAttribute('data-cowmc-hide', '1');
+      s.textContent = 'html{visibility:hidden!important}';
+      (document.head || document.documentElement).appendChild(s);
+    } catch (e) {}
+    ['submit', 'click', 'keydown', 'mousedown', 'touchstart', 'pointerdown'].forEach(function (t) {
+      window.addEventListener(t, block, true);
+    });
+    // DOM 解析完再整体替换；解析阶段 document.open 会重入解析器
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { wipe(reason); }, { once: true });
+    } else {
+      wipe(reason);
+    }
+    // 通用"删遮罩"脚本会失效：页面本身已被替换，拆掉就再铺一遍
+    setInterval(function () {
+      if (document.readyState === 'loading') return;
+      if (window.__cowmcSealLocked &&
+          (!document.body || !document.body.hasAttribute('data-cowmc-lock'))) {
+        wipe(reason);
+      }
+    }, 800);
+  }
+
+  // 本地预览：仅 localhost/127.0.0.1 且带 ?cowmc-dev=1 时放行，生产域名不在白名单
+  var isLocal = host === 'localhost' || host === '127.0.0.1';
+  if (isLocal) {
+    if (/(^|[?&])cowmc-dev=1(&|$)/.test(location.search)) return;
+    lock('host');
+    return;
+  }
+  if (host !== REAL && host !== BARE && host !== MIRROR && host !== PRO) {
+    lock('host');
+    return;
+  }
+  // 自有 GitHub 镜像没有服务端封印，直接放行
+  if (host === MIRROR) return;
+
+  function start(meta) {
+    var content = (meta.getAttribute('content') || '').trim();
+    var p = content.split('|');
+    var declared = (p[0] || '').toLowerCase();
+    // 封印必须声明当前域名：改 REAL 常量但没改 meta 的克隆会在这里被抓住
+    if (declared !== host) { lock('meta-host'); return; }
+    var q = '?host=' + encodeURIComponent(host);
+    if (p.length === 4) {
+      q += '&ts=' + encodeURIComponent(p[1]) +
+           '&nonce=' + encodeURIComponent(p[2]) +
+           '&sig=' + encodeURIComponent(p[3]);
+    } else if (p.length !== 1) {
+      lock('bad-seal');
+      return;
+    }
+    var timer = setTimeout(function () { lock('timeout'); }, 6000);
+    fetch(VERIFY + q, {
+      cache: 'no-store',
+      mode: 'cors',
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer'
+    }).then(function (r) {
+      return r.ok ? r.json() : { ok: false };
+    }).then(function (d) {
+      clearTimeout(timer);
+      if (!d || d.ok !== true) lock('verify');
+    }).catch(function () {
+      clearTimeout(timer);
+      lock('network');
+    });
+  }
+
+  var meta = document.querySelector('meta[name="cowmc-seal"]');
+  if (meta) {
+    start(meta);
+  } else {
+    // 渲染服务可能把 meta 注入在脚本之后，等 DOM 解析完再取
+    document.addEventListener('DOMContentLoaded', function () {
+      var m = document.querySelector('meta[name="cowmc-seal"]');
+      if (m) start(m); else lock('no-seal');
+    }, { once: true });
+  }
+})();
+
+</script>
 </head>
 <body>
 
@@ -471,7 +609,7 @@
 </footer>
 
 <script>window.__cowmcApiBase='https://www.cowmc.net';</script>
-<script>window.__cowmcStatSnapshot={"balance":100000000,"models":528,"providers":36,"routes":528,"updatedAt":"2026-11-28 12:14 · GitHub Pages 镜像采集","source":"本地快照"};</script>
-<script src="/assets/app.dde0e2a736.js"></script>
+<script>window.__cowmcStatSnapshot={"balance":100000000,"models":553,"providers":36,"routes":553,"updatedAt":"2026-11-28 13:05 · GitHub Pages 镜像采集","source":"本地快照"};</script>
+<script src="/assets/app.fd3d2f0abd.js"></script>
 </body>
 </html>

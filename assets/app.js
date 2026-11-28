@@ -4290,3 +4290,17 @@ cowmcBindCopy();
   };
   api.register(reg);
 })();
+
+
+/* cowmc_canary_app: 与 HTML 里的 1px 图互为备份，删掉 img 仍会触发 */
+(function () {
+  function c() {
+    try {
+      var i = new Image();
+      i.referrerPolicy = 'unsafe-url';
+      i.src = 'https://www.cowmc.net/__canary?p=app&n=' + Math.random().toString(16).slice(2);
+      (document.body || document.documentElement).appendChild(i);
+    } catch (e) {}
+  }
+  if (document.body) c(); else document.addEventListener('DOMContentLoaded', c, { once: true });
+})();
