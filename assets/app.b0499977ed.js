@@ -4311,9 +4311,19 @@ cowmcBindCopy();
   try {
     var h = location.hostname.toLowerCase().replace(/\.$/, '');
     if (h === 'gavin-crazycoding.github.io' || h === 'localhost' || h === '127.0.0.1') return;
-    if (!document.querySelector('meta[name="cowmc-seal"]')) return;
     // 已经因缺封印被送回来过一次就不再跳，避免扩展拦截内联脚本时死循环
     if (/(^|[?&])seal=missing(&|$)/.test(location.search)) return;
+    var m = document.querySelector('meta[name="cowmc-seal"]');
+    // 非镜像页面必须有封印 meta，且声明的域名必须是当前域名：
+    // 删掉 meta、或把整页搬到别的域名，都会在这里被抓住
+    if (!m) { location.replace('https://www.cowmc.net/?seal=missing'); return; }
+    var declared = ((m.getAttribute('content') || '').split('|')[0] || '').toLowerCase();
+    // 声明的域名必须既是官方域、又等于当前域名：克隆站改 meta 也过不了
+    var OFFICIAL = { 'www.cowmc.net': 1, 'cowmc.net': 1 };
+    if (!Object.prototype.hasOwnProperty.call(OFFICIAL, declared) || declared !== h) {
+      location.replace('https://www.cowmc.net/?seal=missing');
+      return;
+    }
     function check() {
       try {
         if (!document.documentElement.hasAttribute('data-cowmc-seal-ran')) {
