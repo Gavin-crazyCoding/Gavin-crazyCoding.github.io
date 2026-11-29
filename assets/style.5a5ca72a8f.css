@@ -1302,6 +1302,7 @@ body{position:relative;background:var(--background)}
   .ripple{animation-duration:.01s}
   .jelly{animation:none}
   .liquid{transform:none}
+  .liquid::before,.liquid::after,.liquid i{animation:none}
 }
 
 
@@ -1366,39 +1367,102 @@ body{position:relative;background:var(--background)}
 }
 .card:hover,.post-card:hover,.feature-banner:hover,.product:hover,.price-box:hover{--glass-glow-hover:var(--glass-glow)}
 
-/* 流动色团：只保留明暗流动，不再有蓝紫绿 */
-.liquid{position:fixed;inset:-18%;z-index:-1;pointer-events:none;filter:blur(54px);opacity:.55}
-.no-bgfx .liquid i{animation:none}
+/* 屏幕中央的墨彩/油漆雾：彩色渐变缓慢旋转 + 不规则漂移，透过玻璃形成流体感 */
+.liquid{
+  position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+  opacity:.28;
+  --ink-blue:oklch(0.55 0.19 250);
+  --ink-violet:oklch(0.50 0.22 300);
+  --ink-cyan:oklch(0.62 0.14 195);
+  --ink-rose:oklch(0.58 0.19 10);
+  --ink-amber:oklch(0.70 0.15 75);
+}
+@media (prefers-color-scheme:dark){
+  .liquid{
+    opacity:.52;
+    --ink-blue:oklch(0.65 0.18 250);
+    --ink-violet:oklch(0.62 0.21 300);
+    --ink-cyan:oklch(0.75 0.13 195);
+    --ink-rose:oklch(0.70 0.18 10);
+    --ink-amber:oklch(0.82 0.14 75);
+  }
+}
+:root.dark .liquid{
+  opacity:.52;
+  --ink-blue:oklch(0.65 0.18 250);
+  --ink-violet:oklch(0.62 0.21 300);
+  --ink-cyan:oklch(0.75 0.13 195);
+  --ink-rose:oklch(0.70 0.18 10);
+  --ink-amber:oklch(0.82 0.14 75);
+}
+.no-bgfx .liquid::before,.no-bgfx .liquid::after,.no-bgfx .liquid i{animation:none}
 .no-bgfx .bg-fx{opacity:0}
-.liquid i{position:absolute;display:block;border-radius:50%;will-change:transform}
+
+/* 两层旋转墨色：一层锥形负责旋转，一层多团径向负责“油漆雾” */
+.liquid::before,.liquid::after{
+  content:"";position:absolute;left:50%;top:50%;
+  width:120vmax;height:120vmax;transform:translate(-50%,-50%);
+  border-radius:50%;pointer-events:none;will-change:transform;
+  -webkit-mask-image:radial-gradient(closest-side,#000 4%,#000 34%,transparent 64%);
+  mask-image:radial-gradient(closest-side,#000 4%,#000 34%,transparent 64%);
+}
+.liquid::before{
+  background:conic-gradient(from 0deg,
+    var(--ink-blue),var(--ink-violet) 14%,var(--ink-blue) 24%,
+    var(--ink-rose) 40%,var(--ink-amber) 54%,var(--ink-cyan) 68%,
+    var(--ink-violet) 82%,var(--ink-blue));
+  filter:blur(100px) saturate(1.2);
+  opacity:.55;
+  animation:inkSpin 90s linear infinite;
+}
+.liquid::after{
+  width:100vmax;height:100vmax;
+  background:
+    radial-gradient(38% 38% at 32% 36%,var(--ink-blue),transparent 70%),
+    radial-gradient(42% 40% at 66% 40%,var(--ink-violet),transparent 72%),
+    radial-gradient(36% 36% at 58% 66%,var(--ink-rose),transparent 70%),
+    radial-gradient(40% 40% at 42% 62%,var(--ink-cyan),transparent 72%),
+    radial-gradient(30% 30% at 50% 50%,var(--ink-amber),transparent 68%);
+  filter:blur(80px) saturate(1.15);
+  opacity:.9;
+  animation:inkSpin 120s linear infinite reverse;
+}
+@keyframes inkSpin{
+  0%{transform:translate(-50%,-50%) rotate(0) scale(1)}
+  50%{transform:translate(-50%,-50%) rotate(180deg) scale(1.08)}
+  100%{transform:translate(-50%,-50%) rotate(360deg) scale(1)}
+}
+
+/* 三团独立漂移的墨色，负责“无规则”变化 */
+.liquid i{position:absolute;display:block;border-radius:50%;will-change:transform;filter:blur(52px)}
 .liquid i:nth-child(1){
-  width:60vw;height:60vw;left:-8%;top:-10%;
-  background:radial-gradient(circle at 42% 42%,var(--blob),transparent 70%);
-  animation:blobA 30s ease-in-out infinite;
+  width:38vw;height:38vw;left:22%;top:18%;
+  background:radial-gradient(circle at 40% 40%,color-mix(in oklab,var(--ink-blue) 62%,transparent),transparent 68%);
+  animation:inkDriftA 32s ease-in-out infinite;
 }
 .liquid i:nth-child(2){
-  width:54vw;height:54vw;right:-6%;top:6%;
-  background:radial-gradient(circle at 55% 45%,var(--blob),transparent 70%);
-  animation:blobB 36s ease-in-out infinite;
+  width:36vw;height:36vw;right:14%;top:22%;
+  background:radial-gradient(circle at 55% 45%,color-mix(in oklab,var(--ink-violet) 60%,transparent),transparent 68%);
+  animation:inkDriftB 38s ease-in-out infinite;
 }
 .liquid i:nth-child(3){
-  width:56vw;height:56vw;left:22%;bottom:-16%;
-  background:radial-gradient(circle at 50% 50%,var(--blob),transparent 72%);
-  animation:blobC 42s ease-in-out infinite;
+  width:40vw;height:40vw;left:30%;bottom:10%;
+  background:radial-gradient(circle at 50% 50%,color-mix(in oklab,var(--ink-cyan) 55%,transparent),transparent 70%);
+  animation:inkDriftC 46s ease-in-out infinite;
 }
-@keyframes blobA{
-  0%,100%{transform:translate3d(0,0,0) scale(1);border-radius:52% 48% 62% 38%/46% 54% 46% 54%}
-  33%{transform:translate3d(7%,-5%,0) scale(1.1);border-radius:62% 38% 44% 56%/56% 44% 62% 38%}
-  66%{transform:translate3d(-4%,6%,0) scale(.95);border-radius:44% 56% 56% 44%/62% 38% 50% 50%}
+@keyframes inkDriftA{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  35%{transform:translate3d(8%,-6%,0) scale(1.14)}
+  70%{transform:translate3d(-5%,7%,0) scale(.94)}
 }
-@keyframes blobB{
-  0%,100%{transform:translate3d(0,0,0) scale(1);border-radius:58% 42% 46% 54%/48% 52% 56% 44%}
-  40%{transform:translate3d(-8%,7%,0) scale(.92);border-radius:44% 56% 60% 40%/56% 44% 44% 56%}
-  70%{transform:translate3d(4%,-6%,0) scale(1.08);border-radius:50% 50% 42% 58%/60% 40% 54% 46%}
+@keyframes inkDriftB{
+  0%,100%{transform:translate3d(0,0,0) scale(1.04)}
+  40%{transform:translate3d(-9%,8%,0) scale(.9)}
+  75%{transform:translate3d(6%,-5%,0) scale(1.12)}
 }
-@keyframes blobC{
-  0%,100%{transform:translate3d(0,0,0) scale(1);border-radius:48% 52% 54% 46%/52% 48% 58% 42%}
-  50%{transform:translate3d(6%,-8%,0) scale(1.12);border-radius:58% 42% 46% 54%/44% 56% 46% 54%}
+@keyframes inkDriftC{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(7%,-8%,0) scale(1.16)}
 }
 
 /* 板块也是一块玻璃板：保留厚度与高光，去掉蓝紫染色 */
