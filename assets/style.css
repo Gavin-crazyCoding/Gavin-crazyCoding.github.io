@@ -1194,7 +1194,7 @@ body{position:relative;background:var(--background)}
 .shot:hover .shot-frame{transform:translateY(-3px);box-shadow:0 24px 60px -34px oklch(0 0 0 / 45%)}
 
 /* 顶部数据概览条：纯文字数字，不做渐变字 */
-.statband{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--background)}
+.statband{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:color-mix(in oklab,var(--background) 58%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
 .statband-in{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:22px;padding-bottom:22px}
 .statband-item{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;position:relative}
 .statband-item+.statband-item::before{content:"";position:absolute;left:0;top:8%;height:84%;width:1px;background:var(--border)}
@@ -1370,7 +1370,8 @@ body{position:relative;background:var(--background)}
 /* 屏幕中央的墨彩/油漆雾：彩色渐变缓慢旋转 + 不规则漂移，透过玻璃形成流体感 */
 .liquid{
   position:fixed;inset:-10%;z-index:-1;pointer-events:none;
-  opacity:.28;
+  display:none;
+  opacity:.42;
   --ink-blue:oklch(0.55 0.19 250);
   --ink-violet:oklch(0.50 0.22 300);
   --ink-cyan:oklch(0.62 0.14 195);
@@ -1379,7 +1380,7 @@ body{position:relative;background:var(--background)}
 }
 @media (prefers-color-scheme:dark){
   .liquid{
-    opacity:.52;
+    opacity:.62;
     --ink-blue:oklch(0.65 0.18 250);
     --ink-violet:oklch(0.62 0.21 300);
     --ink-cyan:oklch(0.75 0.13 195);
@@ -1388,7 +1389,7 @@ body{position:relative;background:var(--background)}
   }
 }
 :root.dark .liquid{
-  opacity:.52;
+  opacity:.62;
   --ink-blue:oklch(0.65 0.18 250);
   --ink-violet:oklch(0.62 0.21 300);
   --ink-cyan:oklch(0.75 0.13 195);
@@ -1397,34 +1398,36 @@ body{position:relative;background:var(--background)}
 }
 .no-bgfx .liquid::before,.no-bgfx .liquid::after,.no-bgfx .liquid i{animation:none}
 .no-bgfx .bg-fx{opacity:0}
+/* 彩色墨雾默认关闭，由「个人设置 → 彩色墨雾」开启 */
+html.ink-on .liquid{display:block}
 
 /* 两层旋转墨色：一层锥形负责旋转，一层多团径向负责“油漆雾” */
 .liquid::before,.liquid::after{
   content:"";position:absolute;left:50%;top:50%;
-  width:120vmax;height:120vmax;transform:translate(-50%,-50%);
+  width:84vmax;height:84vmax;transform:translate(-50%,-50%);
   border-radius:50%;pointer-events:none;will-change:transform;
-  -webkit-mask-image:radial-gradient(closest-side,#000 4%,#000 34%,transparent 64%);
-  mask-image:radial-gradient(closest-side,#000 4%,#000 34%,transparent 64%);
+  -webkit-mask-image:radial-gradient(closest-side,#000 8%,#000 46%,transparent 66%);
+  mask-image:radial-gradient(closest-side,#000 8%,#000 46%,transparent 66%);
 }
 .liquid::before{
   background:conic-gradient(from 0deg,
     var(--ink-blue),var(--ink-violet) 14%,var(--ink-blue) 24%,
     var(--ink-rose) 40%,var(--ink-amber) 54%,var(--ink-cyan) 68%,
     var(--ink-violet) 82%,var(--ink-blue));
-  filter:blur(100px) saturate(1.2);
-  opacity:.55;
+  filter:blur(44px) saturate(1.35) contrast(1.08);
+  opacity:.7;
   animation:inkSpin 90s linear infinite;
 }
 .liquid::after{
-  width:100vmax;height:100vmax;
+  width:64vmax;height:64vmax;
   background:
     radial-gradient(38% 38% at 32% 36%,var(--ink-blue),transparent 70%),
     radial-gradient(42% 40% at 66% 40%,var(--ink-violet),transparent 72%),
     radial-gradient(36% 36% at 58% 66%,var(--ink-rose),transparent 70%),
     radial-gradient(40% 40% at 42% 62%,var(--ink-cyan),transparent 72%),
     radial-gradient(30% 30% at 50% 50%,var(--ink-amber),transparent 68%);
-  filter:blur(80px) saturate(1.15);
-  opacity:.9;
+  filter:blur(36px) saturate(1.3) contrast(1.08);
+  opacity:1;
   animation:inkSpin 120s linear infinite reverse;
 }
 @keyframes inkSpin{
@@ -1434,19 +1437,19 @@ body{position:relative;background:var(--background)}
 }
 
 /* 三团独立漂移的墨色，负责“无规则”变化 */
-.liquid i{position:absolute;display:block;border-radius:50%;will-change:transform;filter:blur(52px)}
+.liquid i{position:absolute;display:block;border-radius:50%;will-change:transform;filter:blur(34px)}
 .liquid i:nth-child(1){
-  width:38vw;height:38vw;left:22%;top:18%;
+  width:24vw;height:24vw;left:30%;top:28%;
   background:radial-gradient(circle at 40% 40%,color-mix(in oklab,var(--ink-blue) 62%,transparent),transparent 68%);
   animation:inkDriftA 32s ease-in-out infinite;
 }
 .liquid i:nth-child(2){
-  width:36vw;height:36vw;right:14%;top:22%;
+  width:22vw;height:22vw;right:22%;top:30%;
   background:radial-gradient(circle at 55% 45%,color-mix(in oklab,var(--ink-violet) 60%,transparent),transparent 68%);
   animation:inkDriftB 38s ease-in-out infinite;
 }
 .liquid i:nth-child(3){
-  width:40vw;height:40vw;left:30%;bottom:10%;
+  width:26vw;height:26vw;left:34%;bottom:22%;
   background:radial-gradient(circle at 50% 50%,color-mix(in oklab,var(--ink-cyan) 55%,transparent),transparent 70%);
   animation:inkDriftC 46s ease-in-out infinite;
 }

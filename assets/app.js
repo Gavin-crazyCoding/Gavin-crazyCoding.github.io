@@ -2210,6 +2210,8 @@ cowmcBindCopy();
 
   var KEY_JELLY = 'cowmc_jelly';
   var KEY_BG = 'cowmc_bg_on';
+  var KEY_INK = 'cowmc_ink_on';
+  document.documentElement.classList.toggle('ink-on', localStorage.getItem(KEY_INK) === '1');
   var HUES = { green: 150, cyan: 190, blue: 215, purple: 275, amber: 42 };
   var ORDER = [['green', '翠绿'], ['cyan', '青蓝'], ['blue', '宝蓝'], ['purple', '紫罗兰'], ['amber', '琥珀']];
 
@@ -2263,7 +2265,8 @@ cowmcBindCopy();
       '<button type="button" data-v="5">强劲</button>' +
     '</div></div>' +
     '<div class="set-row"><span>背景颜色</span><div class="set-swatches">' + swatches + '</div></div>' +
-    '<div class="set-row"><span>背景动画</span><button type="button" class="set-sw" role="switch" aria-label="背景动画"></button></div>' +
+    '<div class="set-row"><span>彩色墨雾</span><button type="button" class="set-sw" data-set="ink" role="switch" aria-label="彩色墨雾"></button></div>' +
+    '<div class="set-row"><span>背景动画</span><button type="button" class="set-sw" data-set="bg" role="switch" aria-label="背景动画"></button></div>' +
     '<p class="set-foot">设置只保存在这台设备上</p>';
 
   document.body.appendChild(mask);
@@ -2271,7 +2274,8 @@ cowmcBindCopy();
 
   var seg = panel.querySelector('.set-seg');
   var hueBox = panel.querySelector('.set-swatches');
-  var bgSw = panel.querySelector('.set-sw');
+  var bgSw = panel.querySelector('.set-sw[data-set="bg"]');
+  var inkSw = panel.querySelector('.set-sw[data-set="ink"]');
   var isDark = document.documentElement.classList.contains('dark') ||
     (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
 
@@ -2338,10 +2342,22 @@ cowmcBindCopy();
     else localStorage.setItem(KEY_BG, on ? '1' : '0');
   });
 
+  function paintInk() {
+    var on = localStorage.getItem(KEY_INK) === '1';
+    inkSw.setAttribute('aria-checked', on ? 'true' : 'false');
+  }
+  inkSw.addEventListener('click', function () {
+    var on = inkSw.getAttribute('aria-checked') !== 'true';
+    inkSw.setAttribute('aria-checked', on ? 'true' : 'false');
+    localStorage.setItem(KEY_INK, on ? '1' : '0');
+    document.documentElement.classList.toggle('ink-on', on);
+  });
+
   function open() {
     paintJelly(jellyLevel());
     paintHue(currentHue());
     paintBg();
+    paintInk();
     mask.classList.add('on');
     panel.classList.add('on');
     panel.setAttribute('aria-hidden', 'false');
@@ -3494,6 +3510,7 @@ cowmcBindCopy();
     '果冻手感': { en: 'Jelly feel', ja: 'ゼリー感', ko: '젤리 느낌' },
     '背景颜色': { en: 'Background color', ja: '背景色', ko: '배경색' },
     '背景动画': { en: 'Background animation', ja: '背景アニメーション', ko: '배경 애니메이션' },
+    '彩色墨雾': { en: 'Color ink mist', ja: 'カラーインクミスト', ko: '컬러 잉크 미스트', yue: '彩色墨霧' },
     '关闭': { en: 'Off', ja: 'オフ', ko: '끄기' },
     '极轻': { en: 'Ultra light', ja: '超軽量', ko: '매우 가볍게' },
     '很轻': { en: 'Very light', ja: 'とても軽く', ko: '아주 가볍게' },
