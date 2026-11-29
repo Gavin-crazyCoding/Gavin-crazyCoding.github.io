@@ -604,7 +604,7 @@ td code{background:transparent;border:none;padding:0;color:var(--foreground);fon
 .chat-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 /* 蓝胖鱼演出模式（demo 试验场） */
 .gal-toggle{border:1px solid var(--border);background:var(--surface);color:var(--foreground);border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer;transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
-.gal-toggle:hover{border-color:var(--c-green)}
+.gal-toggle:hover{border-color:color-mix(in oklab,var(--foreground) 30%,var(--border))}
 .gal-toggle.on{background:var(--foreground);color:var(--background);border-color:var(--foreground)}
 .demo-gal-portrait{width:42px;height:42px;border-radius:12px;object-fit:cover;border:1px solid var(--border);background:var(--surface);transition:opacity .12s ease,transform .28s var(--ease-spring);flex-shrink:0}
 .demo-gal-portrait[hidden]{display:none}
@@ -849,7 +849,7 @@ footer .foot-contact{margin:0 0 8px}
 .pipe-arrow{stroke:currentColor;stroke-width:1.5;marker-end:url(#pipeArrow)}
 .pipe-lab{fill:var(--muted-foreground);font-size:11px;font-weight:500}
 .pipe-strip{fill:color-mix(in oklab,var(--muted) 55%,transparent);stroke:var(--border);stroke-width:1;stroke-dasharray:5 4}
-.pipe-dot{fill:var(--c-green)}
+.pipe-dot{fill:var(--muted-foreground)}
 .pipe-strip-t{fill:var(--muted-foreground);font-size:12px}
 
 /* 三步接入 */
@@ -951,7 +951,7 @@ footer .foot-contact{margin:0 0 8px}
 .product .p-sub{margin:0 0 16px;color:var(--muted-foreground);font-size:14px;line-height:1.75;max-width:640px}
 .product .p-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 .product .p-list li{position:relative;padding-left:20px;font-size:13.5px;color:var(--muted-foreground);line-height:1.65}
-.product .p-list li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:2px;background:var(--c-green)}
+.product .p-list li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:2px;background:var(--muted-foreground)}
 .product .p-list strong{color:var(--foreground);font-weight:550}
 
 .price-box{
