@@ -3634,8 +3634,14 @@ cowmcBindCopy();
     translatePage();
   }
 
+  /* 不等 DOMContentLoaded：站点经 Cloudflare，Rocket Loader 会把脚本改异步，
+     DCL 可能迟迟不触发（线上实测一直停在 interactive），语言切换器和翻译就永远不初始化。
+     脚本在 body 末尾，节点已就绪，先直接跑一遍；DCL / load 再兜底。
+     injectSwitcher 有 .lang-seg 去重、translatePage 幂等，重复调用无副作用。 */
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
+    boot();
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+    window.addEventListener('load', boot, { once: true });
   } else {
     boot();
   }
@@ -4138,8 +4144,11 @@ cowmcBindCopy();
   };
 
   function boot() { addBadges(); refresh(); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
+  if (document.readyState === 'loading') {
+    boot();
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+    window.addEventListener('load', boot, { once: true });
+  } else boot();
 
   if (window.__cowmcI18n && window.__cowmcI18n.onChange) {
     window.__cowmcI18n.onChange(function () {
@@ -4359,7 +4368,9 @@ cowmcBindCopy();
       } catch (e) {}
     }
     if (document.readyState === 'loading') {
+      setTimeout(check, 500);
       document.addEventListener('DOMContentLoaded', function () { setTimeout(check, 500); }, { once: true });
+      window.addEventListener('load', function () { setTimeout(check, 500); }, { once: true });
     } else {
       setTimeout(check, 500);
     }
