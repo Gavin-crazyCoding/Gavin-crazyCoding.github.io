@@ -31,12 +31,12 @@
   --destructive:oklch(0.577 0.245 27.325);
   --overlay:oklch(0.24 0 0 / 45%);
 
-  /* 语义色（参考站 chart/syntax 色系，用于标签与状态）*/
-  --c-blue:oklch(0.55 0.19 255);
-  --c-purple:oklch(0.53 0.21 300);
-  --c-green:oklch(0.55 0.15 160);
-  --c-amber:oklch(0.62 0.13 75);
-  --c-cyan:oklch(0.58 0.11 220);
+  /* 语义色：只保留状态色，分类标签一律走中性灰（参考站无彩色标签）*/
+  --c-blue:oklch(0.45 0 0);
+  --c-purple:oklch(0.45 0 0);
+  --c-green:oklch(0.52 0.12 155);
+  --c-amber:oklch(0.58 0.11 75);
+  --c-cyan:oklch(0.45 0 0);
 
   --font-sans:'Geist Variable',ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
   --font-mono:'Geist Mono Variable',ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,'Liberation Mono',monospace;
@@ -49,42 +49,42 @@
 /* ---- 暗色（对应参考站 .dark；跟随系统，亦支持 html.dark 手动切换）---- */
 @media (prefers-color-scheme:dark){
   :root{
-    --background:oklch(0.168 0.012 265);
+    --background:oklch(0.135 0 0);
     --foreground:oklch(0.98 0 0);
-    --card:oklch(0.205 0.013 265);
-    --muted:oklch(0.248 0.013 265);
+    --card:oklch(0.175 0 0);
+    --muted:oklch(0.22 0 0);
     --muted-foreground:oklch(0.68 0 0);
-    --border:oklch(1 0 0 / 12%);
+    --border:oklch(1 0 0 / 10%);
     --primary:oklch(0.93 0 0);
     --primary-foreground:oklch(0.18 0 0);
     --ring:oklch(0.6 0 0);
     --destructive:oklch(0.704 0.191 22.216);
     --overlay:oklch(0 0 0 / 60%);
-    --c-blue:oklch(0.72 0.15 255);
-    --c-purple:oklch(0.72 0.16 300);
-    --c-green:oklch(0.75 0.15 160);
-    --c-amber:oklch(0.8 0.12 80);
-    --c-cyan:oklch(0.78 0.1 220);
+    --c-blue:oklch(0.68 0 0);
+    --c-purple:oklch(0.68 0 0);
+    --c-green:oklch(0.74 0.13 155);
+    --c-amber:oklch(0.78 0.11 80);
+    --c-cyan:oklch(0.68 0 0);
     color-scheme:dark;
   }
 }
 :root.dark{
-  --background:oklch(0.168 0.012 265);
+  --background:oklch(0.135 0 0);
   --foreground:oklch(0.98 0 0);
-  --card:oklch(0.205 0.013 265);
-  --muted:oklch(0.248 0.013 265);
+  --card:oklch(0.175 0 0);
+  --muted:oklch(0.22 0 0);
   --muted-foreground:oklch(0.68 0 0);
-  --border:oklch(1 0 0 / 12%);
+  --border:oklch(1 0 0 / 10%);
   --primary:oklch(0.93 0 0);
   --primary-foreground:oklch(0.18 0 0);
   --ring:oklch(0.6 0 0);
   --destructive:oklch(0.704 0.191 22.216);
   --overlay:oklch(0 0 0 / 60%);
-  --c-blue:oklch(0.72 0.15 255);
-  --c-purple:oklch(0.72 0.16 300);
-  --c-green:oklch(0.75 0.15 160);
-  --c-amber:oklch(0.8 0.12 80);
-  --c-cyan:oklch(0.78 0.1 220);
+  --c-blue:oklch(0.68 0 0);
+  --c-purple:oklch(0.68 0 0);
+  --c-green:oklch(0.74 0.13 155);
+  --c-amber:oklch(0.78 0.11 80);
+  --c-cyan:oklch(0.68 0 0);
   color-scheme:dark;
 }
 
@@ -313,10 +313,7 @@ h2{font-size:16px;font-weight:600;letter-spacing:-0.01em;margin:0 0 4px;color:va
   border-radius:999px;font-size:11.5px;font-weight:500;white-space:nowrap;
   border:1px solid transparent;
 }
-.tag-blue{color:var(--c-blue);background:color-mix(in oklab,var(--c-blue) 9%,transparent);border-color:color-mix(in oklab,var(--c-blue) 24%,transparent)}
-.tag-purple{color:var(--c-purple);background:color-mix(in oklab,var(--c-purple) 9%,transparent);border-color:color-mix(in oklab,var(--c-purple) 24%,transparent)}
-.tag-green{color:var(--c-green);background:color-mix(in oklab,var(--c-green) 9%,transparent);border-color:color-mix(in oklab,var(--c-green) 24%,transparent)}
-.tag-amber{color:var(--c-amber);background:color-mix(in oklab,var(--c-amber) 9%,transparent);border-color:color-mix(in oklab,var(--c-amber) 24%,transparent)}
+.tag-blue,.tag-purple,.tag-green,.tag-amber{color:var(--muted-foreground);background:var(--muted);border-color:var(--border)}
 .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
 
 /* 板块导航卡 */
@@ -328,14 +325,14 @@ h2{font-size:16px;font-weight:600;letter-spacing:-0.01em;margin:0 0 4px;color:va
 /* 独有特色横幅 */
 .feature-banner{
   display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
-  border:1px solid color-mix(in oklab,var(--c-green) 28%,transparent);border-radius:24px;
-  background:color-mix(in oklab,var(--c-green) 6%,var(--card));
+  border:1px solid var(--glass-line);border-radius:24px;
+  background:var(--glass-bg);
   padding:24px;color:var(--foreground);text-decoration:none;
   transition:border-color .2s var(--ease-out),transform .2s var(--ease-out),box-shadow .2s var(--ease-out);
 }
 .feature-banner:hover{
-  text-decoration:none;border-color:color-mix(in oklab,var(--c-green) 50%,transparent);
-  transform:translateY(-2px);box-shadow:0 12px 32px -16px color-mix(in oklab,var(--c-green) 35%,transparent);
+  text-decoration:none;border-color:color-mix(in oklab,var(--foreground) 24%,var(--border));
+  transform:translateY(-2px);box-shadow:0 12px 32px -16px oklch(0 0 0 / 30%);
 }
 .feature-banner h3{margin:10px 0 6px;font-size:16px;font-weight:600;letter-spacing:-0.01em}
 .feature-banner p{margin:0;color:var(--muted-foreground);font-size:13.5px;max-width:660px}
@@ -351,7 +348,7 @@ h2{font-size:16px;font-weight:600;letter-spacing:-0.01em;margin:0 0 4px;color:va
   background:color-mix(in oklab,var(--c-green) 8%,transparent);border-radius:999px;padding:3px 10px;
 }
 .feature-banner .fb-live:empty{display:none}
-.feature-banner .fb-live::before{content:"";width:6px;height:6px;border-radius:999px;background:var(--c-green);box-shadow:0 0 6px var(--c-green);animation:pulse 2s infinite}
+.feature-banner .fb-live::before{content:"";width:6px;height:6px;border-radius:999px;background:var(--c-green);animation:pulse 2s infinite}
 
 /* ---- 端点行 ---- */
 .endpoint{display:flex;align-items:center;gap:10px;margin-top:2px;flex-wrap:wrap}
@@ -372,52 +369,25 @@ h2{font-size:16px;font-weight:600;letter-spacing:-0.01em;margin:0 0 4px;color:va
 .copy.done{animation:pop .38s var(--ease-spring)}
 @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
 
-/* ---- 按钮（参考站 Button：rounded-lg + 实心主色）---- */
+/* ---- 按钮（参考站 Button：rounded-lg + 实心主色，无渐变无光晕）---- */
 .btn{
-  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  height:42px;padding:0 22px;border-radius:12px;
-  font-size:14px;font-weight:600;font-family:inherit;letter-spacing:-0.01em;
-  color:oklch(0.99 0 0);
-  background:linear-gradient(135deg,oklch(0.66 0.16 248) 0%,oklch(0.58 0.19 285) 54%,oklch(0.55 0.20 312) 100%);
-  border:1px solid oklch(1 0 0 / 20%);
-  cursor:pointer;text-decoration:none;overflow:hidden;isolation:isolate;
-  box-shadow:
-    inset 0 1px 0 oklch(1 0 0 / 28%),
-    inset 0 -1px 0 oklch(0 0 0 / 16%),
-    0 10px 26px -14px oklch(0.55 0.20 290 / 70%),
-    0 2px 6px oklch(0 0 0 / 12%);
-  transition:transform .22s var(--ease-out),box-shadow .3s var(--ease-out),filter .2s ease;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:40px;padding:0 18px;border-radius:8px;
+  font-size:14px;font-weight:500;font-family:inherit;letter-spacing:-0.01em;
+  color:var(--primary-foreground);
+  background:var(--primary);
+  border:1px solid transparent;
+  cursor:pointer;text-decoration:none;
+  transition:background .15s ease,opacity .15s ease;
 }
-.btn::after{
-  content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(105deg,transparent 30%,oklch(1 0 0 / 34%) 45%,oklch(1 0 0 / 12%) 54%,transparent 68%);
-  transform:translateX(-135%);
-  transition:transform .8s var(--ease-out);
-}
-.btn:hover{
-  text-decoration:none;transform:translateY(-2px);filter:saturate(1.06);
-  box-shadow:
-    inset 0 1px 0 oklch(1 0 0 / 34%),
-    inset 0 -1px 0 oklch(0 0 0 / 18%),
-    0 18px 38px -16px oklch(0.55 0.20 290 / 80%),
-    0 4px 10px oklch(0 0 0 / 14%);
-}
-.btn:hover::after{transform:translateX(135%)}
-.btn:active{transform:translateY(0) scale(.985)}
+.btn:hover{text-decoration:none;background:color-mix(in oklab,var(--primary) 86%,var(--background))}
+.btn:active{transform:translateY(1px)}
 .btn-ghost{
   color:var(--foreground);
-  background:color-mix(in oklab,var(--card) 74%,transparent);
-  border-color:color-mix(in oklab,var(--foreground) 14%,var(--border));
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  box-shadow:inset 0 1px 0 oklch(1 0 0 / 38%),0 6px 18px -14px oklch(0 0 0 / 40%);
+  background:var(--background);
+  border-color:var(--border);
 }
-.btn-ghost::after{display:none}
-.btn-ghost:hover{
-  background:var(--muted);
-  border-color:color-mix(in oklab,var(--foreground) 26%,var(--border));
-  filter:none;
-  box-shadow:inset 0 1px 0 oklch(1 0 0 / 30%),0 10px 24px -16px oklch(0 0 0 / 45%);
-}
+.btn-ghost:hover{background:var(--muted);border-color:color-mix(in oklab,var(--foreground) 20%,var(--border))}
 
 /* ---- 编号步骤 ---- */
 .steps{border:1px solid var(--border);border-radius:24px;background:var(--card);padding:4px 20px;box-shadow:0 1px 2px oklch(0 0 0 / 4%)}
@@ -485,7 +455,7 @@ td code{background:transparent;border:none;padding:0;color:var(--foreground);fon
 .status-pill .dot{width:7px;height:7px;border-radius:999px;background:var(--muted-foreground)}
 .status-pill.loading .dot{animation:pulse 1.4s infinite}
 .status-pill.online{color:var(--c-green);border-color:color-mix(in oklab,var(--c-green) 35%,transparent);background:color-mix(in oklab,var(--c-green) 8%,transparent)}
-.status-pill.online .dot{background:var(--c-green);box-shadow:0 0 8px var(--c-green)}
+.status-pill.online .dot{background:var(--c-green)}
 .status-pill.offline{color:var(--c-amber);border-color:color-mix(in oklab,var(--c-amber) 35%,transparent);background:color-mix(in oklab,var(--c-amber) 8%,transparent)}
 .status-pill.offline .dot{background:var(--c-amber)}
 .status-main{display:flex;gap:16px;align-items:center}
@@ -629,13 +599,13 @@ td code{background:transparent;border:none;padding:0;color:var(--foreground);fon
 .chat{border:1px solid var(--border);border-radius:24px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px oklch(0 0 0 / 4%)}
 .chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap}
 .chat-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
-.chat-title .dot{width:8px;height:8px;border-radius:999px;background:var(--c-green);box-shadow:0 0 8px var(--c-green);animation:pulse 2s infinite}
+.chat-title .dot{width:8px;height:8px;border-radius:999px;background:var(--c-green);animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 .chat-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 /* 蓝胖鱼演出模式（demo 试验场） */
 .gal-toggle{border:1px solid var(--border);background:var(--surface);color:var(--foreground);border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer;transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
 .gal-toggle:hover{border-color:var(--c-green)}
-.gal-toggle.on{background:var(--c-green);color:#04130a;border-color:var(--c-green);box-shadow:0 0 10px rgba(0,200,120,.4)}
+.gal-toggle.on{background:var(--foreground);color:var(--background);border-color:var(--foreground)}
 .demo-gal-portrait{width:42px;height:42px;border-radius:12px;object-fit:cover;border:1px solid var(--border);background:var(--surface);transition:opacity .12s ease,transform .28s var(--ease-spring);flex-shrink:0}
 .demo-gal-portrait[hidden]{display:none}
 .demo-gal-portrait.switching{opacity:0;transform:scale(.78) rotate(-5deg)}
@@ -911,7 +881,7 @@ footer .foot-contact{margin:0 0 8px}
   border:1px solid var(--border);border-radius:999px;padding:4px 12px;background:var(--muted);
   animation:heroIn .6s var(--ease-out) both;
 }
-.eyebrow .dot{width:6px;height:6px;border-radius:999px;background:var(--c-green);box-shadow:0 0 6px var(--c-green)}
+.eyebrow .dot{width:6px;height:6px;border-radius:999px;background:var(--c-green)}
 .hero-home h1{font-size:clamp(28px,5vw,44px);line-height:1.15;letter-spacing:-0.035em;margin:0 0 14px;max-width:860px}
 .hero-home .sub{max-width:720px}
 
@@ -1086,87 +1056,17 @@ footer .foot-contact{margin:0 0 8px}
 
 
 /* ============================================================
-   氛围与动态细节：渐变背景 / 网格纹理 / 光晕 / 引导 / 进度
+   氛围：纯中性底色，不用渐变 / 网格 / 光晕（对齐参考站）
    ============================================================ */
 
-body{position:relative}
-body::before{
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background-image:
-    linear-gradient(to right,color-mix(in oklab,var(--foreground) 3.2%,transparent) 1px,transparent 1px),
-    linear-gradient(to bottom,color-mix(in oklab,var(--foreground) 3.2%,transparent) 1px,transparent 1px);
-  background-size:64px 64px;
-  -webkit-mask-image:radial-gradient(ellipse 95% 62% at 50% 0%,#000 10%,transparent 78%);
-  mask-image:radial-gradient(ellipse 95% 62% at 50% 0%,#000 10%,transparent 78%);
-  opacity:.5;
-}
-@media (prefers-color-scheme:dark){
-  body{
-    background:
-      radial-gradient(1100px 640px at 6% -12%,color-mix(in oklab,var(--c-blue) 14%,transparent),transparent 62%),
-      radial-gradient(900px 540px at 94% -8%,color-mix(in oklab,var(--c-purple) 12%,transparent),transparent 64%),
-      radial-gradient(1000px 640px at 50% 110%,color-mix(in oklab,var(--c-green) 7%,transparent),transparent 62%),
-      var(--background);
-    background-attachment:fixed;
-  }
-  body::before{opacity:.85}
-  .card,.stat,.product,.post-card,.post-list,.steps,.table-wrap,.code-block,.price-box{
-    background-image:linear-gradient(180deg,color-mix(in oklab,var(--foreground) 3.5%,transparent),transparent 58%);
-  }
-  .card:hover,.post-card:hover{
-    box-shadow:0 20px 54px -30px oklch(0 0 0 / 75%),0 0 0 1px color-mix(in oklab,var(--c-blue) 20%,transparent);
-  }
-  .topbar{background:color-mix(in oklab,var(--background) 72%,transparent)}
-}
-@media (prefers-color-scheme:dark) and (prefers-reduced-motion:no-preference){
-  .hero-home::before,.hero-home::after{opacity:.9}
-}
-:root.dark body{
-  background:
-    radial-gradient(1100px 640px at 6% -12%,color-mix(in oklab,var(--c-blue) 14%,transparent),transparent 62%),
-    radial-gradient(900px 540px at 94% -8%,color-mix(in oklab,var(--c-purple) 12%,transparent),transparent 64%),
-    radial-gradient(1000px 640px at 50% 110%,color-mix(in oklab,var(--c-green) 7%,transparent),transparent 62%),
-    var(--background);
-  background-attachment:fixed;
-}
-
-/* hero 光晕 */
-.hero-home{position:relative;overflow:clip}
-.hero-home::before,.hero-home::after{
-  content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(54px);z-index:0;
-}
-.hero-home::before{
-  width:520px;height:520px;right:-90px;top:-220px;
-  background:radial-gradient(circle,color-mix(in oklab,var(--c-blue) 26%,transparent),transparent 68%);
-  animation:auroraA 18s ease-in-out infinite;
-}
-.hero-home::after{
-  width:440px;height:440px;left:-120px;top:-160px;
-  background:radial-gradient(circle,color-mix(in oklab,var(--c-purple) 20%,transparent),transparent 68%);
-  animation:auroraB 22s ease-in-out infinite;
-}
+body{position:relative;background:var(--background)}
+.hero-home{position:relative}
 .hero-home > .wrap{position:relative;z-index:1}
-@keyframes auroraA{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(36px,26px,0) scale(1.12)}}
-@keyframes auroraB{0%,100%{transform:translate3d(0,0,0) scale(1.05)}50%{transform:translate3d(-30px,20px,0) scale(.94)}}
 
-/* 暗色标题渐变（有 background-clip 才启用） */
-@supports (background-clip:text) or (-webkit-background-clip:text){
-  @media (prefers-color-scheme:dark){
-    .hero-home h1{
-      background:linear-gradient(104deg,var(--foreground) 8%,color-mix(in oklab,var(--c-blue) 62%,var(--foreground)) 48%,color-mix(in oklab,var(--c-purple) 55%,var(--foreground)) 68%,var(--foreground) 96%);
-      background-size:180% 100%;
-      -webkit-background-clip:text;background-clip:text;color:transparent;
-      animation:hueSlide 14s ease-in-out infinite;
-    }
-  }
-}
-@keyframes hueSlide{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-
-/* 顶部阅读进度 */
+/* 顶部阅读进度：只用前景色 */
 .scroll-progress{
   position:fixed;top:0;left:0;height:2px;width:0;z-index:55;pointer-events:none;
-  background:linear-gradient(90deg,var(--c-blue),var(--c-purple),var(--c-green));
-  box-shadow:0 0 12px color-mix(in oklab,var(--c-purple) 55%,transparent);
+  background:var(--foreground);
   transition:width .12s linear;
 }
 
@@ -1215,32 +1115,12 @@ body::before{
 
 
 /* ============================================================
-   3D 粒子背景（地球 / 字节点阵）+ 颜色切换
+   3D 粒子背景：保留单一色调的轻微运动，不再叠彩色色块
    ============================================================ */
-.bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;display:block;width:100%;height:100%}
-.guide-colors{
-  display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:999px;
-  background:color-mix(in oklab,var(--card) 78%,transparent);
-  border:1px solid var(--border);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-}
-.guide-colors button{
-  width:13px;height:13px;padding:0;border-radius:50%;cursor:pointer;
-  border:1px solid oklch(0 0 0 / 18%);background:var(--sw);opacity:.5;
-  transition:opacity .18s ease,transform .2s var(--ease-spring),box-shadow .2s ease;
-}
-.guide-colors button:hover{opacity:.9;transform:scale(1.12)}
-.guide-colors button.on{
-  opacity:1;transform:scale(1.06);
-  box-shadow:0 0 0 2px var(--background),0 0 0 3px color-mix(in oklab,var(--sw) 70%,transparent);
-}
-@media (prefers-reduced-motion:reduce){.bg-fx{opacity:.75}}
-
-
-.guide-colors button.custom{
-  background:conic-gradient(from 210deg,#f87171,#fbbf24,#34d399,#22d3ee,#60a5fa,#a78bfa,#f87171);
-  position:relative;overflow:hidden;
-}
+.bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;display:block;width:100%;height:100%;opacity:.42;filter:saturate(.35)}
+@media (prefers-color-scheme:dark){.bg-fx{opacity:.5}}
+/* 右侧浮动调色板是纯装饰，颜色入口统一收进「个人设置」*/
+.guide-colors{display:none}
 
 
 
@@ -1270,7 +1150,7 @@ body::before{
 }
 .marquee:hover .marquee-track{animation-play-state:paused}
 .marquee-track span{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
-.marquee-track span::before{content:"";width:5px;height:5px;border-radius:50%;background:color-mix(in oklab,var(--c-green) 70%,transparent)}
+.marquee-track span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--muted-foreground)}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* 文章目录 */
@@ -1299,7 +1179,7 @@ body::before{
   transition:opacity .25s var(--ease-out),transform .3s var(--ease-out);
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.toast::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c-green);box-shadow:0 0 8px var(--c-green)}
+.toast::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c-green)}
 @media (max-width:640px){.toast{bottom:74px;font-size:12.5px}}
 
 /* FAQ 间距 */
@@ -1309,12 +1189,12 @@ body::before{
 .shot-frame{transition:transform .3s var(--ease-out),box-shadow .3s var(--ease-out)}
 .shot:hover .shot-frame{transform:translateY(-3px);box-shadow:0 24px 60px -34px oklch(0 0 0 / 45%)}
 
-/* 顶部数据概览条 */
-.statband{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:linear-gradient(90deg,color-mix(in oklab,var(--c-green) 6%,transparent),color-mix(in oklab,var(--c-blue) 6%,transparent),color-mix(in oklab,var(--c-purple) 6%,transparent))}
+/* 顶部数据概览条：纯文字数字，不做渐变字 */
+.statband{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--background)}
 .statband-in{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:22px;padding-bottom:22px}
 .statband-item{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;position:relative}
 .statband-item+.statband-item::before{content:"";position:absolute;left:0;top:8%;height:84%;width:1px;background:var(--border)}
-.statband-item b{font-size:clamp(24px,4vw,38px);font-weight:700;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;line-height:1;background:linear-gradient(120deg,var(--foreground),color-mix(in oklab,var(--c-green) 75%,var(--foreground)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.statband-item b{font-size:clamp(24px,4vw,38px);font-weight:600;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;line-height:1;color:var(--foreground)}
 .statband-item span{font-size:12.5px;color:var(--muted-foreground)}
 @media (max-width:640px){.statband-in{grid-template-columns:repeat(2,1fr);row-gap:20px}.statband-item:nth-child(3)::before{display:none}}
 
@@ -1336,18 +1216,15 @@ body::before{
 .demo-video-side p{margin:0;font-size:13.5px;line-height:1.75;color:var(--muted-foreground)}
 @media (max-width:720px){.demo-video{grid-template-columns:1fr;justify-items:center}.demo-video-frame{max-width:360px}.dv-play{opacity:1}}
 
-/* 密钥提供方 / 反代线路标签云 */
+/* 密钥提供方 / 反代线路标签云：普通描边胶囊 */
 .provider-cloud{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .provider-cloud span{
-  position:relative;overflow:hidden;
   display:inline-block;padding:8px 15px;border:1px solid var(--border);border-radius:999px;
-  background:linear-gradient(135deg,color-mix(in oklab,var(--c-blue) 8%,var(--card)),color-mix(in oklab,var(--c-purple) 8%,var(--card)));
-  font-size:13px;font-weight:550;color:var(--foreground);
-  transition:transform .2s var(--ease-out),box-shadow .2s var(--ease-out);
+  background:var(--card);
+  font-size:13px;font-weight:500;color:var(--foreground);
+  transition:background .15s ease,border-color .15s ease;
 }
-.provider-cloud span::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(90px circle at var(--mx,50%) var(--my,50%),color-mix(in oklab,var(--c-blue) 30%,transparent),transparent 65%);opacity:0;transition:opacity .2s var(--ease-out)}
-.provider-cloud span:hover::before{opacity:1}
-.provider-cloud span:hover{transform:translateY(-3px);box-shadow:0 10px 22px -12px color-mix(in oklab,var(--c-blue) 55%,transparent)}
+.provider-cloud span:hover{background:var(--muted);border-color:color-mix(in oklab,var(--foreground) 20%,var(--border))}
 
 /* 减少动效 */
 @media (prefers-reduced-motion:reduce){
@@ -1359,110 +1236,14 @@ body::before{
 }
 
 
-/* 引导按钮加一点层次 */
-.guide-btn{
-  background:linear-gradient(180deg,color-mix(in oklab,var(--card) 92%,transparent),color-mix(in oklab,var(--muted) 86%,transparent));
-}
+/* 引导按钮：普通卡片表面，不做渐变 */
 .guide-btn svg{
   width:22px;height:22px;padding:4px;border-radius:50%;
   background:color-mix(in oklab,var(--foreground) 8%,transparent);
 }
 .guide-btn:hover svg{background:color-mix(in oklab,var(--foreground) 14%,transparent)}
 
-
-
-/* ============================================================
-   流体玻璃：半透明表面 + 流动色团 + 跟随光标的高光
-   ============================================================ */
-:root{
-  --glass-bg:color-mix(in oklab,var(--card) 42%,transparent);
-  --glass-line:color-mix(in oklab,var(--foreground) 11%,transparent);
-  --glass-hi:oklch(1 0 0 / 55%);
-  --glass-glow:color-mix(in oklab,var(--c-blue) 12%,transparent);
-  --glass-sheen:oklch(1 0 0 / 62%);
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --glass-bg:color-mix(in oklab,var(--card) 34%,transparent);
-    --glass-line:color-mix(in oklab,var(--foreground) 15%,transparent);
-    --glass-hi:oklch(1 0 0 / 12%);
-    --glass-glow:oklch(1 0 0 / 11%);
-    --glass-sheen:oklch(1 0 0 / 8%);
-  }
-}
-:root.dark{
-  --glass-bg:color-mix(in oklab,var(--card) 34%,transparent);
-  --glass-line:color-mix(in oklab,var(--foreground) 15%,transparent);
-  --glass-hi:oklch(1 0 0 / 12%);
-  --glass-glow:oklch(1 0 0 / 11%);
-  --glass-sheen:oklch(1 0 0 / 8%);
-}
-
-.card,.post-card,.post-list,.steps,.table-wrap,.price-box,.product,.feature-banner,.post-nav a,.toc,.acc details,.stat{
-  background-color:var(--glass-bg);
-  border-color:var(--glass-line);
-  -webkit-backdrop-filter:blur(12px) saturate(1.5);
-  backdrop-filter:blur(12px) saturate(1.5);
-  box-shadow:inset 0 1px 0 var(--glass-hi),0 12px 34px -26px oklch(0 0 0 / 50%);
-}
-.code-block{
-  background-color:color-mix(in oklab,var(--muted) 82%,transparent);
-  -webkit-backdrop-filter:blur(14px) saturate(1.2);
-  backdrop-filter:blur(14px) saturate(1.2);
-}
-.topbar{
-  background:color-mix(in oklab,var(--background) 52%,transparent);
-  -webkit-backdrop-filter:blur(18px) saturate(1.6);
-  backdrop-filter:blur(18px) saturate(1.6);
-}
-.drawer{
-  background:color-mix(in oklab,var(--background) 72%,transparent);
-  -webkit-backdrop-filter:blur(26px) saturate(1.35);
-  backdrop-filter:blur(26px) saturate(1.35);
-}
-
-/* 跟随光标的高光 */
-.card,.post-card,.feature-banner,.product,.price-box{
-  background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),var(--glass-glow-hover,transparent),transparent 62%);
-}
-.card:hover,.post-card:hover,.feature-banner:hover,.product:hover,.price-box:hover{--glass-glow-hover:var(--glass-glow)}
-
-/* 流动色团 */
-.liquid{position:fixed;inset:-18%;z-index:-1;pointer-events:none;filter:blur(54px);opacity:.42}
-.no-bgfx .liquid i{animation:none}
-.no-bgfx .bg-fx{opacity:0}
-.liquid i{position:absolute;display:block;border-radius:50%;will-change:transform}
-.liquid i:nth-child(1){
-  width:60vw;height:60vw;left:-8%;top:-10%;
-  background:radial-gradient(circle at 42% 42%,color-mix(in oklab,var(--c-blue) 82%,transparent),transparent 70%);
-  animation:blobA 30s ease-in-out infinite;
-}
-.liquid i:nth-child(2){
-  width:54vw;height:54vw;right:-6%;top:6%;
-  background:radial-gradient(circle at 55% 45%,color-mix(in oklab,var(--c-purple) 76%,transparent),transparent 70%);
-  animation:blobB 36s ease-in-out infinite;
-}
-.liquid i:nth-child(3){
-  width:56vw;height:56vw;left:22%;bottom:-16%;
-  background:radial-gradient(circle at 50% 50%,color-mix(in oklab,var(--c-green) 62%,transparent),transparent 72%);
-  animation:blobC 42s ease-in-out infinite;
-}
-@media (prefers-color-scheme:dark){.liquid{opacity:.8}}
-:root.dark .liquid{opacity:.8}
-@keyframes blobA{
-  0%,100%{transform:translate3d(0,0,0) scale(1);border-radius:52% 48% 62% 38%/46% 54% 46% 54%}
-  33%{transform:translate3d(7%,-5%,0) scale(1.1);border-radius:62% 38% 44% 56%/56% 44% 62% 38%}
-  66%{transform:translate3d(-4%,6%,0) scale(.95);border-radius:44% 56% 56% 44%/62% 38% 50% 50%}
-}
-@keyframes blobB{
-  0%,100%{transform:translate3d(0,0,0) scale(1);border-radius:58% 42% 46% 54%/48% 52% 56% 44%}
-  40%{transform:translate3d(-8%,7%,0) scale(.92);border-radius:44% 56% 60% 40%/56% 44% 44% 56%}
-  70%{transform:translate3d(4%,-6%,0) scale(1.08);border-radius:50% 50% 42% 58%/60% 40% 54% 46%}
-}
-@keyframes blobC{
-  0%,100%{transform:translate3d(0,0,0) scale(1);border-radius:48% 52% 54% 46%/52% 48% 58% 42%}
-  50%{transform:translate3d(6%,-8%,0) scale(1.12);border-radius:58% 42% 46% 54%/44% 56% 46% 54%}
-}
+/* 流体玻璃层在下方统一定义，这里只保留按钮图标底 */
 
 /* 正文链接的流动下划线 */
 .prose a{
@@ -1522,18 +1303,111 @@ body::before{
 
 
 /* ============================================================
-   板块级流体玻璃：每个 section 变成一块玻璃板
+   流体玻璃（Liquid Glass）：半透明表面 + 模糊 + 高光 + 流动色团
+   颜色保持中性，玻璃质感全部保留
    ============================================================ */
+:root{
+  --glass-bg:color-mix(in oklab,var(--card) 42%,transparent);
+  --glass-line:color-mix(in oklab,var(--foreground) 11%,transparent);
+  --glass-hi:oklch(1 0 0 / 55%);
+  --glass-glow:oklch(1 0 0 / 10%);
+  --glass-sheen:oklch(1 0 0 / 62%);
+  --blob:color-mix(in oklab,var(--foreground) 7%,transparent);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --glass-bg:color-mix(in oklab,var(--card) 34%,transparent);
+    --glass-line:oklch(1 0 0 / 15%);
+    --glass-hi:oklch(1 0 0 / 12%);
+    --glass-glow:oklch(1 0 0 / 8%);
+    --glass-sheen:oklch(1 0 0 / 8%);
+    --blob:oklch(1 0 0 / 7%);
+  }
+}
+:root.dark{
+  --glass-bg:color-mix(in oklab,var(--card) 34%,transparent);
+  --glass-line:oklch(1 0 0 / 15%);
+  --glass-hi:oklch(1 0 0 / 12%);
+  --glass-glow:oklch(1 0 0 / 8%);
+  --glass-sheen:oklch(1 0 0 / 8%);
+  --blob:oklch(1 0 0 / 7%);
+}
+
+.card,.post-card,.post-list,.steps,.table-wrap,.price-box,.product,.feature-banner,.post-nav a,.toc,.acc details,.stat{
+  background-color:var(--glass-bg);
+  border-color:var(--glass-line);
+  -webkit-backdrop-filter:blur(12px) saturate(1.35);
+  backdrop-filter:blur(12px) saturate(1.35);
+  box-shadow:inset 0 1px 0 var(--glass-hi),0 12px 34px -26px oklch(0 0 0 / 50%);
+}
+.code-block{
+  background-color:color-mix(in oklab,var(--muted) 82%,transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  backdrop-filter:blur(14px) saturate(1.2);
+}
+.topbar{
+  background:color-mix(in oklab,var(--background) 52%,transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);
+  backdrop-filter:blur(18px) saturate(1.5);
+}
+.drawer{
+  background:color-mix(in oklab,var(--background) 72%,transparent);
+  -webkit-backdrop-filter:blur(26px) saturate(1.3);
+  backdrop-filter:blur(26px) saturate(1.3);
+}
+
+/* 跟随光标的高光：中性白光 */
+.card,.post-card,.feature-banner,.product,.price-box{
+  background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),var(--glass-glow-hover,transparent),transparent 62%);
+}
+.card:hover,.post-card:hover,.feature-banner:hover,.product:hover,.price-box:hover{--glass-glow-hover:var(--glass-glow)}
+
+/* 流动色团：只保留明暗流动，不再有蓝紫绿 */
+.liquid{position:fixed;inset:-18%;z-index:-1;pointer-events:none;filter:blur(54px);opacity:.55}
+.no-bgfx .liquid i{animation:none}
+.no-bgfx .bg-fx{opacity:0}
+.liquid i{position:absolute;display:block;border-radius:50%;will-change:transform}
+.liquid i:nth-child(1){
+  width:60vw;height:60vw;left:-8%;top:-10%;
+  background:radial-gradient(circle at 42% 42%,var(--blob),transparent 70%);
+  animation:blobA 30s ease-in-out infinite;
+}
+.liquid i:nth-child(2){
+  width:54vw;height:54vw;right:-6%;top:6%;
+  background:radial-gradient(circle at 55% 45%,var(--blob),transparent 70%);
+  animation:blobB 36s ease-in-out infinite;
+}
+.liquid i:nth-child(3){
+  width:56vw;height:56vw;left:22%;bottom:-16%;
+  background:radial-gradient(circle at 50% 50%,var(--blob),transparent 72%);
+  animation:blobC 42s ease-in-out infinite;
+}
+@keyframes blobA{
+  0%,100%{transform:translate3d(0,0,0) scale(1);border-radius:52% 48% 62% 38%/46% 54% 46% 54%}
+  33%{transform:translate3d(7%,-5%,0) scale(1.1);border-radius:62% 38% 44% 56%/56% 44% 62% 38%}
+  66%{transform:translate3d(-4%,6%,0) scale(.95);border-radius:44% 56% 56% 44%/62% 38% 50% 50%}
+}
+@keyframes blobB{
+  0%,100%{transform:translate3d(0,0,0) scale(1);border-radius:58% 42% 46% 54%/48% 52% 56% 44%}
+  40%{transform:translate3d(-8%,7%,0) scale(.92);border-radius:44% 56% 60% 40%/56% 44% 44% 56%}
+  70%{transform:translate3d(4%,-6%,0) scale(1.08);border-radius:50% 50% 42% 58%/60% 40% 54% 46%}
+}
+@keyframes blobC{
+  0%,100%{transform:translate3d(0,0,0) scale(1);border-radius:48% 52% 54% 46%/52% 48% 58% 42%}
+  50%{transform:translate3d(6%,-8%,0) scale(1.12);border-radius:58% 42% 46% 54%/44% 56% 46% 54%}
+}
+
+/* 板块也是一块玻璃板：保留厚度与高光，去掉蓝紫染色 */
 section.wrap{
   position:relative;
   background-color:var(--glass-bg);
-  background-image:linear-gradient(152deg,var(--glass-sheen) 0%,transparent 40%,transparent 68%,color-mix(in oklab,var(--c-blue) 7%,transparent) 100%);
+  background-image:linear-gradient(152deg,var(--glass-sheen) 0%,transparent 40%,transparent 68%,color-mix(in oklab,var(--foreground) 4%,transparent) 100%);
   border:1px solid var(--glass-line);
   border-radius:28px;
   padding:30px 28px;
   margin:16px auto;
-  -webkit-backdrop-filter:blur(14px) saturate(1.55);
-  backdrop-filter:blur(14px) saturate(1.55);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);
+  backdrop-filter:blur(14px) saturate(1.4);
   box-shadow:inset 0 1px 0 var(--glass-hi),0 26px 64px -48px oklch(0 0 0 / 55%);
 }
 @media (max-width:640px){
@@ -1600,7 +1474,7 @@ section.wrap .acc details{background-color:color-mix(in oklab,var(--card) 26%,tr
   transform:translate(-50%,-47%) scale(.96);opacity:0;pointer-events:none;
   background:color-mix(in oklab,var(--card) 84%,transparent);
   border:1px solid var(--glass-line);border-radius:22px;padding:18px 18px 14px;
-  -webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);
+  -webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);
   box-shadow:0 34px 80px -46px oklch(0 0 0 / 75%),inset 0 1px 0 var(--glass-hi);
   transition:opacity .22s ease,transform .3s cubic-bezier(.2,.9,.3,1.08);
 }
@@ -1623,8 +1497,8 @@ section.wrap .acc details{background-color:color-mix(in oklab,var(--card) 26%,tr
 }
 .set-seg button:hover{color:var(--foreground)}
 .set-seg button.on{
-  background:linear-gradient(135deg,color-mix(in oklab,var(--c-blue) 92%,transparent),color-mix(in oklab,var(--c-purple) 88%,transparent));
-  color:oklch(0.99 0 0);box-shadow:0 6px 16px -10px color-mix(in oklab,var(--c-purple) 80%,transparent);
+  background:var(--foreground);
+  color:var(--background);
 }
 .set-sw{
   position:relative;width:46px;height:26px;border-radius:999px;border:1px solid var(--border);
@@ -1636,8 +1510,8 @@ section.wrap .acc details{background-color:color-mix(in oklab,var(--card) 26%,tr
   transform:translateY(-50%);background:var(--card);
   box-shadow:0 2px 6px -2px oklch(0 0 0 / 45%);transition:left .24s cubic-bezier(.3,1.4,.5,1),background .22s ease;
 }
-.set-sw[aria-checked="true"]{background:linear-gradient(135deg,color-mix(in oklab,var(--c-blue) 90%,transparent),color-mix(in oklab,var(--c-purple) 86%,transparent));border-color:transparent}
-.set-sw[aria-checked="true"]::after{left:23px;background:oklch(1 0 0)}
+.set-sw[aria-checked="true"]{background:var(--foreground);border-color:var(--foreground)}
+.set-sw[aria-checked="true"]::after{left:23px;background:var(--background)}
 .set-swatches{display:flex;align-items:center;gap:8px}
 .set-swatches button{
   width:20px;height:20px;padding:0;border-radius:50%;cursor:pointer;border:1px solid oklch(0 0 0 / 16%);
@@ -1670,15 +1544,15 @@ section.wrap .acc details{background-color:color-mix(in oklab,var(--card) 26%,tr
 .gal.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .gal-box{
   display:flex;align-items:flex-start;gap:14px;padding:15px 18px 13px;
-  border-radius:22px;border:1px solid color-mix(in oklab,var(--foreground) 16%,var(--border));
-  background:color-mix(in oklab,var(--card) 96%,transparent);
-  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
-  box-shadow:0 24px 60px -28px oklch(0 0 0 / 70%);
+  border-radius:22px;border:1px solid var(--glass-line);
+  background:color-mix(in oklab,var(--card) 92%,transparent);
+  -webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3);
+  box-shadow:0 24px 60px -28px oklch(0 0 0 / 70%),inset 0 1px 0 var(--glass-hi);
 }
 .gal-portrait{
   flex:0 0 64px;width:64px;height:64px;align-self:flex-start;margin-top:2px;
   border-radius:50%;overflow:hidden;
-  border:2px solid color-mix(in oklab,hsl(var(--gal-hue) 70% 55%) 45%,var(--border));
+  border:2px solid var(--border);
   background:color-mix(in oklab,var(--card) 80%,transparent);
   box-shadow:0 6px 16px -8px oklch(0 0 0 / 60%);
 }
@@ -1690,7 +1564,7 @@ section.wrap .acc details{background-color:color-mix(in oklab,var(--card) 26%,tr
 
 .gal-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px}
 .gal-top{display:flex;align-items:center;gap:10px}
-.gal-name{font-size:13px;font-weight:700;letter-spacing:.02em;color:hsl(var(--gal-hue) 70% 62%)}
+.gal-name{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--foreground)}
 .gal-endcount{margin-left:auto;font-family:var(--font-mono);font-size:10.5px;color:var(--muted-foreground)}
 .gal-close{
   width:24px;height:24px;display:grid;place-items:center;padding:0;
@@ -1699,19 +1573,19 @@ section.wrap .acc details{background-color:color-mix(in oklab,var(--card) 26%,tr
 }
 .gal-close:hover{background:color-mix(in oklab,var(--foreground) 10%,transparent);color:var(--foreground)}
 .gal-text{margin:0;min-height:3.2em;font-size:14px;line-height:1.75;color:var(--foreground)}
-.gal-text.typing::after{content:'▋';margin-left:2px;color:hsl(var(--gal-hue) 70% 60%);animation:galBlink .8s steps(1) infinite}
+.gal-text.typing::after{content:'▋';margin-left:2px;color:var(--muted-foreground);animation:galBlink .8s steps(1) infinite}
 @keyframes galBlink{50%{opacity:0}}
 
 .gal-choices{display:flex;flex-wrap:wrap;gap:8px}
 .gal-choices:empty{display:none}
 .gal-choice{
   padding:8px 14px;border-radius:12px;font-size:13px;font-weight:500;cursor:pointer;
-  border:1px solid color-mix(in oklab,hsl(var(--gal-hue) 70% 55%) 45%,var(--border));
-  background:color-mix(in oklab,hsl(var(--gal-hue) 70% 55%) 12%,transparent);
+  border:1px solid var(--border);
+  background:var(--muted);
   color:var(--foreground);
   transition:transform .18s var(--ease-spring),background .18s ease,border-color .18s ease;
 }
-.gal-choice:hover{transform:translateY(-2px);background:color-mix(in oklab,hsl(var(--gal-hue) 70% 55%) 22%,transparent)}
+.gal-choice:hover{transform:translateY(-2px);background:color-mix(in oklab,var(--foreground) 8%,transparent)}
 .gal-choice:active{transform:scale(.96)}
 .gal-foot{display:flex;justify-content:flex-end;gap:8px;align-items:center}
 .gal-skip,.gal-next{
@@ -1720,7 +1594,7 @@ section.wrap .acc details{background-color:color-mix(in oklab,var(--card) 26%,tr
   transition:background .18s ease,color .18s ease;
 }
 .gal-skip:hover,.gal-next:hover{color:var(--foreground);background:color-mix(in oklab,var(--foreground) 8%,transparent)}
-.gal-next{color:hsl(var(--gal-hue) 70% 60%);font-weight:600}
+.gal-next{color:var(--foreground);font-weight:600}
 .gal-next[hidden],.gal-skip[hidden]{display:none}
 .gal.ready .gal-skip{display:none}
 
@@ -1823,16 +1697,16 @@ footer a[data-gal-open]:hover{opacity:1;color:var(--foreground)}
 }
 .gal-chat-input::placeholder{color:var(--muted-foreground);opacity:.8}
 .gal-chat-input:focus{
-  border-color:color-mix(in oklab,hsl(var(--gal-hue) 70% 55%) 55%,var(--border));
+  border-color:var(--ring);
   background:color-mix(in oklab,var(--card) 90%,transparent);
 }
 .gal-chat-send{
   height:32px;padding:0 13px;border-radius:10px;border:0;cursor:pointer;
-  background:color-mix(in oklab,hsl(var(--gal-hue) 70% 55%) 20%,transparent);
-  color:hsl(var(--gal-hue) 70% 62%);font-size:12.5px;font-weight:600;
+  background:var(--muted);
+  color:var(--foreground);font-size:12.5px;font-weight:600;
   transition:transform .18s var(--ease-spring),background .18s ease;
 }
-.gal-chat-send:hover{background:color-mix(in oklab,hsl(var(--gal-hue) 70% 55%) 32%,transparent);transform:translateY(-1px)}
+.gal-chat-send:hover{background:color-mix(in oklab,var(--foreground) 12%,transparent);transform:translateY(-1px)}
 .gal-chat-send:active{transform:scale(.95)}
 
 .gal-back{display:none}
@@ -1894,7 +1768,7 @@ footer a[data-gal-open]:hover{opacity:1;color:var(--foreground)}
 [data-stat]{transition:color .3s var(--ease-out)}
 [data-stat-stale="1"]{opacity:.7;border-bottom:1px dashed var(--muted-foreground)}
 .stat-flash{animation:statFlash .7s var(--ease-out)}
-@keyframes statFlash{0%{color:var(--c-green);text-shadow:0 0 12px color-mix(in oklab,var(--c-green) 60%,transparent)}100%{color:inherit;text-shadow:none}}
+@keyframes statFlash{0%{color:var(--foreground);opacity:.55}100%{color:inherit;opacity:1}}
 @media (prefers-reduced-motion:reduce){.stat-flash{animation:none}}
 
 /* ===== 旮旯模式：板块拉长后的浮动元素错位修复 ===== */
@@ -2013,7 +1887,7 @@ body.gal-on .guide{bottom:calc(22px + var(--gal-box-h, 190px));transition:bottom
 .promo-stop .k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;color:var(--c-blue)}
 .promo-stop strong{font-size:14px;font-weight:600}
 .promo-stop span{font-size:12.5px;color:var(--muted-foreground);line-height:1.7}
-.promo-stop em{font-style:normal;font-family:var(--font-mono);font-size:11px;color:var(--c-green)}
+.promo-stop em{font-style:normal;font-family:var(--font-mono);font-size:11px;color:var(--muted-foreground)}
 .promo-next{
   margin-top:18px;border:1px solid var(--border);border-radius:22px;padding:clamp(20px,4vw,36px);
   background:radial-gradient(120% 160% at 0% 0%,color-mix(in oklab,var(--c-blue) 12%,transparent),transparent 55%),var(--card);
