@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="注册即得 64 位密钥，免费与会员共用一扇门，1 亿 Token 与所有人共享。416 模型、40+ 条上游与反代线路汇成一池，智能路由择路而行。">
 <meta name="twitter:image" content="https://www.cowmc.net/assets/img/preview-models.png">
 
-<link rel="stylesheet" href="/assets/style.0435b5056d.css">
+<link rel="stylesheet" href="/assets/style.ba1232c5cf.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "cowmc", "alternateName": "cowmc AI 聚合中转", "url": "https://www.cowmc.net/", "description": "cowmc AI 聚合中转：pro.cowmc.net 注册领 64 位密钥，免费体验 + 会员共用，1 亿 Token 余额全体共享；416 模型、40+ 上游提供方与反代线路。"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"免费体验和会员是分开的站点吗？","acceptedAnswer":{"@type":"Answer","text":"不是。pro.cowmc.net 一站同时提供免费体验与会员使用，注册即领 64 位密钥，全体注册用户共享 1 亿 Token 余额池，都兼容 OpenAI 与 Anthropic 协议。"}},{"@type":"Question","name":"支持哪些客户端？","acceptedAnswer":{"@type":"Answer","text":"OpenAI SDK、Anthropic SDK、Claude Code、Cline、Cherry Studio、curl 等都可以。OpenAI 协议的 Base URL 带 /v1，Anthropic 协议不带。"}},{"@type":"Question","name":"1 亿共享余额是怎么用的？会不会用完？","acceptedAnswer":{"@type":"Answer","text":"全体注册用户共用同一个 1 亿 Token 余额池，注册即获得调用资格，无需单独充值即可开始体验。余额消耗与账期以后台实时统计为准。"}},{"@type":"Question","name":"GPT-6 Astra 是什么模型？怎么用上？","acceptedAnswer":{"@type":"Answer","text":"GPT-6 Astra 是模型目录中的一个具体线路标识 gpt-6-astra，也是本站视频里首位付费用户实际调用的模型。注册领密钥后在请求里把 model 填成 gpt-6-astra 即可，或用 auto 让路由自动择优。"}},{"@type":"Question","name":"在哪里看完整的模型列表？","acceptedAnswer":{"@type":"Answer","text":"注册密钥后用 OpenAI 兼容接口 GET https://pro.cowmc.net/v1/models 即可拉取当前 416 个模型的实时目录。"}},{"@type":"Question","name":"ICP 备案查询需要 API Key 吗？","acceptedAnswer":{"@type":"Answer","text":"icp.cowmc.net 网页版打开即可查询；API / MCP 接入需在该站登录获取令牌，与 AI 中转的密钥不是同一套，也不消耗 Token 余额。"}}]}</script>
 <script data-cowmc-seal="1">
@@ -288,13 +288,14 @@
     <a href="/" data-nav><span class="idx">01</span>首页</a>
     <a href="/services" data-nav><span class="idx">02</span>AI 中转</a>
     <a href="/demo" data-nav><span class="idx">03</span>在线体验</a>
-    <a href="/claude" data-nav><span class="idx">04</span>Claude Code</a>
-    <a href="/mc" data-nav><span class="idx">05</span>MC 服务器</a>
-    <a href="/quota" data-nav><span class="idx">06</span>额度展示</a>
-    <a href="/config" data-nav><span class="idx">07</span>接入配置</a>
-    <a href="/projects" data-nav><span class="idx">08</span>其他作品</a>
-    <a href="/blog" data-nav><span class="idx">09</span>博客</a>
-    <a href="/more" data-nav><span class="idx">10</span>其他入口</a>
+    <a href="/promo" data-nav><span class="idx">04</span>宣传片</a>
+    <a href="/claude" data-nav><span class="idx">05</span>Claude Code</a>
+    <a href="/mc" data-nav><span class="idx">06</span>MC 服务器</a>
+    <a href="/quota" data-nav><span class="idx">07</span>额度展示</a>
+    <a href="/config" data-nav><span class="idx">08</span>接入配置</a>
+    <a href="/projects" data-nav><span class="idx">09</span>其他作品</a>
+    <a href="/blog" data-nav><span class="idx">10</span>博客</a>
+    <a href="/more" data-nav><span class="idx">11</span>其他入口</a>
   </nav>
   <div class="drawer-foot">
     <span class="t">快捷入口</span>
@@ -320,6 +321,7 @@
     </div>
     <div class="cta">
       <a class="btn" href="https://pro.cowmc.net" target="_blank" rel="noopener">领取你的密钥</a>
+      <a class="btn btn-ghost" href="/promo">看宣传片</a>
       <a class="btn btn-ghost" href="/demo">先聊两句</a>
       <a class="btn btn-ghost" href="/config">接入指南</a>
     </div>
@@ -339,6 +341,14 @@
   </div>
   <p class="statband-src"><data data-stat-source value=""></data></p>
 </div>
+
+<section class="wrap promo-band" aria-label="cowmc 宣传片">
+  <a class="promo-band-card" href="/promo">
+    <img src="/assets/video/promo-main-poster.jpg?v=fceac039" alt="cowmc 宣传片封面：cowmc 标志与「一枚 Key，叩开万象之门」" width="1920" height="1080" loading="lazy">
+    <span class="promo-band-shade" aria-hidden="true"></span>
+    <span class="promo-band-cta">▶ 观看宣传片 <b>45″ + 40″</b></span>
+  </a>
+</section>
 
 <section class="wrap">
   <h2>眼见为实</h2>
@@ -642,6 +652,11 @@
       <p>pro.cowmc.net 统一站点：注册领 64 位密钥，免费与会员共用一门、1 亿余额共享，双协议皆通。</p>
       <span class="go">进入板块 →</span>
     </a>
+    <a class="card link" href="/promo">
+      <div class="card-head"><h3>宣传片</h3><span class="tag tag-purple">影像</span></div>
+      <p>主站版四十五秒、Pro 版四十秒：从一枚 Key 到万象模型，再到免费额度与智能路由，两支片子看个分明。</p>
+      <span class="go">观看宣传片 →</span>
+    </a>
     <a class="card link" href="/claude">
       <div class="card-head"><h3>Claude Code 接入</h3><span class="tag tag-purple">工具</span></div>
       <p>通过 pro.cowmc.net 的 Anthropic 协议接入，附完整环境变量配置与常见问题排查。</p>
@@ -690,6 +705,7 @@
       <a href="/">首页</a>
       <a href="/services">AI 中转</a>
       <a href="/demo">在线体验</a>
+      <a href="/promo">宣传片</a>
       <a href="/claude">Claude Code</a>
       <a href="/mc">MC 服务器</a>
       <a href="/quota">额度展示</a>
@@ -707,7 +723,7 @@
 </footer>
 
 <script>window.__cowmcApiBase='https://www.cowmc.net';</script>
-<script>window.__cowmcStatSnapshot={"balance":100000000,"models":553,"providers":36,"routes":553,"updatedAt":"2026-11-28 14:40 · GitHub Pages 镜像采集","source":"本地快照"};</script>
-<script src="/assets/app.e1adbaf5d9.js" integrity="sha384-tpmgQ6RIAq8BmQ/jUQk3XiIbOXayJKdc7Wok8elPRozeiJFHXHMMqGQslog+SUSM"></script>
+<script>window.__cowmcStatSnapshot={"balance":100000000,"models":550,"providers":36,"routes":550,"updatedAt":"2026-11-29 04:10 · GitHub Pages 镜像采集","source":"本地快照"};</script>
+<script src="/assets/app.0fcde8942f.js" integrity="sha384-GVUVT0b+FuRSN5DhE5ER5kGE1CNe3S/lCzZY61qpu2VFUjShWZTOHPp0COYBw/zp"></script>
 </body>
 </html>

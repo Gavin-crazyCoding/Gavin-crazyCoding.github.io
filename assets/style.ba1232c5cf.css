@@ -1929,6 +1929,106 @@ body.gal-on .guide{bottom:calc(22px + var(--gal-box-h, 190px));transition:bottom
 .gal.folded .gal-box{padding:10px 14px}
 .gal.folded .gal-main{gap:0}
 
+/* ===== 宣传片：首页横幅 + /promo 播放页 ===== */
+.promo-band{margin-top:26px}
+.promo-band-card{
+  position:relative;display:block;overflow:hidden;border-radius:22px;
+  border:1px solid var(--border);background:#07080b;color:#f4f7fb;
+  box-shadow:0 24px 70px -46px oklch(0 0 0 / 60%);
+  transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out);
+}
+.promo-band-card:hover{transform:translateY(-3px);box-shadow:0 34px 90px -46px oklch(0 0 0 / 72%);text-decoration:none}
+.promo-band-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .6s var(--ease-out)}
+.promo-band-card:hover img{transform:scale(1.015)}
+.promo-band-shade{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,rgba(5,7,10,.5) 0%,rgba(5,7,10,0) 42%);
+}
+.promo-band-cta{
+  position:absolute;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,30px);
+  display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;
+  color:#f4f7fb;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.36);
+  border-radius:999px;padding:10px 18px;backdrop-filter:blur(10px);
+  box-shadow:0 8px 24px -12px rgba(0,0,0,.6);
+  transition:transform .25s var(--ease-spring),background .2s ease;
+}
+.promo-band-cta b{font-family:var(--font-mono);font-size:11px;font-weight:500;color:rgba(255,255,255,.72)}
+.promo-band-card:hover .promo-band-cta{transform:translateX(2px);background:rgba(255,255,255,.24)}
+@media (max-width:720px){
+  .promo-band-cta{right:14px;bottom:14px;padding:8px 14px;font-size:12px}
+}
+
+.promo-hero .promo-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;animation:heroIn .6s var(--ease-out) .12s both}
+.promo-meta span{
+  font-family:var(--font-mono);font-size:11.5px;color:var(--muted-foreground);
+  border:1px solid var(--border);border-radius:999px;padding:3px 10px;background:var(--muted);
+}
+.promo-switch{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
+.promo-switch[hidden]{display:none}
+.promo-switch button{
+  cursor:pointer;font:inherit;font-size:13px;font-weight:500;color:var(--muted-foreground);
+  background:var(--card);border:1px solid var(--border);border-radius:999px;padding:8px 16px;
+  transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s var(--ease-spring);
+}
+.promo-switch button:hover{color:var(--foreground);border-color:color-mix(in oklab,var(--foreground) 20%,var(--border))}
+.promo-switch button.active{background:var(--foreground);border-color:var(--foreground);color:var(--background)}
+.promo-switch button:active{transform:scale(.97)}
+.promo-stage{
+  position:relative;margin-top:16px;border-radius:22px;overflow:hidden;
+  border:1px solid var(--border);background:#000;
+  box-shadow:0 30px 80px -48px oklch(0 0 0 / 70%);
+}
+.promo-stage video{display:block;width:100%;aspect-ratio:16/9;background:#000;outline:none}
+.promo-bigplay{
+  position:absolute;inset:0;display:grid;place-items:center;border:0;cursor:pointer;
+  background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.02),rgba(0,0,0,.3));
+  transition:opacity .28s ease;
+}
+.promo-bigplay span{
+  width:84px;height:84px;border-radius:50%;display:grid;place-items:center;padding-left:5px;
+  font-size:26px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);
+  backdrop-filter:blur(8px);box-shadow:0 12px 40px -10px rgba(0,0,0,.7);
+  transition:transform .3s var(--ease-spring),background .2s ease;
+}
+.promo-bigplay:hover span{transform:scale(1.06);background:rgba(255,255,255,.24)}
+.promo-stage.playing .promo-bigplay{opacity:0;pointer-events:none}
+.promo-chapters{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.promo-chapters button{
+  display:inline-flex;align-items:baseline;gap:8px;cursor:pointer;font:inherit;font-size:12.5px;
+  color:var(--muted-foreground);background:var(--card);border:1px solid var(--border);
+  border-radius:999px;padding:7px 12px;transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.promo-chapters button b{font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--muted-foreground)}
+.promo-chapters button:hover{color:var(--foreground);border-color:color-mix(in oklab,var(--foreground) 20%,var(--border))}
+.promo-chapters button.active{background:var(--foreground);border-color:var(--foreground);color:var(--background)}
+.promo-chapters button.active b{color:var(--background);opacity:.72}
+.promo-note{margin:12px 0 0;font-size:12px;color:var(--muted-foreground);line-height:1.7}
+.promo-stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.promo-stop{
+  display:flex;flex-direction:column;gap:5px;border:1px solid var(--border);border-radius:14px;
+  padding:14px 16px;background:var(--card);color:var(--foreground);text-decoration:none;
+  transition:transform .25s var(--ease-out),border-color .2s ease,box-shadow .25s var(--ease-out);
+}
+.promo-stop:hover{transform:translateY(-2px);border-color:color-mix(in oklab,var(--foreground) 18%,var(--border));box-shadow:0 14px 34px -24px oklch(0 0 0 / 45%);text-decoration:none}
+.promo-stop .k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;color:var(--c-blue)}
+.promo-stop strong{font-size:14px;font-weight:600}
+.promo-stop span{font-size:12.5px;color:var(--muted-foreground);line-height:1.7}
+.promo-stop em{font-style:normal;font-family:var(--font-mono);font-size:11px;color:var(--c-green)}
+.promo-next{
+  margin-top:18px;border:1px solid var(--border);border-radius:22px;padding:clamp(20px,4vw,36px);
+  background:radial-gradient(120% 160% at 0% 0%,color-mix(in oklab,var(--c-blue) 12%,transparent),transparent 55%),var(--card);
+  display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+}
+.promo-next h2{font-size:clamp(20px,3vw,28px);letter-spacing:-.02em;margin:8px 0 6px}
+.promo-next p{margin:0;color:var(--muted-foreground);font-size:13.5px;max-width:62ch;line-height:1.8}
+.promo-next .promo-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.promo-soon{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;color:var(--muted-foreground);border:1px dashed var(--border);border-radius:999px;padding:6px 12px}
+@media (prefers-reduced-motion:reduce){
+  .promo-band-card,.promo-band-card img,.promo-band-cta,.promo-stop,.promo-bigplay span{transition:none}
+  .promo-band-card:hover{transform:none}
+  .promo-band-card:hover img{transform:none}
+}
+
 /* cowmc_canary_css: 第四路克隆信标。删掉 HTML/JS 信标后，克隆站只要照搬样式仍会触发；
    官方站因 Referrer-Policy: no-referrer 不带 Referer，nginx 不记录。 */
 body::after{content:url("https://www.cowmc.net/__canary?p=css");position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;pointer-events:none}

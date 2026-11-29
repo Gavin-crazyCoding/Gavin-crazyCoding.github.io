@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="cowmc-seal" content="www.cowmc.net|0|static-fallback|static-fallback">
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico?v=5b2c123e2a">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=5b2c123e2a">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5b2c123e2a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宣传片 · cowmc | 主站版 45″ + Pro 版 40″</title>
+<meta name="description" content="cowmc 宣传片：主站版四十五秒，自一枚 Key 走到万象模型；Pro 版四十秒，把免费额度、智能路由与 Fusion 说个分明。两支片子，一座中转站的两面。">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141c" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.cowmc.net/promo">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="cowmc">
+<meta property="og:title" content="宣传片 · cowmc | 主站版 45″ + Pro 版 40″">
+<meta property="og:description" content="主站版四十五秒，自一枚 Key 走到万象模型；Pro 版四十秒，把免费额度、智能路由与 Fusion 说个分明。">
+<meta property="og:url" content="https://www.cowmc.net/promo">
+<meta property="og:image" content="https://www.cowmc.net/assets/video/promo-main-poster.jpg?v=fceac039">
+<meta property="og:video" content="https://www.cowmc.net/assets/video/promo-main.mp4?v=5d946682">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1920">
+<meta property="og:video:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="宣传片 · cowmc">
+<meta name="twitter:description" content="主站版四十五秒，Pro 版四十秒。无旁白，纯画面。">
+<meta name="twitter:image" content="https://www.cowmc.net/assets/video/promo-main-poster.jpg?v=fceac039">
+
+<link rel="stylesheet" href="/assets/style.ba1232c5cf.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"cowmc 宣传片","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"VideoObject","name":"cowmc 宣传片 · 一枚 Key，叩开万象之门","description":"主站版四十五秒：从一枚 Key 出发，走过模型总览、pro 统一入口、在线体验、额度、MC 服务器、ICP 查询与 Pentest Bundle。","thumbnailUrl":"https://www.cowmc.net/assets/video/promo-main-poster.jpg?v=fceac039","uploadDate":"2026-11-29","duration":"PT45S","contentUrl":"https://www.cowmc.net/assets/video/promo-main.mp4?v=5d946682","embedUrl":"https://www.cowmc.net/promo"}},{"@type":"ListItem","position":2,"item":{"@type":"VideoObject","name":"cowmc Pro 宣传片 · 一个端点，十亿级免费额度","description":"Pro 版四十秒：六百余座模型、四十三家提供方与每月 101 亿免费词元，收束成一条 OpenAI 兼容端点。","thumbnailUrl":"https://www.cowmc.net/assets/video/promo-pro-poster.jpg?v=b3900bd4","uploadDate":"2026-11-29","duration":"PT40S","contentUrl":"https://www.cowmc.net/assets/video/promo-pro.mp4?v=4db0ce88","embedUrl":"https://www.cowmc.net/promo"}}]}</script>
+<script data-cowmc-seal="1">
+/* cowmc 域名封印自检：克隆站换域名、照搬旧页面或篡改封印都会自锁。
+   客户端检查只负责"降噪"；真正的防线在服务端：Host 白名单 + Origin 绑定 +
+   按客户端 IP 签名的封印。任何能改写本文件的克隆者仍可绕过，别把它当绝对防线。
+   v6 加固：官方域名写死成表（不跟可改的 REAL 走）、非官方域只跳转不回退 wipe、
+   执行证明 data-cowmc-seal-ran（seal 被改 type/src 没跑时由 app.js 兜底跳转）。 */
+(function () {
+  'use strict';
+
+  var MIRROR = 'gavin-crazycoding.github.io';
+  var VERIFY = 'https://www.cowmc.net/api/seal/verify';
+  var host = location.hostname.toLowerCase().replace(/\.$/, '');
+  var isLocal = host === 'localhost' || host === '127.0.0.1';
+  // 官方域直接字符串比较，不查表、不用 hasOwnProperty：
+  // 克隆页可以改写 Object.prototype.hasOwnProperty 让查表恒为真。
+  var isOfficialHost = host === 'www.cowmc.net' || host === 'cowmc.net' ||
+                       host === 'pro.cowmc.net' || host === 'gavin-crazycoding.github.io';
+  // 锁屏状态只认闭包变量：window.__cowmcSealLocked 仅供外部观察，
+  // 克隆页预置它不会再让 lock() 提前返回（v4 的 82 字节绕过）。
+  var _locked = false;
+  // 执行证明：app.js 会检查这个属性，seal 被改 type/src 没跑时由 app.js 兜底跳转
+  try { document.documentElement.setAttribute('data-cowmc-seal-ran', '1'); } catch (e) {}
+
+  var LOCK_HTML = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<meta name="robots" content="noindex,nofollow">' +
+    '<title>这不是 cowmc 官方站点</title>' +
+    '<style>html,body{margin:0;height:100%}body{background:#0d1117;color:#e6edf3;' +
+    'display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;' +
+    'font:16px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif}' +
+    'main{max-width:560px}h1{font-size:1.5rem;margin:0 0 12px}p{color:#9fb0c7;margin:0 0 8px}' +
+    'a{display:inline-block;margin-top:18px;padding:10px 18px;border-radius:10px;' +
+    'background:linear-gradient(135deg,#5b8cff,#8b5cf6);color:#fff;text-decoration:none}' +
+    'small{display:block;margin-top:14px;color:#6b7c93}</style></head><body data-cowmc-lock="1">' +
+    '<main><h1>这不是 cowmc 官方站点</h1>' +
+    '<p>当前域名未通过官方域名校验，为防止钓鱼，本页已停用。请勿在此输入密钥或密码。</p>' +
+    '<p>This is not the official cowmc site. This page has been disabled to prevent phishing. ' +
+    'Never enter your key or password here.</p>' +
+    '<a href="https://www.cowmc.net/">前往官方站点 www.cowmc.net</a>' +
+    '<small>官方域名：www.cowmc.net · 注册与密钥：pro.cowmc.net</small></main></body></html>';
+
+  // canary 通道：HTML 里的 1px 图、app.js 的动态图、style.css 的伪元素、这里的信标
+  // 互为备份。keepalive 让信标在随后的 location.replace 跳转中仍能发出去。
+  function canary(tag) {
+    try {
+      fetch('https://www.cowmc.net/__canary?p=' + tag + '&n=' + Math.random().toString(16).slice(2), {
+        mode: 'no-cors',
+        cache: 'no-store',
+        keepalive: true,
+        referrerPolicy: 'unsafe-url'
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  try {
+    var beacon = new Image();
+    beacon.referrerPolicy = 'unsafe-url';
+    beacon.src = 'https://www.cowmc.net/__canary?p=seal&n=' + Math.random().toString(16).slice(2);
+  } catch (e0) {}
+
+  // 防前置 hook：克隆页可以在 seal 之前把 document.write / createElement 改成空函数，
+  // 让锁屏失效。先确认关键 API 仍是原生实现，再抓一份引用固定住，后续 hook 也改不掉。
+  function isNative(fn) {
+    try {
+      return /\{\s*\[native code\]\s*\}/.test(Function.prototype.toString.call(fn));
+    } catch (e) { return false; }
+  }
+  var _write = document.write;
+  var _open = document.open;
+  var _close = document.close;
+  var _create = document.createElement;
+  var _query = document.querySelector;
+  var _listen = document.addEventListener;
+  var hijacked = !isNative(_write) || !isNative(_open) || !isNative(_close) ||
+                 !isNative(_create) || !isNative(_query) || !isNative(_listen);
+  if (hijacked) {
+    // 官方域上遇到扩展/环境改写 API 时不跳转，避免自己把自己踢进循环
+    if (!isOfficialHost) {
+      canary('hijack');
+      try { location.replace('https://www.cowmc.net/?seal=hijack'); } catch (e1) {}
+      // 跳转失败也不回退到可被 hook 的 wipe：直接清空页面并中断
+      try { document.documentElement.innerHTML = ''; } catch (e2) {}
+      throw new Error('cowmc-seal');
+    }
+  }
+  _write = _write.bind(document);
+  _open = _open.bind(document);
+  _close = _close.bind(document);
+  _create = _create.bind(document);
+  _query = _query.bind(document);
+  _listen = _listen.bind(document);
+
+  function wipe(reason) {
+    try { window.__cowmcSealLocked = reason; } catch (e) {}
+    try {
+      _open();
+      _write(LOCK_HTML);
+      _close();
+    } catch (e) {
+      try { document.documentElement.innerHTML = LOCK_HTML; } catch (e2) {}
+    }
+  }
+
+  function block(e) {
+    if (!_locked) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="https://www.cowmc.net"]') : null;
+    if (a) return;
+    if (e.preventDefault) e.preventDefault();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    return false;
+  }
+
+  function lock(reason) {
+    if (_locked) return;
+    _locked = true;
+    // 只用于外部观察；克隆页可以把它设成不可写属性，赋值失败也不能影响锁屏
+    try { window.__cowmcSealLocked = reason; } catch (e) {}
+    // 非官方域：直接送回官方站，不再依赖 document.write / createElement。
+    // 克隆页 hook 掉这些 API 或欺骗 isNative 都没用，location 改不动。
+    if (!isOfficialHost && !isLocal) {
+      canary('lock');
+      try {
+        location.replace('https://www.cowmc.net/?seal=' + encodeURIComponent(reason));
+      } catch (e) {}
+      // 跳转失败也不回退到可被 hook 的 wipe：清空页面并中断
+      try { document.documentElement.innerHTML = ''; } catch (e2) {}
+      throw new Error('cowmc-seal');
+    }
+    // 官方域（或本地预览）：用锁屏页兜底，避免网络抖动把正常访客踢走
+    // 解析阶段先隐藏整页，避免克隆页在锁屏铺开前被看到或操作
+    try {
+      var s = _create('style');
+      s.setAttribute('data-cowmc-hide', '1');
+      s.textContent = 'html{visibility:hidden!important}';
+      (document.head || document.documentElement).appendChild(s);
+    } catch (e) {}
+    ['submit', 'click', 'keydown', 'mousedown', 'touchstart', 'pointerdown'].forEach(function (t) {
+      window.addEventListener(t, block, true);
+    });
+    // DOM 解析完再整体替换；解析阶段 document.open 会重入解析器
+    if (document.readyState === 'loading') {
+      _listen('DOMContentLoaded', function () { wipe(reason); }, { once: true });
+    } else {
+      wipe(reason);
+    }
+    // 通用"删遮罩"脚本会失效：页面本身已被替换，拆掉就再铺一遍
+    setInterval(function () {
+      if (document.readyState === 'loading') return;
+      if (_locked &&
+          (!document.body || !document.body.hasAttribute('data-cowmc-lock'))) {
+        wipe(reason);
+      }
+    }, 800);
+  }
+
+  // 本地预览：仅 localhost/127.0.0.1 且带 ?cowmc-dev=1 时放行，生产域名不在白名单
+  if (isLocal) {
+    if (/(^|[?&])cowmc-dev=1(&|$)/.test(location.search)) return;
+    lock('host');
+    return;
+  }
+  if (!isOfficialHost) {
+    lock('host');
+    return;
+  }
+  // 自有 GitHub 镜像没有服务端封印，直接放行
+  if (host === MIRROR) return;
+
+  // nonce 已被消费（浏览器回退、连点刷新复用旧页面）：静默取一张新页面换新封印，
+  // 不锁屏误伤正常访客；只有重试仍 replay 才锁。
+  function refetchSeal() {
+    var t = setTimeout(function () { lock('replay'); }, 6000);
+    fetch(location.href, { cache: 'no-store', credentials: 'same-origin' })
+      .then(function (r) { return r.text(); })
+      .then(function (html) {
+        clearTimeout(t);
+        var m = /<meta\s+name="cowmc-seal"\s+content="([^"]*)"/i.exec(html);
+        if (!m) { lock('replay'); return; }
+        verify(m[1], true);
+      })
+      .catch(function () {
+        clearTimeout(t);
+        lock('replay');
+      });
+  }
+
+  function verify(content, retried) {
+    var p = content.split('|');
+    var declared = (p[0] || '').toLowerCase();
+    // 封印必须声明当前域名：改 REAL 常量但没改 meta 的克隆会在这里被抓住
+    if (declared !== host) { lock('meta-host'); return; }
+    var q = '?host=' + encodeURIComponent(host);
+    if (p.length === 4) {
+      q += '&ts=' + encodeURIComponent(p[1]) +
+           '&nonce=' + encodeURIComponent(p[2]) +
+           '&sig=' + encodeURIComponent(p[3]);
+    } else if (p.length !== 1) {
+      lock('bad-seal');
+      return;
+    }
+    var timer = setTimeout(function () { lock('timeout'); }, 6000);
+    fetch(VERIFY + q, {
+      cache: 'no-store',
+      mode: 'cors',
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer'
+    }).then(function (r) {
+      return r.ok ? r.json() : { ok: false };
+    }).then(function (d) {
+      clearTimeout(timer);
+      if (d && d.err === 'replay') {
+        if (retried) { lock('replay'); return; }
+        refetchSeal();
+        return;
+      }
+      if (!d || d.ok !== true) { lock('verify'); return; }
+      // 校验通过：给 app.js 留一个"封印确实跑过且通过"的标记
+      try { document.documentElement.setAttribute('data-cowmc-seal-ok', content); } catch (e) {}
+    }).catch(function () {
+      clearTimeout(timer);
+      lock('network');
+    });
+  }
+
+  var meta = _query('meta[name="cowmc-seal"]');
+  if (meta) {
+    verify((meta.getAttribute('content') || '').trim(), false);
+  } else {
+    // 渲染服务可能把 meta 注入在脚本之后，等 DOM 解析完再取
+    _listen('DOMContentLoaded', function () {
+      var m = _query('meta[name="cowmc-seal"]');
+      if (m) verify((m.getAttribute('content') || '').trim(), false);
+      else lock('no-seal');
+    }, { once: true });
+  }
+})();
+
+</script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/"><img class="logo" src="/assets/logo.5b2c123e2a.png" alt="cowmc" width="28" height="28"> cowmc</a>
+    <div class="topbar-actions">
+      <button class="login-btn" id="authBtn" type="button" aria-haspopup="dialog">登录</button>
+      <button class="hamburger" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="t">导航</span>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭菜单">&times;</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="/" data-nav><span class="idx">01</span>首页</a>
+    <a href="/services" data-nav><span class="idx">02</span>AI 中转</a>
+    <a href="/demo" data-nav><span class="idx">03</span>在线体验</a>
+    <a href="/promo" data-nav><span class="idx">04</span>宣传片</a>
+    <a href="/claude" data-nav><span class="idx">05</span>Claude Code</a>
+    <a href="/mc" data-nav><span class="idx">06</span>MC 服务器</a>
+    <a href="/quota" data-nav><span class="idx">07</span>额度展示</a>
+    <a href="/config" data-nav><span class="idx">08</span>接入配置</a>
+    <a href="/projects" data-nav><span class="idx">09</span>其他作品</a>
+    <a href="/blog" data-nav><span class="idx">10</span>博客</a>
+    <a href="/more" data-nav><span class="idx">11</span>其他入口</a>
+  </nav>
+  <div class="drawer-foot">
+    <span class="t">快捷入口</span>
+    <div class="drawer-gated" data-gate="admin" data-render="drawer">
+      <span class="locked-item">Clash 控制台 · 登录后可见</span>
+      <span class="locked-item">樱花隧道面板 · 登录后可见</span>
+    </div>
+  </div>
+</aside>
+
+<header class="hero page promo-hero">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="/">首页</a><span class="sep">/</span>宣传片</p>
+    <h1>两支片子，一座中转站的两面</h1>
+    <p class="sub">主站版四十五秒，自一枚 Key 走到万象模型；Pro 版四十秒，把免费额度、智能路由与 Fusion 说个分明。皆无旁白，纯画面，随点随看。</p>
+    <div class="promo-meta">
+      <span>1920 × 1080</span>
+      <span>45″ + 40″</span>
+      <span>30 fps</span>
+      <span>无旁白 · 纯画面</span>
+      <span>Canvas 逐帧绘制 · 非录屏</span>
+    </div>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="promo-switch" id="promoSwitch" hidden aria-label="选择影片"></div>
+  <div class="promo-stage" id="promoStage">
+    <video id="promoVideo" controls playsinline preload="metadata" poster="/assets/video/promo-main-poster.jpg?v=fceac039" aria-label="cowmc 宣传片">
+      <source src="/assets/video/promo-main.mp4?v=5d946682" type="video/mp4">
+      你的浏览器不支持 HTML5 视频，可<a href="/assets/video/promo-main.mp4?v=5d946682">直接下载观看</a>。
+    </video>
+    <button class="promo-bigplay" id="promoBigPlay" type="button" aria-label="播放宣传片"><span>▶</span></button>
+  </div>
+  <div class="promo-chapters" id="promoChapters" role="group" aria-label="章节跳转"></div>
+  <p class="promo-note">片中数据取自制作当日；模型、提供方与额度以线上实时数字为准。两支片子皆由 Canvas 按时间码逐帧确定性绘制，任意一帧都可重渲。</p>
+</section>
+
+<section class="wrap">
+  <h2>片中的风景</h2>
+  <p class="lead">镜头掠过的每一站，都能亲自走到。</p>
+  <div class="promo-stops">
+    <a class="promo-stop" href="https://pro.cowmc.net" target="_blank" rel="noopener">
+      <span class="k">01 · PRO</span>
+      <strong>统一入口</strong>
+      <span>注册领 64 位密钥，OpenAI 与 Anthropic 双协议同门往来。</span>
+      <em>pro.cowmc.net</em>
+    </a>
+    <a class="promo-stop" href="/demo">
+      <span class="k">02 · DEMO</span>
+      <strong>在线体验</strong>
+      <span>免 Key 直聊，与正式线路同源，先坐下来聊两句。</span>
+      <em>www.cowmc.net/demo</em>
+    </a>
+    <a class="promo-stop" href="/quota">
+      <span class="k">03 · QUOTA</span>
+      <strong>额度一览</strong>
+      <span>每月 4.1B 词元、六大类别，另有无限额度模型随取随用。</span>
+      <em>www.cowmc.net/quota</em>
+    </a>
+    <a class="promo-stop" href="/mc">
+      <span class="k">04 · MC</span>
+      <strong>牛之欢乐</strong>
+      <span>CowJoyFactory · Minecraft Java 版小游戏服务器。</span>
+      <em>mc.cowmc.net</em>
+    </a>
+    <a class="promo-stop" href="https://icp.cowmc.net" target="_blank" rel="noopener">
+      <span class="k">05 · ICP</span>
+      <strong>备案查询</strong>
+      <span>按主体或备案号批量查询，网页 / REST API / MCP 三通道。</span>
+      <em>icp.cowmc.net</em>
+    </a>
+    <a class="promo-stop" href="/projects">
+      <span class="k">06 · PENTEST</span>
+      <strong>Pentest Bundle</strong>
+      <span>881 技能 · 51 Agent · 33 MCP，九阶段渗透测试工作流。</span>
+      <em>www.cowmc.net/projects</em>
+    </a>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="promo-next">
+    <div>
+      <span class="tag tag-blue">PRO 版</span>
+      <h2>一个端点，十亿级免费额度</h2>
+      <p>Pro 版宣传片把镜头对准 pro.cowmc.net：六百余座模型、四十三家提供方、每月 101 亿免费词元，收束成一条 OpenAI 兼容端点。改一行 base_url，剩下的交给路由——429 不是终点，是换路的信号。</p>
+      <p style="margin-top:8px;font-size:12px;color:var(--muted-foreground)">片中数据为 Pro 侧口径与制作时快照，与主站实时统计口径不同；实时目录与额度请以 pro.cowmc.net 为准。</p>
+    </div>
+    <div class="promo-actions">
+      <a class="btn" href="https://pro.cowmc.net" target="_blank" rel="noopener">去 Pro 领密钥</a>
+      <a class="btn btn-ghost" href="/config">看接入指南</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="/">首页</a>
+      <a href="/services">AI 中转</a>
+      <a href="/demo">在线体验</a>
+      <a href="/promo">宣传片</a>
+      <a href="/claude">Claude Code</a>
+      <a href="/mc">MC 服务器</a>
+      <a href="/quota">额度展示</a>
+      <a href="/config">接入配置</a>
+      <a href="/projects">其他作品</a>
+      <a href="/blog">博客</a>
+      <a href="/more">其他入口</a>
+      <a href="https://pro.cowmc.net" target="_blank" rel="noopener">pro 站点</a>
+      <a href="https://icp.cowmc.net" target="_blank" rel="noopener">ICP 查询</a>
+    </div>
+    <p class="foot-contact"><span data-contact-label>写封信来</span> · <a href="mailto:vibecoder@cowmc.net" title="写信给 cowmc">vibecoder@cowmc.net</a></p>
+    <p>© 2026 cowmc.net · AI 聚合中转服务 · <a href="#" data-gal-open title="藏着一个模式">旮旯</a></p>
+    <p class="foot-icp"><a href="https://icp.h-acker.cc/?keyword=20267891" target="_blank" rel="noopener">HackICP备20267891号</a></p>
+  </div>
+</footer>
+
+<script>window.__cowmcApiBase='https://www.cowmc.net';</script>
+<script src="/assets/app.0fcde8942f.js" integrity="sha384-GVUVT0b+FuRSN5DhE5ER5kGE1CNe3S/lCzZY61qpu2VFUjShWZTOHPp0COYBw/zp"></script>
+<script>
+/* 宣传片播放器：影片清单是唯一数据源。
+   新增影片：把 mp4 / 封面放进 /assets/video，在 FILMS 里加一项即可；
+   FILMS.length > 1 时自动出现「主站版 / Pro 版」切换。 */
+(function () {
+  var FILMS = [
+    {
+      id: 'main',
+      label: '主站版 · 一枚 Key',
+      src: '/assets/video/promo-main.mp4?v=5d946682',
+      poster: '/assets/video/promo-main-poster.jpg?v=fceac039',
+      duration: 45,
+      chapters: [
+        [0, '开场'], [3.8, '总览'], [9.6, 'pro 统一入口'], [15.4, '体验与接入'],
+        [20.8, '额度'], [26.2, 'MC 服务器'], [31.0, 'ICP 查询'],
+        [35.4, 'Pentest Bundle'], [40.6, '收束']
+      ]
+    },
+    {
+      id: 'pro',
+      label: 'Pro 版 · 一个端点',
+      src: '/assets/video/promo-pro.mp4?v=4db0ce88',
+      poster: '/assets/video/promo-pro-poster.jpg?v=b3900bd4',
+      duration: 40,
+      chapters: [
+        [0, '开场'], [3.6, '规模'], [9.2, '接入'], [14.6, '路由'],
+        [20.2, '能力'], [25.4, 'Fusion'], [30.0, '客户端'], [35.2, '收束']
+      ]
+    }
+  ];
+
+  var video = document.getElementById('promoVideo');
+  var stage = document.getElementById('promoStage');
+  var big = document.getElementById('promoBigPlay');
+  var switchBox = document.getElementById('promoSwitch');
+  var chaptersBox = document.getElementById('promoChapters');
+  if (!video || !stage || !chaptersBox) return;
+
+  var current = FILMS[0];
+
+  function fmt(t) {
+    t = Math.max(0, Math.floor(t));
+    return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2);
+  }
+
+  function renderChapters() {
+    chaptersBox.innerHTML = '';
+    current.chapters.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-t', c[0]);
+      var tc = document.createElement('b');
+      tc.textContent = fmt(c[0]);
+      var label = document.createElement('span');
+      label.textContent = c[1];
+      b.appendChild(tc);
+      b.appendChild(label);
+      b.addEventListener('click', function () { seek(c[0]); });
+      chaptersBox.appendChild(b);
+    });
+  }
+
+  function markActive(t) {
+    var idx = -1;
+    current.chapters.forEach(function (c, i) { if (t + 0.05 >= c[0]) idx = i; });
+    Array.prototype.forEach.call(chaptersBox.children, function (el, i) {
+      el.classList.toggle('active', i === idx);
+    });
+  }
+
+  function seek(t) {
+    try { video.currentTime = t; } catch (e) {}
+    video.play();
+  }
+
+  function load(film, autoplay) {
+    current = film;
+    video.poster = film.poster;
+    video.src = film.src;
+    video.load();
+    renderChapters();
+    markActive(0);
+    Array.prototype.forEach.call(switchBox.children, function (el) {
+      el.classList.toggle('active', el.getAttribute('data-film') === film.id);
+    });
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set('film', film.id);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+    if (autoplay) {
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+  }
+
+  if (switchBox && FILMS.length > 1) {
+    switchBox.hidden = false;
+    FILMS.forEach(function (f) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-film', f.id);
+      b.textContent = f.label;
+      b.addEventListener('click', function () {
+        if (f.id !== current.id) load(f, true);
+      });
+      switchBox.appendChild(b);
+    });
+  }
+
+  video.addEventListener('play', function () { stage.classList.add('playing'); });
+  video.addEventListener('pause', function () { stage.classList.remove('playing'); });
+  video.addEventListener('ended', function () { stage.classList.remove('playing'); });
+  video.addEventListener('timeupdate', function () { markActive(video.currentTime); });
+  big.addEventListener('click', function () {
+    var p = video.play();
+    if (p && p.catch) p.catch(function () {});
+  });
+
+  var wanted = null;
+  try { wanted = new URLSearchParams(location.search).get('film'); } catch (e) {}
+  var initial = FILMS[0];
+  if (wanted) {
+    FILMS.forEach(function (f) { if (f.id === wanted) initial = f; });
+  }
+  load(initial, false);
+})();
+</script>
+</body>
+</html>
