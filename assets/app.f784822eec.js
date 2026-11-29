@@ -4216,8 +4216,9 @@ cowmcBindCopy();
       });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
-  else load();
+  // 脚本在 body 末尾，[data-stat] 节点已解析完毕；直接拉取，不等 DOMContentLoaded。
+  // Cloudflare Rocket Loader 可能把 DCL 拖后数秒，等它会让关键数字长时间显示「—」。
+  load();
 
   window.__cowmcStatsApi = { load: load };
 })();
