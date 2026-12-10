@@ -1400,7 +1400,7 @@ body{position:relative;background:var(--background)}
 }
 .no-bgfx .liquid::before,.no-bgfx .liquid::after,.no-bgfx .liquid i{animation:none}
 .no-bgfx .bg-fx{opacity:0}
-/* 彩色墨雾默认关闭，由「个人设置 → 彩色墨雾」开启 */
+/* 彩色墨雾默认开启，可在「个人设置 → 彩色墨雾」关闭 */
 html.ink-on .liquid{display:block}
 
 /* 两层旋转墨色：一层锥形负责旋转，一层多团径向负责“油漆雾” */

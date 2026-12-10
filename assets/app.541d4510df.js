@@ -2211,7 +2211,8 @@ cowmcBindCopy();
   var KEY_JELLY = 'cowmc_jelly';
   var KEY_BG = 'cowmc_bg_on';
   var KEY_INK = 'cowmc_ink_on';
-  document.documentElement.classList.toggle('ink-on', localStorage.getItem(KEY_INK) === '1');
+  // 彩色墨雾默认开启；仅当用户显式关过（存 0）才保持关闭
+  document.documentElement.classList.toggle('ink-on', localStorage.getItem(KEY_INK) !== '0');
   var HUES = { green: 150, cyan: 190, blue: 215, purple: 275, amber: 42 };
   var ORDER = [['green', '翠绿'], ['cyan', '青蓝'], ['blue', '宝蓝'], ['purple', '紫罗兰'], ['amber', '琥珀']];
 
@@ -2343,7 +2344,7 @@ cowmcBindCopy();
   });
 
   function paintInk() {
-    var on = localStorage.getItem(KEY_INK) === '1';
+    var on = localStorage.getItem(KEY_INK) !== '0';
     inkSw.setAttribute('aria-checked', on ? 'true' : 'false');
   }
   inkSw.addEventListener('click', function () {
