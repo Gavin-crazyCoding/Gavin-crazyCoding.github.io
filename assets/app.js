@@ -2481,14 +2481,16 @@ cowmcBindCopy();
   var NAME = '大肥鱼';
   function charName() { return (window.__cowmcChar && window.__cowmcChar.name) ? window.__cowmcChar.name() : NAME; }
 
-  var END_KEYS = ['key', 'solo', 'curious', 'sneak', 'chubby', 'relay'];
+  var END_KEYS = ['key', 'solo', 'curious', 'sneak', 'chubby', 'relay', 'glass', 'night'];
   var ENDINGS = {
     key: { title: '一个 Key', text: '（摇尾巴）好啦，整圈逛完啦！其实这地方说穿了就一句话：一个 Key，接上就能用。谢谢你肯陪我走到底，我尾巴都摇酸了。' },
     solo: { title: '独行侠', text: '（鼓脸）诶、这就自己逛啦？也行，你一看就很熟门熟路。那我就不啰嗦了……要是迷路了，页脚那个「旮旯」还找得到我哦。' },
     curious: { title: '好奇心', text: '（笑）你偏要先看「能干嘛」再谈接入，这个顺序我很喜欢。先想知道能做什么，比先问怎么接更像个会玩的人。结局盖个章：好奇心。' },
     sneak: { title: '溜了', text: '（转身）啊——走啦？没关系没关系，我又不会生气……才怪。下次想逛，随时喊我。' },
     chubby: { title: '肥鱼挚友', text: '（害羞）你居然一路陪我聊到这儿……那、那我封你当肥鱼挚友！以后随时来找我，我给你留着最好看的立绘，还有讲不完的悄悄话。' },
-    relay: { title: '路由宗师', text: '（叉腰）你把每一条线路都摸清楚了！可靠性、速度、智能三维评分你都门儿清——现在你比我还懂 cowmc，这宗师称号非你莫属。' }
+    relay: { title: '路由宗师', text: '（叉腰）你把每一条线路都摸清楚了！可靠性、速度、智能三维评分你都门儿清——现在你比我还懂 cowmc，这宗师称号非你莫属。' },
+    glass: { title: '玻璃旅人', text: '（眨眼）你记住那团雾了呀。屏幕是玻璃，雾在后面慢慢转——站长说这叫流体质感，我只知道看着心里安静。这枚章，盖给你。' },
+    night: { title: '夜航员', text: '（打哈欠）夜深啦，页面还亮着，我也还没睡。你要是常在这样的夜里路过，就当我是那盏留着的小灯。章程盖好：夜航员。' }
   };
 
   /* 按章节顺序的台词；章节比台词多时循环用兜底词 */
@@ -2501,7 +2503,13 @@ cowmcBindCopy();
     { text: '（叉腰）接入只要三步：拿 Key、填 Base URL、开跑。OpenAI 和 Anthropic 两种格式都认，我背得可熟啦！', mood: 'happy' },
     { text: '（挥手）写代码、聊天、画图、做视频、语音……反正你想得到的，这儿基本都塞得下。站长的口头禅是「先跑起来再说」。', mood: 'normal' },
     { text: '（鼓脸）呃、这段是站长的私货，安全工具啊、博客啊什么的。他让我顺带提一嘴，别嫌弃哦，我替他不好意思一下。', mood: 'shy' },
-    { text: '（笑）最近又加了不少东西，我记得有……反正挺多的！你要是常来，我每次都给你讲新的，不重样。', mood: 'happy' }
+    { text: '（笑）最近又加了不少东西，我记得有……反正挺多的！你要是常来，我每次都给你讲新的，不重样。', mood: 'happy' },
+    { text: '（探头）咦，背景那团慢慢转的彩雾看见没？新开的，玻璃后面像藏了片会呼吸的海。嫌晃眼就去设置里关，我不拦你。', mood: 'shy',
+      choices: [{ label: '挺好看', next: 1, mark: 'glass' }, { label: '专心看正文', next: 2 }] },
+    { text: '（摇尾巴）对啦，站长最近又塞了个新玩意进「其他作品」——NetHunter Terminal Glass。手机里的 Kali 终端，套了层液态玻璃，连 APK 都摆在那儿给你下。', mood: 'happy' },
+    { text: '（叉腰）更妙的是，选中一段看不懂的输出，长按就能问我。命令、报错、配置，全在眼前，不用另开网页去搜。', mood: 'normal',
+      choices: [{ label: '讲讲线路', next: 1, mark: 'relay' }, { label: '夜深了，陪我坐会', next: 2, mark: 'night' }] },
+    { text: '（挥手）宣传片也是我出场的——两支片子，一支讲主站，一支讲 pro。看累了就去 /promo 坐一会儿，我给你留了位置。', mood: 'happy' }
   ];
   var FALLBACK = [
     { text: '（歪头）还往下呀？你比我还好奇。别急，慢慢看，我不催你。', mood: 'normal' },
@@ -2513,7 +2521,13 @@ cowmcBindCopy();
     { text: '（探头）悄悄说：路由会按可靠性、速度、智能实时打分，哪条快走哪条。', mood: 'normal' },
     { text: '（摇尾巴）全站共用一份 1 亿余额，注册就领 64 位密钥，真的不用到处找 Key。', mood: 'happy' },
     { text: '（笑）你要是看累了，右下角那个「下一步」能带你一节一节逛，不用自己滚。', mood: 'normal' },
-    { text: '（害羞）其实……我每次换语言，名字也会跟着变哦。试试把设置切成 English？', mood: 'shy' }
+    { text: '（害羞）其实……我每次换语言，名字也会跟着变哦。试试把设置切成 English？', mood: 'shy' },
+    { text: '（眨眼）新加的那台手机终端叫 Glass，站长说把 Kali 装进了玻璃里——我听着像魔法。', mood: 'happy' },
+    { text: '（摇尾巴）你每翻一页，我就换一句开场。别嫌我话多，我怕你走错门。', mood: 'normal' },
+    { text: '（探头）右下角的引导会自己数章节，点一下就翻过去，比你滚鼠标快。', mood: 'happy' },
+    { text: '（叉腰）很多人问我哪个模型最好——auto 会替你比可靠性、速度和智能，比我公平。', mood: 'normal' },
+    { text: '（害羞）悄悄讲：页脚那个「旮旯」藏着我，点一下我就出来，不收门票。', mood: 'shy' },
+    { text: '（笑）我把所有新东西都记下来了，下次来一定有你没听过的。', mood: 'happy' }
   ];
 
   /* ===== 页面感知：每个子板块都有对应的大肥鱼剧本，不再一律当成首页 ===== */
@@ -2533,11 +2547,23 @@ cowmcBindCopy();
     '/config': { title:'接入配置', intro:'（探头）配置都在这啦：OpenAI 协议 Base URL 带 /v1，Anthropic 不带，SDK 会自己补。', follow:'（摇尾巴）下面有 Python SDK 示例和 curl 测试，复制改两处就能跑。', tip:'（笑）遇 429 是请求太快，降降并发；连不上先看域名解析和协议后缀写对没。' },
     '/quota': { title:'额度展示', intro:'（探头）额度和模型目录在这儿，全部实时同步自路由后台——我不骗你，数字都是现拉的。', follow:'（摇尾巴）对话、嵌入、图像、语音、视频分门别类，点进去能看每类的模型清单。', tip:'（思考）那些不设上限的模型别浪费，轻量任务交给它们正合适。' },
     '/mc': { title:'MC 服务器', intro:'（探头）这里是我的老巢之一——「牛之欢乐」Minecraft 服务器，跟 cowmc 同一个品牌。', follow:'（摇尾巴）Java 版 1.8 到 26.2 都能进，地址 mc.cowmc.net，不用填端口。', tip:'（笑）调完 API 进来跟奶牛们玩一局，劳逸结合嘛。' },
-    '/projects': { title:'其他作品', intro:'（探头）这些是站长的私货：一个闭源的安全工作流，一个开源小工具，跟中转主线分开。', follow:'（鼓脸）Pentest Bundle 那个做了九个阶段，从合规校验到报告生成，只给授权测试用。', tip:'（笑）树莓派那个 Boot 修复记录挺硬核的，感兴趣可以读读。' },
+    '/projects': { title:'其他作品', intro:'（探头）这些是站长的私货：一个闭源的安全工作流、一台塞进手机的 Kali 终端，还有树莓派修复记录，跟中转主线分开。', follow:'（鼓脸）Pentest Bundle 做了九个阶段；NetHunter Terminal Glass 把 272 个工具收进液态玻璃，双 APK 就摆在新作那一节。', tip:'（笑）想看硬核的读树莓派 Boot 修复；想看会变形的玻璃，就翻到新作那节。' },
+    '/promo': { title:'宣传片', intro:'（探头）来片场啦！两支片子，一支讲主站，一支讲 pro，都是我一帧一帧看着剪出来的。', follow:'（挥手）主站那支四十五秒，pro 那支四十秒；按播放就能看，不必先领 Key。', tip:'（害羞）片尾我还会露个脸——看到那只鱼了没，那就是我。' },
     '/blog': { title:'博客', intro:'（探头）这是站长的博客，建站记录、工具架构、踩坑笔记都塞这儿了。', follow:'（挥手）更新不快，但每篇都是真跑过的东西，不是水文。', tip:'（思考）主线还是那条 AI 线路，这里只是顺笔写写，别被我带跑啦。' },
     '/more': { title:'其他入口', intro:'（探头）这里是配套入口：ICP 备案查询公开可用，控制面板和 SSH 要管理员登录。', follow:'（转身）ICP 那个网页直接查，API / MCP 接入要单独登录拿令牌，跟中转密钥不是一套。', tip:'（笑）其余几个我就不细说了，站长藏着呢。' }
   };
-  var PAGE = SCRIPTS[pageKey] || SCRIPTS['/'];
+  // 子页（/quota/chat、/blog/pentest-bundle 等）沿用父板块剧本，不再一律退回首页
+  function scriptFor(p) {
+    if (SCRIPTS[p]) return SCRIPTS[p];
+    var parts = p.split('/').filter(Boolean);
+    while (parts.length) {
+      parts.pop();
+      var key = '/' + parts.join('/');
+      if (SCRIPTS[key]) return SCRIPTS[key];
+    }
+    return SCRIPTS['/'];
+  }
+  var PAGE = scriptFor(pageKey);
 
   // 把专属剧本的中文原文注册多语译文——未收录的会由 localize 回退到「按片段/名字替换」
   (function registerScriptI18n() {
@@ -2576,9 +2602,14 @@ cowmcBindCopy();
         ['（笑）调完 API 进来跟奶牛们玩一局，劳逸结合嘛。','(Smiling) Done with API? Come play a round with the cows—work-life balance.','（笑い）API が終わったら牛たちと一局どうぞ。メリハリが大事。','(웃으며) API 끝났으면 소들과 한 판—일과 휴식의 균형이지.','（笑）API 調完入嚟同奶牛們玩一局，勞逸結合嘛。']
       ],
       '/projects': [
-        ['（探头）这些是站长的私货：一个闭源的安全工作流，一个开源小工具，跟中转主线分开。','(Peeking) The boss\'s sides: a closed-source security workflow and an open-source tool—separate from the relay.','（覗き込み）ボスの私物：クローズドなセキュリティ工作流とオープンソースの道具。中継とは別。','(엿보기) 사장님 취미: 클로즈드 보안 워크플로와 오픈소스 도구—중계와는 별개.','（探头）呢啲係站長私貨：一個閉源安全工作流，一個開源小工具，同中轉主線分開。'],
-        ['（鼓脸）Pentest Bundle 那个做了九个阶段，从合规校验到报告生成，只给授权测试用。','(Puffing) Pentest Bundle has nine stages, from compliance checks to reports—authorized testing only.','（頬を膨らます）Pentest Bundle は九段階、合规チェックからレポート生成まで、認可テスト専用。','(볼) Pentest Bundle은 9단계, 컴플라이언스부터 보고서까지—인가된 테스트 전용.','（鼓臉）Pentest Bundle 做咗九個階段，由合規校驗到報告生成，淨係畀授權測試用。'],
-        ['（笑）树莓派那个 Boot 修复记录挺硬核的，感兴趣可以读读。','(Smiling) The Raspberry Pi Boot fix write-up is pretty hardcore—worth a read if curious.','（笑い）ラズパイの Boot 修正記録はかなりコア。興味あったら読んでね。','(웃으며) 라즈베리파이 Boot 수정 기록 꽤 하드코어해—궁금하면 읽어봐.','（笑）樹莓派個 Boot 修復記錄幾硬核，有興趣可以讀下。']
+        ['（探头）这些是站长的私货：一个闭源的安全工作流、一台塞进手机的 Kali 终端，还有树莓派修复记录，跟中转主线分开。','(Peeking) The boss\'s sides: a closed-source security workflow, a Kali terminal that fits in your pocket, and a Raspberry Pi fix—all apart from the relay.','（覗き込み）ボスの私物だよ：クローズドなセキュリティ工作流、ポケットに入る Kali 端末、それにラズパイ修正記録。中継の本線とは別ね。','(엿보기) 사장님 취미: 클로즈드 보안 워크플로, 주머니속 Kali 터미널, 라즈베리파이 수정 기록—중계 본선과는 별개.','（探头）呢啲係站長私貨：一個閉源安全工作流、一部塞入手機嘅 Kali 終端，仲有樹莓派修復記錄，同中轉主線分開。'],
+        ['（鼓脸）Pentest Bundle 做了九个阶段；NetHunter Terminal Glass 把 272 个工具收进液态玻璃，双 APK 就摆在新作那一节。','(Puffing) Pentest Bundle has nine stages; NetHunter Terminal Glass folds 272 tools into liquid glass—both APKs sit in the new section.','（頬を膨らます）Pentest Bundle は九段階。NetHunter Terminal Glass は 272 ツールをリキッドガラスに。APK 二つは新作の節にあるよ。','(볼) Pentest Bundle은 9단계; NetHunter Terminal Glass는 272개 도구를 리퀴드 글라스에. APK 두 개는 새 작품 섹션에 있어.','（鼓臉）Pentest Bundle 做咗九個階段；NetHunter Terminal Glass 將 272 個工具收進液態玻璃，雙 APK 就喺新作嗰節。'],
+        ['（笑）想看硬核的读树莓派 Boot 修复；想看会变形的玻璃，就翻到新作那节。','(Smiling) Want hardcore? Read the Pi Boot fix. Want glass that bends? Flip to the new section.','（笑い）コアなのが好きならラズパイ Boot 修正を。変形するガラスが見たいなら新作の節へ。','(웃으며) 하드코어는 라즈베리파이 Boot 수정 글을, 휘는 유리는 새 작품 섹션에서 보세요.','（笑）想睇硬核就讀樹莓派 Boot 修復；想睇會變形嘅玻璃，就揭去新作嗰節。']
+      ],
+      '/promo': [
+        ['（探头）来片场啦！两支片子，一支讲主站，一支讲 pro，都是我一帧一帧看着剪出来的。','(Peeking) Welcome to the set! Two films—one for the main site, one for pro. I watched every frame get cut.','（覗き込み）撮影現場だよ！二本の映像、本番サイト用と pro 用。一コマずつ見て編集したんだ。','(엿보기) 촬영장이야! 두 편—본 사이트용과 pro용. 프레임마다 지켜보며 편집했어.','（探头）嚟片場喇！兩支片，一支講主站，一支講 pro，都係我一帧一帧睇住剪出嚟。'],
+        ['（挥手）主站那支四十五秒，pro 那支四十秒；按播放就能看，不必先领 Key。','(Waving) Main film is 45 seconds, pro is 40. Hit play—no Key needed first.','（手を振る）本サイト版は 45 秒、pro 版は 40 秒。再生ボタンを押すだけ、Key は不要だよ。','(손 흔들기) 본편 45초, pro편 40초. 재생만 누르면 돼—Key 먼저 받을 필요 없어.','（揮手）主站嗰支四十五秒，pro 嗰支四十秒；撳播放就睇，唔使先攞 Key。'],
+        ['（害羞）片尾我还会露个脸——看到那只鱼了没，那就是我。','(Blushing) I even cameo at the end—see that fish? That\'s me.','（照れ）最後にちょっと出てるんだ——あの魚、見た？それが私だよ。','(부끄러워) 엔딩에 카메오로 나와—그 물고기 봤어? 그게 나야.','（怕丑）片尾我仲會露個面——見到嗰條魚未？嗰個就係我。']
       ],
       '/blog': [
         ['（探头）这是站长的博客，建站记录、工具架构、踩坑笔记都塞这儿了。','(Peeking) The boss\'s blog—site-building notes, tool architecture and pitfall logs all here.','（覗き込み）ボスのブログだよ。建站記録、ツール設計、ハマりどころのメモが全部ここ。','(엿보기) 사장님 블로그—사이트 구축기, 도구 설계, 삽질 기록이 다 여기.','（探头）呢度係站長博客，建站記錄、工具架構、踩坑筆記都塞喺呢度。'],
@@ -2593,7 +2624,13 @@ cowmcBindCopy();
     };
     Object.keys(I).forEach(function (k) { I[k].forEach(function (r) { put(r[0], r[1], r[2], r[3], r[4]); }); });
     // 各页标题也注册（用于开场「欢迎来到 X」）
-    if (window.__cowmcChar && window.__cowmcChar.register) window.__cowmcChar.register(reg);
+    // char 模块在本文件后面才定义；先挂到待注册队列，等它 boot 时统一注入
+    window.__cowmcGalPendingReg = window.__cowmcGalPendingReg || {};
+    Object.keys(reg).forEach(function (k) { window.__cowmcGalPendingReg[k] = reg[k]; });
+    if (window.__cowmcChar && window.__cowmcChar.register) {
+      window.__cowmcChar.register(reg);
+      delete window.__cowmcGalPendingReg;
+    }
   })();
 
   // 根据当前页面替换首两句，使其「认得出」自己在哪个板块
@@ -2651,6 +2688,16 @@ cowmcBindCopy();
   var backBtn = root.querySelector('.gal-back');
   var chatInput = root.querySelector('.gal-chat-input');
   var chatSend = root.querySelector('.gal-chat-send');
+
+  /* 打字、选项、聊天回复、折叠、换语言都会改变框高。
+     实测高度实时同步给 CSS 变量，避免浮动层按旧高度定位而错位。 */
+  function measureBox() {
+    var box = root.querySelector('.gal-box');
+    if (box) document.body.style.setProperty('--gal-box-h', Math.round(box.getBoundingClientRect().height + 28) + 'px');
+  }
+  if (window.ResizeObserver) {
+    try { new ResizeObserver(measureBox).observe(root.querySelector('.gal-box')); } catch (e) {}
+  }
 
   var chs = [];
   var ch = 0;
@@ -2844,7 +2891,9 @@ cowmcBindCopy();
       // 结局随已收集数量推进：先普通结局，集齐后解锁两个隐藏结局
       var got = readEnd();
       if (mark === 'curious') showEnding('curious');
-      else if (got.length >= 5 && got.indexOf('relay') < 0) showEnding('relay');
+      else if (mark === 'glass' && got.indexOf('glass') < 0 && got.length >= 3) showEnding('glass');
+      else if (mark === 'night' && got.indexOf('night') < 0 && got.length >= 2) showEnding('night');
+      else if (got.length >= 6 && got.indexOf('relay') < 0) showEnding('relay');
       else if (got.length >= 4 && got.indexOf('chubby') < 0) showEnding('chubby');
       else showEnding('key');
       return;
@@ -4025,7 +4074,61 @@ cowmcBindCopy();
       ja:'（首をかしげる）あ、回線がちょっと混んでるみたい……少し経ってからもう一度言ってね？',
       ko:'(고개 갸웃) 아, 회선이 좀 막힌 것 같아… 잠시 뒤에 다시 말해줄래?',
       yue:'（歪頭）啊，線路好似有啲塞……等陣再同我講多次好唔好？'},
-    '服务暂时不可用': { en:'Service temporarily unavailable', ja:'サービスは一時利用不可', ko:'서비스를 일시적으로 사용할 수 없음', yue:'服務暫時用唔到' }
+    '服务暂时不可用': { en:'Service temporarily unavailable', ja:'サービスは一時利用不可', ko:'서비스를 일시적으로 사용할 수 없음', yue:'服務暫時用唔到' },
+    '（探头）咦，背景那团慢慢转的彩雾看见没？新开的，玻璃后面像藏了片会呼吸的海。嫌晃眼就去设置里关，我不拦你。': {
+      en:'(Peeking) See that slow-turning mist in the background? Newly switched on—like a breathing sea behind glass. Too bright? Turn it off in settings; I won\'t stop you.',
+      ja:'（覗き込み）背景のゆっくり回る霧、見た？新しく開けたんだ。ガラスの向こうに息をする海みたい。まぶしいなら設定で消してね、止めないよ。',
+      ko:'(엿보기) 배경에서 천천히 도는 안개 봤어? 새로 켰어—유리 너머에 숨 쉬는 바다 같아. 눈부시면 설정에서 꺼, 말리지 않을게.',
+      yue:'（探头）咦，背景嗰團慢慢轉嘅彩霧見到未？新開嘅，玻璃後面好似藏咗片會呼吸嘅海。嫌耀眼就去設定度關，我唔攔你。'},
+    '（摇尾巴）对啦，站长最近又塞了个新玩意进「其他作品」——NetHunter Terminal Glass。手机里的 Kali 终端，套了层液态玻璃，连 APK 都摆在那儿给你下。': {
+      en:'(Wagging) Oh, and the boss dropped something new into "Other Works"—NetHunter Terminal Glass. A Kali terminal for your phone, wrapped in liquid glass, with both APKs right there to download.',
+      ja:'（尻尾を振る）そうだ、ボスが「その他の作品」に新しいのを入れたよ——NetHunter Terminal Glass。スマホの Kali 端末にリキッドガラスをかぶせたもの。APK もそこから落とせるよ。',
+      ko:'(꼬리) 맞다, 사장님이 "기타 작품"에 새 걸 넣었어—NetHunter Terminal Glass. 폰 속 Kali 터미널에 리퀴드 글라스를 씌웠고, APK 두 개도 바로 받을 수 있어.',
+      yue:'（搖尾巴）啱啦，站長最近又塞咗個新嘢入「其他作品」——NetHunter Terminal Glass。手機裡嘅 Kali 終端，套咗層液態玻璃，連 APK 都擺喺嗰度畀你落。'},
+    '（叉腰）更妙的是，选中一段看不懂的输出，长按就能问我。命令、报错、配置，全在眼前，不用另开网页去搜。': {
+      en:'(Hands on hips) Better still: select any output you don\'t understand and long-press to ask me. Commands, errors, configs—all right there, no extra tab to search.',
+      ja:'（腕組み）それに、読めない出力を選んで長押しすれば私に聞けるんだ。コマンドもエラーも設定も目の前にあるよ、別タブで検索しなくていい。',
+      ko:'(허리) 더 좋은 건, 모르는 출력을 선택하고 길게 누르면 나에게 물어볼 수 있어. 명령, 오류, 설정이 다 눈앞—따로 검색할 필요 없지.',
+      yue:'（叉腰）更妙嘅係，選中一段睇唔明嘅輸出，長撳就可以問我。指令、報錯、設定，全喺眼前，唔使開另一個網頁去搵。'},
+    '（挥手）宣传片也是我出场的——两支片子，一支讲主站，一支讲 pro。看累了就去 /promo 坐一会儿，我给你留了位置。': {
+      en:'(Waving) I\'m in the promo films too—two of them, one for the main site, one for pro. Tired? Go sit at /promo a while; I saved you a spot.',
+      ja:'（手を振る）プロモ映像にも私が出てるんだよ。二本、本番サイト用と pro 用。疲れたら /promo でちょっと座ってて——席は取ってあるよ。',
+      ko:'(손 흔들기) 홍보 영상에도 내가 나와—두 편, 본 사이트용과 pro용. 지치면 /promo에 잠깐 앉아 있어, 자리 남겨뒀어.',
+      yue:'（揮手）宣傳片都有我出場——兩支片，一支講主站，一支講 pro。睇攰咗就去 /promo 坐陣，我幫你留咗位。'},
+    '（眨眼）新加的那台手机终端叫 Glass，站长说把 Kali 装进了玻璃里——我听着像魔法。': {
+      en:'(Blinking) The new phone terminal is called Glass. The boss says he put Kali inside glass—sounds like magic to me.',
+      ja:'（瞬き）新しいスマホ端末は Glass っていうんだ。ボスは Kali をガラスに入れたって言うけど、魔法みたいだよ。',
+      ko:'(눈깜빡) 새 폰 터미널 이름은 Glass야. 사장님이 Kali를 유리 속에 넣었다는데—나한텐 마법 같아.',
+      yue:'（眨眼）新加嗰台手機終端叫 Glass，站長話將 Kali 裝咗入玻璃度——我聽落似魔法。'},
+    '（摇尾巴）你每翻一页，我就换一句开场。别嫌我话多，我怕你走错门。': {
+      en:'(Wagging) Every page you open, I get a new opening line. Don\'t mind my chatter—I just don\'t want you walking through the wrong door.',
+      ja:'（尻尾を振る）ページを開くたびに、僕は違う冒頭を出すんだよ。おしゃべりだと思わないで——間違った門をくぐってほしくないだけ。',
+      ko:'(꼬리) 페이지를 열 때마다 나는 새 인사말을 꺼내. 수다 떨지 마—잘못된 문으로 들어갈까 봐 그런 거야.',
+      yue:'（搖尾巴）你每揭一頁，我就換一句開場。唔好嫌我口多多，我怕你行錯門。'},
+    '（探头）右下角的引导会自己数章节，点一下就翻过去，比你滚鼠标快。': {
+      en:'(Peeking) The guide at bottom right counts chapters for you—one tap and it flips there, faster than scrolling.',
+      ja:'（覗き込み）右下のガイドが章を数えてくれるよ。タップ一回で移動、スクロールより速いね。',
+      ko:'(엿보기) 오른쪽 아래 가이드가 챕터를 세어줘—한 번 누르면 바로 넘어가, 스크롤보다 빠르지.',
+      yue:'（探头）右下角個引導會自己數章節，撳一下就揭過去，快過你滾滑鼠。'},
+    '（叉腰）很多人问我哪个模型最好——auto 会替你比可靠性、速度和智能，比我公平。': {
+      en:'(Hands on hips) People ask me which model is best—auto weighs reliability, speed and intelligence for you. Fairer than I am.',
+      ja:'（腕組み）どのモデルが一番か聞かれるんだよね。auto が信頼性・速度・知能を比べてくれる——僕より公平だよ。',
+      ko:'(허리) 어느 모델이 제일이냐 물어보는 사람 많아—auto가 신뢰성, 속도, 지능을 비교해 줘. 나보다 공정하지.',
+      yue:'（叉腰）好多人問我邊個模型最好——auto 會替你比可靠性、速度同智能，比我公平。'},
+    '（害羞）悄悄讲：页脚那个「旮旯」藏着我，点一下我就出来，不收门票。': {
+      en:'(Blushing) A secret: I hide in the "Nook" in the footer. Tap once and I pop out—no ticket needed.',
+      ja:'（照れ）こっそり言うと、フッターの「隅」に私が隠れてるんだよ。タップすると出てくる、入場料はいらないよ。',
+      ko:'(부끄러워) 비밀 하나: 푸터의 "구석"에 내가 숨어 있어. 한 번 누르면 나와—입장료 없어.',
+      yue:'（怕丑）悄悄講：頁腳個「旮旯」藏住我，撳一下我就出嚟，唔收門票。'},
+    '（笑）我把所有新东西都记下来了，下次来一定有你没听过的。': {
+      en:'(Smiling) I\'ve noted every new thing—next time, there\'s bound to be something you haven\'t heard from me.',
+      ja:'（笑い）新しいものは全部覚えておいたよ。次に来たら、きっと聞いたことのない話があるよ。',
+      ko:'(웃으며) 새 것 다 기록해 뒀어. 다음에 오면 네가 못 들은 얘기가 꼭 있을 거야.',
+      yue:'（笑）我將所有新嘢都記低咗，下次嚟實有你未聽過嘅。'},
+    '挺好看': { en:'Looks nice', ja:'いいね', ko:'예쁘네', yue:'幾靚' },
+    '专心看正文': { en:'Focus on the content', ja:'本文を読む', ko:'본문에 집중', yue:'專心睇正文' },
+    '讲讲线路': { en:'Tell me about routes', ja:'経路の話をして', ko:'경로 이야기 해줘', yue:'講下線路' },
+    '夜深了，陪我坐会': { en:'It\'s late—sit with me', ja:'夜遅いね、少し座っていこう', ko:'늦었어—좀 앉아 있어', yue:'夜深喇，陪我坐陣' }
   };
   // 结局标题与正文
   var ENDING_TEXT = {
@@ -4036,7 +4139,19 @@ cowmcBindCopy();
     '（摇尾巴）好啦，整圈逛完啦！其实这地方说穿了就一句话：一个 Key，接上就能用。谢谢你肯陪我走到底，我尾巴都摇酸了。': { en:'(Wagging tail) There, we\'ve seen it all! Truth is, it\'s one sentence: one Key, connect and go. Thanks for sticking with me—my tail\'s sore from wagging.', ja:'（尻尾を振る）はい、一巡完了！要するに一言：一つの Key で繋げば使える。最後まで付き合ってくれてありがとう、尻尾が痛くなったよ。', ko:'(꼬리 흔들기) 다 봤어! 설정은 한 마디: Key 하나로 연결하면 끝. 끝까지 함께해 줘서 고마워—꼬리가 아프네.', yue:'（搖尾巴）好啦，行完成圈！其實呢度講穿就一句：一個 Key，接上就用。多謝你陪我走到底，我尾都搖到酸咗。' },
     '（鼓脸）诶、这就自己逛啦？也行，你一看就很熟门熟路。那我就不啰嗦了……要是迷路了，页脚那个「旮旯」还找得到我哦。': { en:'(Puffing cheeks) Eh, exploring on your own? Fine—you look like you know the way. I\'ll stop nagging… if you get lost, the "Nook" in the footer still finds me.', ja:'（頬を膨らます）え、もう一人で見るの？まあ、慣れてるみたいだね。じゃあ口うるさくしないよ……迷ったらフッターの「隅」でまた見つけてね。', ko:'(볼 부풀리기) 응, 혼자 볼래? 좋아, 길을 아는 것 같네. 더 잔소리 안 할게… 길 잃으면 푸터의 "구석"에서 날 다시 찾을 수 있어.', yue:'（鼓臉）嘩、就咁自己逛？算啦，你一看就好熟路。咁我唔囉嗦喇……如果蕩失路，頁腳個「旮旯」都搵到我㗎。' },
     '（笑）你偏要先看「能干嘛」再谈接入，这个顺序我很喜欢。先想知道能做什么，比先问怎么接更像个会玩的人。结局盖个章：好奇心。': { en:'(Smiling) You insisted on seeing "what it does" before setup—I like that order. Knowing what\'s possible first is more fun than asking how. Stamp: Curiosity.', ja:'（笑い）「何ができるか」を先に見るなんて、いい順番だね。やれることを知ってから接続を考えるほうが、よっぽど遊び心があるよ。スタンプ：好奇心。', ko:'(웃으며) "뭘 할 수 있는지"부터 보겠다고 고집하네—그 순서 마음에 들어. 가능성을 먼저 아는 게 방법보다 더 재밌지. 도장: 호기심.', yue:'（笑）你偏要睇「做到乜」先講接入，呢個次序我好鍾意。先知做到咩，好過先問點接，先係識玩嘅人。結局蓋個章：好奇心。' },
-    '（转身）啊——走啦？没关系没关系，我又不会生气……才怪。下次想逛，随时喊我。': { en:'(Turning) Ah—leaving? No worries, no worries, I\'m not mad… just kidding. Want to browse again, just call me anytime.', ja:'（振り向く）あ——帰るの？いいよいいよ、怒らないよ……うそ。また見たくなったら、いつでも呼んでね。', ko:'(돌아서며) 아—가나? 괜찮아 괜찮아, 안 화냈어… 거짓말. 다시 구경하고 싶으면 언제든 불러.', yue:'（轉身）啊——走啦？唔緊要唔緊要，我唔會嬲……先至怪添。下次想逛，隨時嗌我。' }
+    '（转身）啊——走啦？没关系没关系，我又不会生气……才怪。下次想逛，随时喊我。': { en:'(Turning) Ah—leaving? No worries, no worries, I\'m not mad… just kidding. Want to browse again, just call me anytime.', ja:'（振り向く）あ——帰るの？いいよいいよ、怒らないよ……うそ。また見たくなったら、いつでも呼んでね。', ko:'(돌아서며) 아—가나? 괜찮아 괜찮아, 안 화냈어… 거짓말. 다시 구경하고 싶으면 언제든 불러.', yue:'（轉身）啊——走啦？唔緊要唔緊要，我唔會嬲……先至怪添。下次想逛，隨時嗌我。' },
+    '玻璃旅人':{ en:'Glass Wanderer', ja:'ガラスの旅人', ko:'유리 방랑자', yue:'玻璃旅人' },
+    '夜航员':{ en:'Night Navigator', ja:'夜の航海士', ko:'밤 항해사', yue:'夜航員' },
+    '（眨眼）你记住那团雾了呀。屏幕是玻璃，雾在后面慢慢转——站长说这叫流体质感，我只知道看着心里安静。这枚章，盖给你。': {
+      en:'(Blinking) You remembered the mist. The screen is glass, and the mist turns slowly behind it—the boss calls it fluid texture; I just know it looks calm. Here\'s your stamp.',
+      ja:'（瞬き）あの霧、覚えてくれたんだね。画面はガラス、その向こうで霧がゆっくり回る——ボスは流体質感って言うけど、僕はただ穏やかに見えるだけだよ。スタンプをどうぞ。',
+      ko:'(눈깜빡) 그 안개 기억하네. 화면은 유리, 그 뒤에서 안개가 천천히 돌아—사장님은 유동 질감이라 하지만, 나는 그저 보기 편할 뿐이야. 도장 찍어줄게.',
+      yue:'（眨眼）你記住嗰團霧呀。螢幕係玻璃，霧喺後面慢慢轉——站長叫呢個流體質感，我就只知道睇落心入面安靜。呢個章，蓋畀你。'},
+    '（打哈欠）夜深啦，页面还亮着，我也还没睡。你要是常在这样的夜里路过，就当我是那盏留着的小灯。章程盖好：夜航员。': {
+      en:'(Yawning) It\'s late, the page is still lit, and I\'m still awake. If you often pass by on nights like this, think of me as the little lamp left on for you. Stamp: Night Navigator.',
+      ja:'（あくび）夜遅いね、画面はまだ明るいし、僕もまだ起きてる。こんな夜にいつも通りかかったら、灯けてある小さなランプだと思ってね。スタンプ：夜の航海士。',
+      ko:'(하품) 늦었어, 화면은 아직 켜져 있고 나도 안 잠았어. 이런 밤에 자주 지나가면, 나를 켜 둔 작은 등불로 생각해. 도장: 밤 항해사.',
+      yue:'（打呵欠）夜深喇，頁面仲亮住，我都仲未瞓。你如果常喺咁嘅夜裡路過，就當我係盞留住嘅小燈。章程蓋好：夜航員。'}
   };
 
   // 把整句台词/原文翻成当前语言；未收录的回退原文，再做名字替换
@@ -4143,6 +4258,12 @@ cowmcBindCopy();
     },
     refresh: function () { addBadges(); refresh(); }
   };
+
+  // 注入 gal 模块提前登记、但当时 char API 尚未就绪的页面剧本译文
+  if (window.__cowmcGalPendingReg) {
+    window.__cowmcChar.register(window.__cowmcGalPendingReg);
+    delete window.__cowmcGalPendingReg;
+  }
 
   function boot() { addBadges(); refresh(); }
   if (document.readyState === 'loading') {

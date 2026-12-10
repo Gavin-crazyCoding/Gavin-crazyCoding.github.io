@@ -1635,7 +1635,8 @@ section.wrap .acc details{background-color:color-mix(in oklab,var(--card) 26%,tr
 @keyframes avatarHappy{0%{transform:scale(1)}50%{transform:scale(1.09) translateY(-2px)}100%{transform:scale(1)}}
 @keyframes avatarShy{0%{transform:rotate(0)}50%{transform:rotate(-6deg)}100%{transform:rotate(0)}}
 
-.gal-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px}
+/* 剧情变长时不顶出屏幕：内容区内滚动，头像与边框保持原位 */
+.gal-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px;max-height:calc(100vh - 110px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
 .gal-top{display:flex;align-items:center;gap:10px}
 .gal-name{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--foreground)}
 .gal-endcount{margin-left:auto;font-family:var(--font-mono);font-size:10.5px;color:var(--muted-foreground)}
@@ -1857,7 +1858,7 @@ body.gal-on .guide{bottom:calc(22px + var(--gal-box-h, 190px));transition:bottom
   .gal{bottom:12px;width:calc(100vw - 20px)}
   .gal-box{padding:10px 12px 10px;gap:10px;border-radius:16px}
   .gal-portrait{flex-basis:48px;width:48px;height:48px;margin-top:0}
-  .gal-main{gap:6px}
+  .gal-main{gap:6px;max-height:calc(100vh - 70px)}
   .gal-text{font-size:12.5px;line-height:1.6;min-height:2.6em}
   .gal-foot{padding-right:28px}
   .gal-chat-input{height:30px;font-size:12px}
