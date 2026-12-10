@@ -948,6 +948,8 @@ footer .foot-contact{margin:0 0 8px}
   content:"";position:absolute;inset:-40% 40% 55% -10%;pointer-events:none;
   background:radial-gradient(closest-side,color-mix(in oklab,var(--c-purple) 14%,transparent),transparent);
 }
+/* 新作等非付费项目保持中性：保留玻璃表面，不叠彩色光晕 */
+.product.plain::before{display:none}
 .product > *{position:relative}
 .product-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:28px;align-items:start}
 @media (max-width:860px){.product-grid{grid-template-columns:1fr;gap:20px}}

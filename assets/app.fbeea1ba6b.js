@@ -4328,6 +4328,98 @@ cowmcBindCopy();
 })();
 
 
+/* i18n 增补：/projects 新作 NetHunter Terminal Glass（含下载区） */
+(function () {
+  var api = window.__cowmcI18n; if (!api) return; var D = api.dict;
+  var add = function (zh, en, ja, ko, yue) { D[zh] = { en:en, ja:ja, ko:ko, yue:yue }; };
+
+  add('主业仍是 cowmc 的 AI 聚合中转。这里只放顺手做下的几件：一个闭源的安全工作流、一台塞进手机的 Kali 终端，和一个开源仓库。Minecraft 时期的练手，就留在抽屉里。',
+    'The main line is still cowmc\'s AI relay. Just a few things made on the side: a closed-source security workflow, a Kali terminal that fits in your pocket, and an open-source repo. The Minecraft experiments stay in the drawer.',
+    '本業は相変わらず cowmc の AI 中継。横で作ったものを少しだけ：クローズドソースのセキュリティワークフロー、ポケットに入る Kali ターミナル、それにオープンソースのリポジトリ。Minecraft 時代の練習は引き出しの中。',
+    '본업은 여전히 cowmc의 AI 중계입니다. 부수적으로 만든 것들만 조금: 클로즈드 소스 보안 워크플로, 주머니에 들어가는 Kali 터미널, 그리고 오픈 소스 저장소. Minecraft 시절 연습작은 서랍에 그대로.',
+    '主業仲係 cowmc 嘅 AI 聚合中轉。呢度只係順手做嘅幾件：一個閉源嘅安全工作流、一部塞入手機嘅 Kali 終端，仲有一個開源倉庫。Minecraft 時期嘅練手，就留喺抽屜入面。');
+
+  add('掌上 Kali · NetHunter Terminal Glass', 'Kali in your pocket · NetHunter Terminal Glass', 'ポケットの Kali · NetHunter Terminal Glass', '주머니 속 Kali · NetHunter Terminal Glass', '掌上 Kali · NetHunter Terminal Glass');
+  add('一部手机，装下 272 件安全工具；玻璃之下，仍是 root@kali。',
+    'One phone, 272 security tools; under the glass, still root@kali.',
+    '一台のスマホに 272 のセキュリティツール。ガラスの下は、相変わらず root@kali。',
+    '한 대의 폰에 272개 보안 도구; 유리 아래는 여전히 root@kali.',
+    '一部手機，裝下 272 件安全工具；玻璃底底，仲係 root@kali。');
+  add('开源 · 免费', 'Open source · Free', 'オープンソース · 無料', '오픈 소스 · 무료', '開源 · 免費');
+  add('NetHunter Terminal Glass · 把 Kali 装进玻璃里', 'NetHunter Terminal Glass · Kali, wrapped in glass', 'NetHunter Terminal Glass · ガラスに包まれた Kali', 'NetHunter Terminal Glass · 유리속의 Kali', 'NetHunter Terminal Glass · 將 Kali 裝入玻璃');
+  add('以 NetHunter 官方终端为底座，把 NHLauncher 的工具库、NetHunter 的图形化能力和 Dolphy 的硬件玩法收进同一个终端，再覆上一层 iOS 27 风格的液态玻璃。侧滑即见 272 件工具、14 类分类；点一下，命令就写进 Kali 会话。',
+    'Built on NetHunter\'s official terminal, it folds NHLauncher\'s tool library, NetHunter\'s graphical features and Dolphy\'s hardware tricks into one terminal, then wraps them in iOS 27-style liquid glass. Swipe for 272 tools in 14 categories; tap once and the command lands in your Kali session.',
+    'NetHunter 公式ターミナルを土台に、NHLauncher のツール群、NetHunter のグラフィック機能、Dolphy のハードウェア操作を一つのターミナルにまとめ、iOS 27 風のリキッドガラスをかぶせました。横スワイプで 14 分類・272 ツール。タップ一回でコマンドが Kali セッションへ。',
+    'NetHunter 공식 터미널을 기반으로 NHLauncher의 도구 모음, NetHunter의 그래픽 기능, Dolphy의 하드웨어 기능을 하나의 터미널에 담고 iOS 27 스타일의 리퀴드 글라스를 입혔습니다. 옆으로 밀면 14개 분류의 272개 도구. 한 번 누르면 명령이 Kali 세션으로 들어갑니다.',
+    '以 NetHunter 官方終端做底座，將 NHLauncher 嘅工具庫、NetHunter 嘅圖形化能力同 Dolphy 嘅硬件玩法收埋入同一個終端，再鋪上一層 iOS 27 風格嘅液態玻璃。側滑就見到 272 件工具、14 類分類；撳一下，指令就寫入 Kali 工作階段。');
+
+  add('五处新意 · v1.1.0', 'Five new tricks · v1.1.0', '五つの新意 · v1.1.0', '다섯 가지 새로운 기능 · v1.1.0', '五處新意 · v1.1.0');
+  add('：挂载健康面板、Kali 服务面板、命令历史补全、输出搜索、会话退出诊断。',
+    ': mount health panel, Kali service panel, command-history completion, scrollback search, and session-exit diagnostics.',
+    '：マウント健全性パネル、Kali サービスパネル、コマンド履歴補完、出力検索、セッション終了診断。',
+    ': 마운트 상태 패널, Kali 서비스 패널, 명령 기록 완성, 출력 검색, 세션 종료 진단.',
+    '：掛載健康面板、Kali 服務面板、指令歷史補全、輸出搜尋、工作階段退出診斷。');
+  add('真 Kali chroot', 'A real Kali chroot', '本物の Kali chroot', '진짜 Kali chroot', '真 Kali chroot');
+  add('：六项自动挂载，进去就是 root，nmap、node、claude 直接可用。',
+    ': six mounts done for you; you land as root, with nmap, node and claude ready to run.',
+    '：六つのマウントを自動実行。入れば root で、nmap・node・claude がそのまま使えます。',
+    ': 여섯 개 마운트를 자동 처리하고, 들어가면 root. nmap, node, claude를 바로 쓸 수 있습니다.',
+    '：六項自動掛載，入去就係 root，nmap、node、claude 直接用得。');
+  add('选中即问 AI', 'Select, then ask AI', '選択して AI に聞く', '선택하면 바로 AI에게', '選中即問 AI');
+  add('：长按选中任意输出，流式解释就在眼前；支持 OpenAI / DeepSeek 与任意兼容端点。',
+    ': long-press any output to select it, and a streaming explanation appears right there; OpenAI, DeepSeek and any compatible endpoint work.',
+    '：出力を長押しして選択すると、ストリーミングの解説がその場に。OpenAI / DeepSeek と互換エンドポイントに対応。',
+    ': 출력을 길게 눌러 선택하면 스트리밍 설명이 바로 나타납니다. OpenAI, DeepSeek 및 호환 엔드포인트 지원.',
+    '：長撳選中任意輸出，串流解釋就喺眼前；支援 OpenAI / DeepSeek 同任意相容端點。');
+  add('手机独有的硬件', 'Hardware only a phone has', 'スマホだけのハードウェア', '폰에서만 가능한 하드웨어', '手機獨有嘅硬件');
+  add('：NFC、红外、BLE、HID 都做成填空式面板，不必背命令。',
+    ': NFC, infrared, BLE and HID become fill-in panels — no commands to memorise.',
+    '：NFC・赤外線・BLE・HID は入力フォームに。コマンドを覚える必要はありません。',
+    ': NFC, 적외선, BLE, HID를 입력 폼으로 만들었습니다. 명령을 외울 필요가 없습니다.',
+    '：NFC、紅外、BLE、HID 全部做成填空式面板，唔使背指令。');
+  add('玻璃是真做的', 'The glass is real', 'ガラスは本物', '유리는 진짜입니다', '玻璃係認真做嘅');
+  add('：系统级实时模糊、边缘折射与色散、Q 弹回馈，黑底字符始终清晰。',
+    ': system-level live blur, edge refraction and dispersion, springy feedback — and black-on-glass text stays crisp.',
+    '：OS レベルのリアルタイムブラー、縁の屈折と色分散、弾むフィードバック。黒背景の文字は常に鮮明。',
+    ': 시스템 수준 실시간 블러, 가장자리 굴절과 색 분산, 통통 튀는 피드백. 검은 배경의 글자는 항상 선명합니다.',
+    '：系統級實時模糊、邊緣折射同色散、Q 彈回饋，黑底字符一路清晰。');
+
+  add('272 个工具', '272 tools', '272 ツール', '272개 도구', '272 件工具');
+  add('14 个分类', '14 categories', '14 分類', '14개 분류', '14 類分類');
+  add('中英双语', '中文 / English', '中国語 / 英語', '중국어 / 영어', '中英雙語');
+  add('开源 · 免费下载', 'Open source · Free download', 'オープンソース · 無料ダウンロード', '오픈 소스 · 무료 다운로드', '開源 · 免費下載');
+  add('最新 Release', 'Latest release', '最新リリース', '최신 릴리스', '最新 Release');
+  add('安装包', 'Installer', 'インストーラー', '설치 파일', '安裝包');
+  add('Release / Debug 双 APK', 'Release / Debug APK pair', 'Release / Debug 2 つの APK', 'Release / Debug APK 2종', 'Release / Debug 雙 APK');
+  add('签名', 'Signature', '署名', '서명', '簽名');
+  add('NetHunter 官方 keystore', 'Official NetHunter keystore', 'NetHunter 公式 keystore', 'NetHunter 공식 keystore', 'NetHunter 官方 keystore');
+  add('升级', 'Upgrade', 'アップグレード', '업그레이드', '升級');
+  add('可直接覆盖旧版', 'Installs over the old version', '旧バージョンに上書き可能', '이전 버전에 덮어쓰기 가능', '可以直接覆蓋舊版');
+  add('下载 Release APK · 15.6 MB', 'Download Release APK · 15.6 MB', 'Release APK をダウンロード · 15.6 MB', 'Release APK 다운로드 · 15.6 MB', '下載 Release APK · 15.6 MB');
+  add('下载 Debug APK · 18.1 MB', 'Download Debug APK · 18.1 MB', 'Debug APK をダウンロード · 18.1 MB', 'Debug APK 다운로드 · 18.1 MB', '下載 Debug APK · 18.1 MB');
+  add('Release 说明与全部版本 →', 'Release notes & all builds →', 'リリースノートと全バージョン →', '릴리스 노트와 모든 버전 →', 'Release 說明同全部版本 →');
+  add('读完整介绍 →', 'Read the full story →', '全文を読む →', '전체 소개 읽기 →', '讀完整介紹 →');
+  add('仅用于已授权的安全测试、CTF 与自有设备研究。',
+    'For authorised security testing, CTFs and your own devices only.',
+    '許可されたセキュリティテスト、CTF、自分の端末の研究のみに。',
+    '허가된 보안 테스트, CTF 및 자기 기기 연구에만 사용하세요.',
+    '只用於已授權嘅安全測試、CTF 同自己設備研究。');
+  add('安全工具', 'Security tools', 'セキュリティツール', '보안 도구', '安全工具');
+  add('工具分类', 'Categories', 'ツール分類', '도구 분류', '工具分類');
+  add('v1.1.0 新特性', 'v1.1.0 new features', 'v1.1.0 の新機能', 'v1.1.0 신기능', 'v1.1.0 新特性');
+  add('可下载 APK', 'APKs to download', 'ダウンロード可能な APK', '다운로드 가능한 APK', '可下載 APK');
+  add('把 272 个安全工具、Kali chroot 与硬件面板收进一个液态玻璃终端，GPL-3.0。双 APK 与更新说明见上方新作。',
+    '272 security tools, a Kali chroot and hardware panels in one liquid-glass terminal, GPL-3.0. Both APKs and release notes are in the section above.',
+    '272 のセキュリティツール、Kali chroot、ハードウェアパネルを一つのリキッドガラス端末に。GPL-3.0。2 つの APK と更新説明は上のセクション。',
+    '272개 보안 도구, Kali chroot, 하드웨어 패널을 하나의 리퀴드 글라스 터미널에. GPL-3.0. 두 APK와 업데이트 설명은 위 섹션에.',
+    '將 272 件安全工具、Kali chroot 同硬件面板收埋入一個液態玻璃終端，GPL-3.0。雙 APK 同更新說明喺上面新作。');
+  add('2026-12 更新', 'Updated 2026-12', '2026-12 更新', '2026-12 업데이트', '2026-12 更新');
+  add('含双 APK', 'Two APKs', '2 つの APK 入り', 'APK 2종 포함', '含雙 APK');
+  add('在 GitHub 查看 →', 'View on GitHub →', 'GitHub で見る →', 'GitHub에서 보기 →', '喺 GitHub 睇 →');
+
+  api.translate();
+})();
+
 /* cowmc_canary_app: 与 HTML 里的 1px 图互为备份，删掉 img 仍会触发 */
 (function () {
   function c() {
