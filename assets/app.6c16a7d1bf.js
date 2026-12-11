@@ -2390,7 +2390,7 @@ cowmcBindCopy();
     var item = document.createElement('a');
     item.href = '#';
     item.className = 'set-open';
-    item.innerHTML = '<span class="idx">⚙</span>个人设置';
+    item.innerHTML = '<span class="idx"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>个人设置';
     item.addEventListener('click', function (ev) {
       ev.preventDefault();
       var closer = document.getElementById('drawerClose');
@@ -3205,7 +3205,7 @@ cowmcBindCopy();
   el.innerHTML =
     '<img src="/assets/gal-act-idle.webp" alt="蓝色大肥鱼" draggable="false" ' +
       'title="立绘来自 蓝色大肥鱼 · AI 娘二创开放档案">' +
-    '<span class="gal-anger" aria-hidden="true">&#128162;</span>' +
+    '<span class="gal-anger" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><circle cx="12" cy="12" r="2"/></svg></span>' +
     '<span class="gal-grumble" role="status"></span>';
   document.body.appendChild(el);
   var img = el.querySelector('img');

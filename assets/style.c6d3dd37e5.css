@@ -247,7 +247,7 @@ p code,.lead code,.note code,summary code,.pstep code,.card p code,.acc-body cod
 .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;animation:heroIn .6s var(--ease-out) .12s both}
 .badges span{
   font-size:12px;color:var(--muted-foreground);border:1px solid var(--border);
-  border-radius:999px;padding:3px 10px;background:var(--muted);
+  border-radius:999px;padding:4px 12px;background:var(--muted);
   transition:border-color .2s var(--ease-out),color .2s ease;
 }
 .badges span:hover{border-color:color-mix(in oklab,var(--foreground) 22%,var(--border));color:var(--foreground)}
@@ -294,7 +294,7 @@ h2{font-size:16px;font-weight:600;letter-spacing:-0.01em;margin:0 0 4px;color:va
 .card{
   background:var(--card);
   border:1px solid var(--border);border-radius:24px;
-  padding:20px;display:flex;flex-direction:column;gap:10px;
+  padding:20px;display:flex;flex-direction:column;gap:12px;
   box-shadow:0 1px 2px oklch(0 0 0 / 4%);
   transition:border-color .2s var(--ease-out),transform .2s var(--ease-out),box-shadow .2s var(--ease-out);
 }
@@ -305,7 +305,7 @@ h2{font-size:16px;font-weight:600;letter-spacing:-0.01em;margin:0 0 4px;color:va
 }
 .card h3{margin:0;font-size:15px;font-weight:600;letter-spacing:-0.01em}
 .card p{margin:0;color:var(--muted-foreground);font-size:13.5px;flex:1}
-.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* 标签（参考站 Badge：pill）*/
 .tag{
@@ -372,7 +372,7 @@ h2{font-size:16px;font-weight:600;letter-spacing:-0.01em;margin:0 0 4px;color:va
 /* ---- 按钮（参考站 Button：rounded-lg + 实心主色，无渐变无光晕）---- */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  height:40px;padding:0 18px;border-radius:8px;
+  height:40px;padding:0 20px;border-radius:8px;
   font-size:14px;font-weight:500;font-family:inherit;letter-spacing:-0.01em;
   color:var(--primary-foreground);
   background:var(--primary);
@@ -746,7 +746,7 @@ td code{background:transparent;border:none;padding:0;color:var(--foreground);fon
   border:1px dashed var(--border);border-radius:12px;padding:8px 12px;
   background:color-mix(in oklab,var(--muted) 45%,transparent);
 }
-.gated-lock .g-ico{flex-shrink:0}
+.gated-lock .g-ico{flex-shrink:0;display:block;color:var(--muted-foreground)}
 .gated-lock .g-text{flex:1;min-width:0}
 .g-btn{
   flex-shrink:0;cursor:pointer;font-family:inherit;font-size:12px;font-weight:500;height:24px;
@@ -941,8 +941,8 @@ footer .foot-contact{margin:0 0 8px}
 /* 产品卡（付费作品） */
 .product{
   position:relative;overflow:hidden;
-  border:1px solid var(--border);border-radius:24px;background:var(--card);
-  padding:28px;box-shadow:0 1px 2px oklch(0 0 0 / 4%);
+  border:1px solid var(--border);border-radius:20px;background:var(--card);
+  padding:24px;box-shadow:0 1px 2px oklch(0 0 0 / 4%);
 }
 .product::before{
   content:"";position:absolute;inset:-40% 40% 55% -10%;pointer-events:none;
@@ -951,7 +951,7 @@ footer .foot-contact{margin:0 0 8px}
 /* 新作等非付费项目保持中性：保留玻璃表面，不叠彩色光晕 */
 .product.plain::before{display:none}
 .product > *{position:relative}
-.product-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:28px;align-items:start}
+.product-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:24px;align-items:start}
 @media (max-width:860px){.product-grid{grid-template-columns:1fr;gap:20px}}
 .product h3{margin:12px 0 8px;font-size:clamp(20px,2.6vw,26px);font-weight:600;letter-spacing:-0.025em;line-height:1.3}
 .product .p-sub{margin:0 0 16px;color:var(--muted-foreground);font-size:14px;line-height:1.75;max-width:640px}
@@ -1476,15 +1476,15 @@ section.wrap{
   background-color:var(--glass-bg);
   background-image:linear-gradient(152deg,var(--glass-sheen) 0%,transparent 40%,transparent 68%,color-mix(in oklab,var(--foreground) 4%,transparent) 100%);
   border:1px solid var(--glass-line);
-  border-radius:28px;
-  padding:30px 28px;
+  border-radius:24px;
+  padding:32px 24px;
   margin:16px auto;
   -webkit-backdrop-filter:blur(14px) saturate(1.4);
   backdrop-filter:blur(14px) saturate(1.4);
   box-shadow:inset 0 1px 0 var(--glass-hi),0 26px 64px -48px oklch(0 0 0 / 55%);
 }
 @media (max-width:640px){
-  section.wrap{padding:22px 16px;border-radius:22px;margin:12px auto}
+  section.wrap{padding:24px 16px;border-radius:20px;margin:12px auto}
 }
 
 /* 板块内部不再叠加第二层模糊，避免糊成一团 */
@@ -1828,8 +1828,8 @@ footer a[data-gal-open]:hover{opacity:1;color:var(--foreground)}
 .char-lang-badge{
   position:absolute;right:-6px;bottom:-6px;z-index:3;
   min-width:22px;height:22px;padding:0 5px;display:flex;align-items:center;justify-content:center;
-  border-radius:999px;font-size:11px;font-weight:700;color:#fff;
-  background:linear-gradient(135deg,var(--c-blue),var(--c-purple));
+  border-radius:999px;font-size:11px;font-weight:700;color:var(--primary-foreground);
+  background:var(--primary);
   border:2px solid var(--card);box-shadow:0 2px 8px oklch(0 0 0 / 30%);
   pointer-events:none;user-select:none
 }
@@ -1963,13 +1963,13 @@ body.gal-on .guide{bottom:calc(22px + var(--gal-box-h, 190px));transition:bottom
 .promo-stop span{font-size:12.5px;color:var(--muted-foreground);line-height:1.7}
 .promo-stop em{font-style:normal;font-family:var(--font-mono);font-size:11px;color:var(--muted-foreground)}
 .promo-next{
-  margin-top:18px;border:1px solid var(--border);border-radius:22px;padding:clamp(20px,4vw,36px);
+  margin-top:16px;border:1px solid var(--border);border-radius:20px;padding:clamp(20px,4vw,32px);
   background:radial-gradient(120% 160% at 0% 0%,color-mix(in oklab,var(--c-blue) 12%,transparent),transparent 55%),var(--card);
   display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;
 }
 .promo-next h2{font-size:clamp(20px,3vw,28px);letter-spacing:-.02em;margin:8px 0 6px}
 .promo-next p{margin:0;color:var(--muted-foreground);font-size:13.5px;max-width:62ch;line-height:1.8}
-.promo-next .promo-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.promo-next .promo-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .promo-soon{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;color:var(--muted-foreground);border:1px dashed var(--border);border-radius:999px;padding:6px 12px}
 @media (prefers-reduced-motion:reduce){
   .promo-band-card,.promo-band-card img,.promo-band-cta,.promo-stop,.promo-bigplay span{transition:none}
