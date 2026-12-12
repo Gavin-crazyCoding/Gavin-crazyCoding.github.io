@@ -2509,7 +2509,7 @@ cowmcBindCopy();
     { text: '（摇尾巴）对啦，站长最近又塞了个新玩意进「其他作品」——NetHunter Terminal Glass。手机里的 Kali 终端，套了层液态玻璃，连 APK 都摆在那儿给你下。', mood: 'happy' },
     { text: '（叉腰）更妙的是，选中一段看不懂的输出，长按就能问我。命令、报错、配置，全在眼前，不用另开网页去搜。', mood: 'normal',
       choices: [{ label: '讲讲线路', next: 1, mark: 'relay' }, { label: '夜深了，陪我坐会', next: 2, mark: 'night' }] },
-    { text: '（挥手）宣传片也是我出场的——两支片子，一支讲主站，一支讲 pro。看累了就去 /promo 坐一会儿，我给你留了位置。', mood: 'happy' }
+    { text: '（挥手）宣传片也是我出场的——三支片子，一支讲主站，一支讲 pro，还有一支讲手机里的 Kali。看累了就去 /promo 坐一会儿，我给你留了位置。', mood: 'happy' }
   ];
   var FALLBACK = [
     { text: '（歪头）还往下呀？你比我还好奇。别急，慢慢看，我不催你。', mood: 'normal' },
@@ -2548,7 +2548,7 @@ cowmcBindCopy();
     '/quota': { title:'额度展示', intro:'（探头）额度和模型目录在这儿，全部实时同步自路由后台——我不骗你，数字都是现拉的。', follow:'（摇尾巴）对话、嵌入、图像、语音、视频分门别类，点进去能看每类的模型清单。', tip:'（思考）那些不设上限的模型别浪费，轻量任务交给它们正合适。' },
     '/mc': { title:'MC 服务器', intro:'（探头）这里是我的老巢之一——「牛之欢乐」Minecraft 服务器，跟 cowmc 同一个品牌。', follow:'（摇尾巴）Java 版 1.8 到 26.2 都能进，地址 mc.cowmc.net，不用填端口。', tip:'（笑）调完 API 进来跟奶牛们玩一局，劳逸结合嘛。' },
     '/projects': { title:'其他作品', intro:'（探头）这些是站长的私货：一个闭源的安全工作流、一台塞进手机的 Kali 终端，还有树莓派修复记录，跟中转主线分开。', follow:'（鼓脸）Pentest Bundle 做了九个阶段；NetHunter Terminal Glass 把 272 个工具收进液态玻璃，双 APK 就摆在新作那一节。', tip:'（笑）想看硬核的读树莓派 Boot 修复；想看会变形的玻璃，就翻到新作那节。' },
-    '/promo': { title:'宣传片', intro:'（探头）来片场啦！两支片子，一支讲主站，一支讲 pro，都是我一帧一帧看着剪出来的。', follow:'（挥手）主站那支四十五秒，pro 那支四十秒；按播放就能看，不必先领 Key。', tip:'（害羞）片尾我还会露个脸——看到那只鱼了没，那就是我。' },
+    '/promo': { title:'宣传片', intro:'（探头）来片场啦！三支片子，一支讲主站，一支讲 pro，还有一支讲手机里的 Kali，都是我一帧一帧看着剪出来的。', follow:'（挥手）主站那支四十五秒，pro 那支四十秒，终端那支七十秒；按播放就能看，不必先领 Key。', tip:'（害羞）片尾我还会露个脸——看到那只鱼了没，那就是我。' },
     '/blog': { title:'博客', intro:'（探头）这是站长的博客，建站记录、工具架构、踩坑笔记都塞这儿了。', follow:'（挥手）更新不快，但每篇都是真跑过的东西，不是水文。', tip:'（思考）主线还是那条 AI 线路，这里只是顺笔写写，别被我带跑啦。' },
     '/more': { title:'其他入口', intro:'（探头）这里是配套入口：ICP 备案查询公开可用，控制面板和 SSH 要管理员登录。', follow:'（转身）ICP 那个网页直接查，API / MCP 接入要单独登录拿令牌，跟中转密钥不是一套。', tip:'（笑）其余几个我就不细说了，站长藏着呢。' }
   };
@@ -2607,8 +2607,8 @@ cowmcBindCopy();
         ['（笑）想看硬核的读树莓派 Boot 修复；想看会变形的玻璃，就翻到新作那节。','(Smiling) Want hardcore? Read the Pi Boot fix. Want glass that bends? Flip to the new section.','（笑い）コアなのが好きならラズパイ Boot 修正を。変形するガラスが見たいなら新作の節へ。','(웃으며) 하드코어는 라즈베리파이 Boot 수정 글을, 휘는 유리는 새 작품 섹션에서 보세요.','（笑）想睇硬核就讀樹莓派 Boot 修復；想睇會變形嘅玻璃，就揭去新作嗰節。']
       ],
       '/promo': [
-        ['（探头）来片场啦！两支片子，一支讲主站，一支讲 pro，都是我一帧一帧看着剪出来的。','(Peeking) Welcome to the set! Two films—one for the main site, one for pro. I watched every frame get cut.','（覗き込み）撮影現場だよ！二本の映像、本番サイト用と pro 用。一コマずつ見て編集したんだ。','(엿보기) 촬영장이야! 두 편—본 사이트용과 pro용. 프레임마다 지켜보며 편집했어.','（探头）嚟片場喇！兩支片，一支講主站，一支講 pro，都係我一帧一帧睇住剪出嚟。'],
-        ['（挥手）主站那支四十五秒，pro 那支四十秒；按播放就能看，不必先领 Key。','(Waving) Main film is 45 seconds, pro is 40. Hit play—no Key needed first.','（手を振る）本サイト版は 45 秒、pro 版は 40 秒。再生ボタンを押すだけ、Key は不要だよ。','(손 흔들기) 본편 45초, pro편 40초. 재생만 누르면 돼—Key 먼저 받을 필요 없어.','（揮手）主站嗰支四十五秒，pro 嗰支四十秒；撳播放就睇，唔使先攞 Key。'],
+        ['（探头）来片场啦！三支片子，一支讲主站，一支讲 pro，还有一支讲手机里的 Kali，都是我一帧一帧看着剪出来的。','(Peeking) Welcome to the set! Three films—main site, pro, and one about Kali in a phone. I watched every frame get cut.','（覗き込み）撮影現場だよ！三本の映像、本番サイト用・pro 用・スマホの Kali 用。一コマずつ見て編集したんだ。','(엿보기) 촬영장이야! 세 편—본 사이트, pro, 그리고 폰 속 Kali. 프레임마다 지켜보며 편집했어.','（探头）嚟片場喇！三支片，一支講主站，一支講 pro，仲有一支講手機入面嘅 Kali，都係我一帧一帧睇住剪出嚟。'],
+        ['（挥手）主站那支四十五秒，pro 那支四十秒，终端那支七十秒；按播放就能看，不必先领 Key。','(Waving) Main film is 45 seconds, pro 40, terminal 70. Hit play—no Key needed first.','（手を振る）本サイト版は 45 秒、pro 版は 40 秒、端末版は 70 秒。再生ボタンを押すだけ、Key は不要だよ。','(손 흔들기) 본편 45초, pro편 40초, 터미널편 70초. 재생만 누르면 돼—Key 먼저 받을 필요 없어.','（揮手）主站嗰支四十五秒，pro 嗰支四十秒，終端嗰支七十秒；撳播放就睇，唔使先攞 Key。'],
         ['（害羞）片尾我还会露个脸——看到那只鱼了没，那就是我。','(Blushing) I even cameo at the end—see that fish? That\'s me.','（照れ）最後にちょっと出てるんだ——あの魚、見た？それが私だよ。','(부끄러워) 엔딩에 카메오로 나와—그 물고기 봤어? 그게 나야.','（怕丑）片尾我仲會露個面——見到嗰條魚未？嗰個就係我。']
       ],
       '/blog': [
@@ -3437,7 +3437,7 @@ cowmcBindCopy();
     '宣传片': { en: 'Promo film', ja: 'プロモーション映像', ko: '홍보 영상' },
     '看宣传片': { en: 'Watch the film', ja: '映像を見る', ko: '영상 보기' },
     '观看宣传片': { en: 'Watch the film', ja: '映像を見る', ko: '영상 보기' },
-    '两支片子，一座中转站的两面': { en: 'Two films, two sides of one relay', ja: '二つの映像、一つの拠点の二つの顔', ko: '두 편의 영상, 하나의 중계소의 두 얼굴' },
+    '三支片子，一座站与一块玻璃': { en: 'Three films — one relay, one slab of glass', ja: '三本の映像、一つの拠点と一枚のガラス', ko: '세 편의 영상 — 하나의 중계소와 한 장의 유리' },
     '片中的风景': { en: 'Scenes from the film', ja: '映像の中の風景', ko: '영상 속 풍경' },
     'PRO 版': { en: 'Pro edition', ja: 'Pro 版', ko: 'Pro 버전' },
     'Claude Code': { en: 'Claude Code', ja: 'Claude Code', ko: 'Claude Code' },
@@ -3774,7 +3774,7 @@ cowmcBindCopy();
     '登录后可见': '登入後先見到', '管理员专属 · 需管理员登录': '管理員專用 · 要管理員登入',
     '打开菜单': '開選單',
     '宣传片': '宣傳片', '看宣传片': '睇宣傳片', '观看宣传片': '睇宣傳片',
-    '两支片子，一座中转站的两面': '兩支片，一座中轉站嘅兩面',
+    '三支片子，一座站与一块玻璃': '三支片，一座站同一嚿玻璃',
     '片中的风景': '片中嘅風景',
     '一枚 Key，叩开万象之门': '一枚 Key，叩開萬象之門',
     '百川汇流，只留一道门。': '百川匯流，只留一道門。',
@@ -4090,11 +4090,11 @@ cowmcBindCopy();
       ja:'（腕組み）それに、読めない出力を選んで長押しすれば私に聞けるんだ。コマンドもエラーも設定も目の前にあるよ、別タブで検索しなくていい。',
       ko:'(허리) 더 좋은 건, 모르는 출력을 선택하고 길게 누르면 나에게 물어볼 수 있어. 명령, 오류, 설정이 다 눈앞—따로 검색할 필요 없지.',
       yue:'（叉腰）更妙嘅係，選中一段睇唔明嘅輸出，長撳就可以問我。指令、報錯、設定，全喺眼前，唔使開另一個網頁去搵。'},
-    '（挥手）宣传片也是我出场的——两支片子，一支讲主站，一支讲 pro。看累了就去 /promo 坐一会儿，我给你留了位置。': {
-      en:'(Waving) I\'m in the promo films too—two of them, one for the main site, one for pro. Tired? Go sit at /promo a while; I saved you a spot.',
-      ja:'（手を振る）プロモ映像にも私が出てるんだよ。二本、本番サイト用と pro 用。疲れたら /promo でちょっと座ってて——席は取ってあるよ。',
-      ko:'(손 흔들기) 홍보 영상에도 내가 나와—두 편, 본 사이트용과 pro용. 지치면 /promo에 잠깐 앉아 있어, 자리 남겨뒀어.',
-      yue:'（揮手）宣傳片都有我出場——兩支片，一支講主站，一支講 pro。睇攰咗就去 /promo 坐陣，我幫你留咗位。'},
+    '（挥手）宣传片也是我出场的——三支片子，一支讲主站，一支讲 pro，还有一支讲手机里的 Kali。看累了就去 /promo 坐一会儿，我给你留了位置。': {
+      en:'(Waving) I\'m in the promo films too—three of them: main site, pro, and one about Kali in a phone. Tired? Go sit at /promo a while; I saved you a spot.',
+      ja:'（手を振る）プロモ映像にも私が出てるんだよ。三本、本番サイト用・pro 用・スマホの Kali 用。疲れたら /promo でちょっと座ってて——席は取ってあるよ。',
+      ko:'(손 흔들기) 홍보 영상에도 내가 나와—세 편, 본 사이트용·pro용·폰 속 Kali용. 지치면 /promo에 잠깐 앉아 있어, 자리 남겨뒀어.',
+      yue:'（揮手）宣傳片都有我出場——三支片，一支講主站，一支講 pro，仲有一支講手機入面嘅 Kali。睇攰咗就去 /promo 坐陣，我幫你留咗位。'},
     '（眨眼）新加的那台手机终端叫 Glass，站长说把 Kali 装进了玻璃里——我听着像魔法。': {
       en:'(Blinking) The new phone terminal is called Glass. The boss says he put Kali inside glass—sounds like magic to me.',
       ja:'（瞬き）新しいスマホ端末は Glass っていうんだ。ボスは Kali をガラスに入れたって言うけど、魔法みたいだよ。',
@@ -4462,37 +4462,50 @@ cowmcBindCopy();
     '主業仲係 cowmc 嘅 AI 聚合中轉。呢度只係順手做嘅幾件：一個閉源嘅安全工作流、一部塞入手機嘅 Kali 終端，仲有一個開源倉庫。Minecraft 時期嘅練手，就留喺抽屜入面。');
 
   add('掌上 Kali · NetHunter Terminal Glass', 'Kali in your pocket · NetHunter Terminal Glass', 'ポケットの Kali · NetHunter Terminal Glass', '주머니 속 Kali · NetHunter Terminal Glass', '掌上 Kali · NetHunter Terminal Glass');
-  add('一部手机，装下 272 件安全工具；玻璃之下，仍是 root@kali。',
-    'One phone, 272 security tools; under the glass, still root@kali.',
-    '一台のスマホに 272 のセキュリティツール。ガラスの下は、相変わらず root@kali。',
-    '한 대의 폰에 272개 보안 도구; 유리 아래는 여전히 root@kali.',
-    '一部手機，裝下 272 件安全工具；玻璃底底，仲係 root@kali。');
+  add('把 Kali 装进一块液态玻璃里', 'Kali, wrapped in a slab of liquid glass', 'Kali を一枚のリキッドガラスに包む', 'Kali를 액체 유리 한 장에 담다', '將 Kali 裝入一嚿液態玻璃入面');
+  add('一部手机，装下 272 件安全工具；玻璃之下，住着一个会动手的 Agent。',
+    'One phone, 272 security tools; under the glass lives an Agent that actually acts.',
+    '一台のスマホに 272 のセキュリティツール。ガラスの下には、実際に動く Agent が住んでいます。',
+    '한 대의 폰에 272개 보안 도구; 유리 아래에는 실제로 행동하는 Agent가 살아 있습니다.',
+    '一部手機，裝下 272 件安全工具；玻璃底底，住咗個真係會動手嘅 Agent。');
   add('开源 · 免费', 'Open source · Free', 'オープンソース · 無料', '오픈 소스 · 무료', '開源 · 免費');
   add('NetHunter Terminal Glass · 把 Kali 装进玻璃里', 'NetHunter Terminal Glass · Kali, wrapped in glass', 'NetHunter Terminal Glass · ガラスに包まれた Kali', 'NetHunter Terminal Glass · 유리속의 Kali', 'NetHunter Terminal Glass · 將 Kali 裝入玻璃');
-  add('以 NetHunter 官方终端为底座，把 NHLauncher 的工具库、NetHunter 的图形化能力和 Dolphy 的硬件玩法收进同一个终端，再覆上一层 iOS 27 风格的液态玻璃。侧滑即见 272 件工具、14 类分类；点一下，命令就写进 Kali 会话。',
-    'Built on NetHunter\'s official terminal, it folds NHLauncher\'s tool library, NetHunter\'s graphical features and Dolphy\'s hardware tricks into one terminal, then wraps them in iOS 27-style liquid glass. Swipe for 272 tools in 14 categories; tap once and the command lands in your Kali session.',
-    'NetHunter 公式ターミナルを土台に、NHLauncher のツール群、NetHunter のグラフィック機能、Dolphy のハードウェア操作を一つのターミナルにまとめ、iOS 27 風のリキッドガラスをかぶせました。横スワイプで 14 分類・272 ツール。タップ一回でコマンドが Kali セッションへ。',
-    'NetHunter 공식 터미널을 기반으로 NHLauncher의 도구 모음, NetHunter의 그래픽 기능, Dolphy의 하드웨어 기능을 하나의 터미널에 담고 iOS 27 스타일의 리퀴드 글라스를 입혔습니다. 옆으로 밀면 14개 분류의 272개 도구. 한 번 누르면 명령이 Kali 세션으로 들어갑니다.',
-    '以 NetHunter 官方終端做底座，將 NHLauncher 嘅工具庫、NetHunter 嘅圖形化能力同 Dolphy 嘅硬件玩法收埋入同一個終端，再鋪上一層 iOS 27 風格嘅液態玻璃。側滑就見到 272 件工具、14 類分類；撳一下，指令就寫入 Kali 工作階段。');
+  add('以 NetHunter 官方终端为底座，把 NHLauncher 的工具库、NetHunter 的图形化能力和 Dolphy 的硬件玩法收进同一个终端，再覆上一层 iOS 27 风格的液态玻璃。侧滑即见 272 件工具、14 类流程；点一下，命令就写进 Kali 会话。如今终端里还常驻一个 Agent——它不只是聊天，真的会动手。',
+    'Built on NetHunter\'s official terminal, it folds NHLauncher\'s tool library, NetHunter\'s graphical features and Dolphy\'s hardware tricks into one terminal, then wraps them in iOS 27-style liquid glass. Swipe for 272 tools in 14 categories; tap once and the command lands in your Kali session. An Agent now lives in the terminal too — it doesn\'t just chat, it really acts.',
+    'NetHunter 公式ターミナルを土台に、NHLauncher のツール群、NetHunter のグラフィック機能、Dolphy のハードウェア操作を一つのターミナルにまとめ、iOS 27 風のリキッドガラスをかぶせました。横スワイプで 14 分類・272 ツール。タップ一回でコマンドが Kali セッションへ。今は Agent も常駐——話すだけではなく、実際に動きます。',
+    'NetHunter 공식 터미널을 기반으로 NHLauncher의 도구 모음, NetHunter의 그래픽 기능, Dolphy의 하드웨어 기능을 하나의 터미널에 담고 iOS 27 스타일의 리퀴드 글라스를 입혔습니다. 옆으로 밀면 14개 분류의 272개 도구. 한 번 누르면 명령이 Kali 세션으로 들어갑니다. 이제 Agent도 상주합니다 — 대화만 하는 게 아니라 실제로 행동합니다.',
+    '以 NetHunter 官方終端做底座，將 NHLauncher 嘅工具庫、NetHunter 嘅圖形化能力同 Dolphy 嘅硬件玩法收埋入同一個終端，再鋪上一層 iOS 27 風格嘅液態玻璃。側滑就見到 272 件工具、14 類流程；撳一下，指令就寫入 Kali 工作階段。而家終端入面仲住咗個 Agent——唔止傾偈，真係會動手。');
 
-  add('五处新意 · v1.1.0', 'Five new tricks · v1.1.0', '五つの新意 · v1.1.0', '다섯 가지 새로운 기능 · v1.1.0', '五處新意 · v1.1.0');
-  add('：挂载健康面板、Kali 服务面板、命令历史补全、输出搜索、会话退出诊断。',
-    ': mount health panel, Kali service panel, command-history completion, scrollback search, and session-exit diagnostics.',
-    '：マウント健全性パネル、Kali サービスパネル、コマンド履歴補完、出力検索、セッション終了診断。',
-    ': 마운트 상태 패널, Kali 서비스 패널, 명령 기록 완성, 출력 검색, 세션 종료 진단.',
-    '：掛載健康面板、Kali 服務面板、指令歷史補全、輸出搜尋、工作階段退出診斷。');
+  add('58 件细粒度工具 · Agent 真会动手', '58 fine-grained tools · an Agent that really acts', '58 の細粒度ツール · 実際に動く Agent', '58개 세분화 도구 · 실제로 행동하는 Agent', '58 件細緻工具 · Agent 真係會動手');
+  add('：容器、命令、文件、服务、外观、导航、硬件、系统，件件可操作；网关不给标准 tool_calls 时，内置扫描器把文本里的 JSON 调用真实执行，回答里不留裸 JSON。',
+    ': containers, commands, files, services, appearance, navigation, hardware and system — all operable. When a gateway omits standard tool_calls, a built-in scanner executes the JSON calls found in the reply and strips them out, so no raw JSON leaks through.',
+    '：コンテナ、コマンド、ファイル、サービス、外観、ナビゲーション、ハードウェア、システム——すべて操作可能。ゲートウェイが標準の tool_calls を出さない場合、内蔵スキャナーが返答内の JSON 呼び出しを実際に実行して取り除くため、生の JSON は漏れません。',
+    ': 컨테이너, 명령, 파일, 서비스, 외관, 탐색, 하드웨어, 시스템 — 모두 조작 가능. 게이트웨이가 표준 tool_calls를 보내지 않으면 내장 스캐너가 답변 속 JSON 호출을 실제로 실행하고 제거해 생 JSON이 새지 않습니다.',
+    '：容器、指令、檔案、服務、外觀、導航、硬件、系統，件件都郁得；網閘唔出標準 tool_calls 時，內置掃描器會將回覆入面嘅 JSON 呼叫真係執行再剥走，唔會漏出裸 JSON。');
+  add('会话常驻 · 跨页面追问', 'Always-on sessions · ask across pages', '常駐セッション · ページをまたいで追问', '상주 세션 · 페이지 넘나들며 질문', '工作階段常駐 · 跨頁追問');
+  add('：任意页面右下角唤出悬浮面板；多会话持久化，默认恢复上次那个，可切换、重命名、删除，标题取首条消息。',
+    ': summon the floating panel from the bottom-right of any page; sessions persist, the last one reopens by default, and you can switch, rename or delete them — titles come from the first message.',
+    '：どのページでも右下からフローティングパネルを呼び出し。セッションは保存され、前回のものが自動で復元。切り替え・名前変更・削除も可能で、タイトルは最初のメッセージから。',
+    ': 어느 페이지서든 오른쪽 아래에서 플로팅 패널을 소환; 세션은 유지되고 마지막 세션이 기본 복원되며 전환·이름 변경·삭제 가능, 제목은 첫 메시지에서 가져옵니다.',
+    '：任意頁面右下角叫出懸浮面板；多工作階段會保存，默認還原返上次嗰個，可以切換、改名、刪除，標題用第一句訊息。');
+  add('远程检查 · 自动更新', 'Remote check · auto-update', 'リモートチェック · 自動更新', '원격 확인 · 자동 업데이트', '遠端檢查 · 自動更新');
+  add('：官网 JSON 优先、GitHub Releases 兜底；root 下静默安装，覆盖升级不丢授权，更新状态就写在 AI 设置页。',
+    ': official-site JSON first, GitHub Releases as fallback; silent install under root keeps root grants intact on upgrade, and the update status lives in AI settings.',
+    '：公式サイトの JSON を優先し、GitHub Releases をフォールバックに。root 下ではサイレントインストールで権限を失わず上書き更新。更新状況は AI 設定ページに表示。',
+    ': 공식 사이트 JSON 우선, GitHub Releases 폴백; root 하에서 조용히 설치해 업그레이드해도 root 권한 유지, 업데이트 상태는 AI 설정 페이지에 표시.',
+    '：官網 JSON 優先、GitHub Releases 兜底；root 底下靜默安裝，覆蓋升級唔會丟授權，更新狀態就寫喺 AI 設定頁。');
   add('真 Kali chroot', 'A real Kali chroot', '本物の Kali chroot', '진짜 Kali chroot', '真 Kali chroot');
-  add('：六项自动挂载，进去就是 root，nmap、node、claude 直接可用。',
-    ': six mounts done for you; you land as root, with nmap, node and claude ready to run.',
-    '：六つのマウントを自動実行。入れば root で、nmap・node・claude がそのまま使えます。',
-    ': 여섯 개 마운트를 자동 처리하고, 들어가면 root. nmap, node, claude를 바로 쓸 수 있습니다.',
-    '：六項自動掛載，入去就係 root，nmap、node、claude 直接用得。');
+  add('：六项自动挂载，进去就是 root；修掉 KernelSU 命名空间坑，nmap、node、claude 直接可用。',
+    ': six mounts done for you; you land as root. The KernelSU namespace trap is fixed too, so nmap, node and claude just run.',
+    '：六つのマウントを自動実行。入れば root。KernelSU の名前空間の落とし穴も修正し、nmap・node・claude がそのまま使えます。',
+    ': 여섯 개 마운트를 자동 처리하고 들어가면 root. KernelSU 네임스페이스 문제도 고쳐 nmap, node, claude를 바로 쓸 수 있습니다.',
+    '：六項自動掛載，入去就係 root；KernelSU 命名空間嘅坑都修好，nmap、node、claude 直接用得。');
   add('选中即问 AI', 'Select, then ask AI', '選択して AI に聞く', '선택하면 바로 AI에게', '選中即問 AI');
-  add('：长按选中任意输出，流式解释就在眼前；支持 OpenAI / DeepSeek 与任意兼容端点。',
-    ': long-press any output to select it, and a streaming explanation appears right there; OpenAI, DeepSeek and any compatible endpoint work.',
-    '：出力を長押しして選択すると、ストリーミングの解説がその場に。OpenAI / DeepSeek と互換エンドポイントに対応。',
-    ': 출력을 길게 눌러 선택하면 스트리밍 설명이 바로 나타납니다. OpenAI, DeepSeek 및 호환 엔드포인트 지원.',
-    '：長撳選中任意輸出，串流解釋就喺眼前；支援 OpenAI / DeepSeek 同任意相容端點。');
+  add('：长按任意输出，流式解释就在眼前；默认 WhiteGavin，auto 在 43 家提供方、634 个模型间智能路由。',
+    ': long-press any output and a streaming explanation appears right there; WhiteGavin by default, with auto routing across 43 providers and 634 models.',
+    '：出力を長押しするとストリーミングの解説がその場に。既定は WhiteGavin、auto が 43 プロバイダー・634 モデルから最適を選びます。',
+    ': 출력을 길게 누르면 스트리밍 설명이 바로 나타납니다. 기본값은 WhiteGavin, auto가 43개 제공자·634개 모델 중 최적을 선택합니다.',
+    '：長撳任意輸出，串流解釋就喺眼前；默認 WhiteGavin，auto 喺 43 間提供方、634 個模型之間智能路由。');
   add('手机独有的硬件', 'Hardware only a phone has', 'スマホだけのハードウェア', '폰에서만 가능한 하드웨어', '手機獨有嘅硬件');
   add('：NFC、红外、BLE、HID 都做成填空式面板，不必背命令。',
     ': NFC, infrared, BLE and HID become fill-in panels — no commands to memorise.',
@@ -4507,6 +4520,7 @@ cowmcBindCopy();
     '：系統級實時模糊、邊緣折射同色散、Q 彈回饋，黑底字符一路清晰。');
 
   add('272 个工具', '272 tools', '272 ツール', '272개 도구', '272 件工具');
+  add('58 个 Agent 工具', '58 Agent tools', '58 の Agent ツール', '58개 Agent 도구', '58 個 Agent 工具');
   add('14 个分类', '14 categories', '14 分類', '14개 분류', '14 類分類');
   add('中英双语', '中文 / English', '中国語 / 英語', '중국어 / 영어', '中英雙語');
   add('开源 · 免费下载', 'Open source · Free download', 'オープンソース · 無料ダウンロード', '오픈 소스 · 무료 다운로드', '開源 · 免費下載');
@@ -4516,9 +4530,9 @@ cowmcBindCopy();
   add('签名', 'Signature', '署名', '서명', '簽名');
   add('NetHunter 官方 keystore', 'Official NetHunter keystore', 'NetHunter 公式 keystore', 'NetHunter 공식 keystore', 'NetHunter 官方 keystore');
   add('升级', 'Upgrade', 'アップグレード', '업그레이드', '升級');
-  add('可直接覆盖旧版', 'Installs over the old version', '旧バージョンに上書き可能', '이전 버전에 덮어쓰기 가능', '可以直接覆蓋舊版');
-  add('下载 Release APK · 15.6 MB', 'Download Release APK · 15.6 MB', 'Release APK をダウンロード · 15.6 MB', 'Release APK 다운로드 · 15.6 MB', '下載 Release APK · 15.6 MB');
-  add('下载 Debug APK · 18.1 MB', 'Download Debug APK · 18.1 MB', 'Debug APK をダウンロード · 18.1 MB', 'Debug APK 다운로드 · 18.1 MB', '下載 Debug APK · 18.1 MB');
+  add('自动检查 · 覆盖安装', 'Auto-check · installs over', '自動チェック · 上書きインストール', '자동 확인 · 덮어쓰기 설치', '自動檢查 · 覆蓋安裝');
+  add('下载 Release APK', 'Download Release APK', 'Release APK をダウンロード', 'Release APK 다운로드', '下載 Release APK');
+  add('下载 Debug APK', 'Download Debug APK', 'Debug APK をダウンロード', 'Debug APK 다운로드', '下載 Debug APK');
   add('Release 说明与全部版本 →', 'Release notes & all builds →', 'リリースノートと全バージョン →', '릴리스 노트와 모든 버전 →', 'Release 說明同全部版本 →');
   add('读完整介绍 →', 'Read the full story →', '全文を読む →', '전체 소개 읽기 →', '讀完整介紹 →');
   add('仅用于已授权的安全测试、CTF 与自有设备研究。',
@@ -4528,16 +4542,33 @@ cowmcBindCopy();
     '只用於已授權嘅安全測試、CTF 同自己設備研究。');
   add('安全工具', 'Security tools', 'セキュリティツール', '보안 도구', '安全工具');
   add('工具分类', 'Categories', 'ツール分類', '도구 분류', '工具分類');
-  add('v1.1.0 新特性', 'v1.1.0 new features', 'v1.1.0 の新機能', 'v1.1.0 신기능', 'v1.1.0 新特性');
+  add('Agent 工具', 'Agent tools', 'Agent ツール', 'Agent 도구', 'Agent 工具');
   add('可下载 APK', 'APKs to download', 'ダウンロード可能な APK', '다운로드 가능한 APK', '可下載 APK');
-  add('把 272 个安全工具、Kali chroot 与硬件面板收进一个液态玻璃终端，GPL-3.0。双 APK 与更新说明见上方新作。',
-    '272 security tools, a Kali chroot and hardware panels in one liquid-glass terminal, GPL-3.0. Both APKs and release notes are in the section above.',
-    '272 のセキュリティツール、Kali chroot、ハードウェアパネルを一つのリキッドガラス端末に。GPL-3.0。2 つの APK と更新説明は上のセクション。',
-    '272개 보안 도구, Kali chroot, 하드웨어 패널을 하나의 리퀴드 글라스 터미널에. GPL-3.0. 두 APK와 업데이트 설명은 위 섹션에.',
-    '將 272 件安全工具、Kali chroot 同硬件面板收埋入一個液態玻璃終端，GPL-3.0。雙 APK 同更新說明喺上面新作。');
+  add('把 272 个安全工具、58 件 Agent 工具、Kali chroot 与硬件面板收进一个液态玻璃终端，GPL-3.0。双 APK 与更新说明见上方新作。',
+    '272 security tools, 58 Agent tools, a Kali chroot and hardware panels in one liquid-glass terminal, GPL-3.0. Both APKs and release notes are in the section above.',
+    '272 のセキュリティツール、58 の Agent ツール、Kali chroot、ハードウェアパネルを一つのリキッドガラス端末に。GPL-3.0。2 つの APK と更新説明は上のセクション。',
+    '272개 보안 도구, 58개 Agent 도구, Kali chroot, 하드웨어 패널을 하나의 리퀴드 글라스 터미널에. GPL-3.0. 두 APK와 업데이트 설명은 위 섹션에.',
+    '將 272 件安全工具、58 件 Agent 工具、Kali chroot 同硬件面板收埋入一個液態玻璃終端，GPL-3.0。雙 APK 同更新說明喺上面新作。');
   add('2026-12 更新', 'Updated 2026-12', '2026-12 更新', '2026-12 업데이트', '2026-12 更新');
   add('含双 APK', 'Two APKs', '2 つの APK 入り', 'APK 2종 포함', '含雙 APK');
   add('在 GitHub 查看 →', 'View on GitHub →', 'GitHub で見る →', 'GitHub에서 보기 →', '喺 GitHub 睇 →');
+
+  /* 宣传片卡片（projects 页 NetHunter 新作） */
+  add('宣传片 · 70 秒 · 1080p', 'Promo · 70s · 1080p', 'プロモ · 70 秒 · 1080p', '홍보 영상 · 70초 · 1080p', '宣傳片 · 70 秒 · 1080p');
+  add('一部手机，一个终端，一整套 Kali', 'One phone, one terminal, a whole Kali', '一台のスマホ、一つのターミナル、一式の Kali', '한 대의 폰, 하나의 터미널, 전체 Kali', '一部手機，一個終端，一整套 Kali');
+  add('从会动手的 Agent、272 件工具，到那个真的会折射光线的玻璃侧栏——七十秒，把这块玻璃从头到尾看一遍。',
+    'From the Agent that really acts and 272 tools to the sidebar that genuinely refracts light — seventy seconds, glass from end to end.',
+    '実際に動く Agent と 272 のツール、そして本当に光を屈折させるガラスのサイドバーまで——70 秒でこのガラスを最初から最後まで。',
+    '실제로 행동하는 Agent와 272개 도구, 그리고 진짜 빛을 굴절시키는 유리 사이드바까지 — 70초로 이 유리를 처음부터 끝까지.',
+    '由會動手嘅 Agent、272 件工具，到嗰個真係會折射光線嘅玻璃側欄——七十秒，將呢塊玻璃由頭到尾睇一次。');
+  add('无旁白，纯画面。片中数字取自制作当日，具体版本以 GitHub Release 为准。',
+    'No narration, pure visuals. Figures are from production day; the current version is whatever GitHub Release says.',
+    'ナレーションなし、映像のみ。数字は制作当日のもので、現在のバージョンは GitHub Release を参照。',
+    '내레이션 없이 화면만. 수치는 제작일 기준이며 현재 버전은 GitHub Release 기준입니다.',
+    '無旁白，純畫面。片中數字取自製作當日，具體版本以 GitHub Release 為準。');
+  add('在宣传片页看全部 →', 'See all on the promo page →', 'プロモページですべて見る →', '홍보 페이지에서 모두 보기 →', '喺宣傳片頁睇全部 →');
+  add('你的浏览器不支持内嵌视频，', 'Your browser does not support embedded video; ', 'お使いのブラウザは埋め込み動画に対応していません。', '브라우저가 내장 동영상을 지원하지 않습니다. ', '你嘅瀏覽器唔支援內嵌影片，');
+  add('点此下载观看', 'download it here to watch.', 'こちらからダウンロードしてご覧ください。', '여기서 내려받아 보세요.', '撳呢度下載觀看');
 
   api.translate();
 })();
