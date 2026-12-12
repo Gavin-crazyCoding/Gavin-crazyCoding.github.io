@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="注册即得 64 位密钥，免费与会员共用一扇门，1 亿 Token 与所有人共享。416 模型、40+ 条上游与反代线路汇成一池，智能路由择路而行。">
 <meta name="twitter:image" content="https://www.cowmc.net/assets/img/preview-models.png">
 
-<link rel="stylesheet" href="/assets/style.c6d3dd37e5.css">
+<link rel="stylesheet" href="/assets/style.8075b9dad6.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "cowmc", "alternateName": "cowmc AI 聚合中转", "url": "https://www.cowmc.net/", "description": "cowmc AI 聚合中转：pro.cowmc.net 注册领 64 位密钥，免费体验 + 会员共用，1 亿 Token 余额全体共享；416 模型、40+ 上游提供方与反代线路。"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"免费体验和会员是分开的站点吗？","acceptedAnswer":{"@type":"Answer","text":"不是。pro.cowmc.net 一站同时提供免费体验与会员使用，注册即领 64 位密钥，全体注册用户共享 1 亿 Token 余额池，都兼容 OpenAI 与 Anthropic 协议。"}},{"@type":"Question","name":"支持哪些客户端？","acceptedAnswer":{"@type":"Answer","text":"OpenAI SDK、Anthropic SDK、Claude Code、Cline、Cherry Studio、curl 等都可以。OpenAI 协议的 Base URL 带 /v1，Anthropic 协议不带。"}},{"@type":"Question","name":"1 亿共享余额是怎么用的？会不会用完？","acceptedAnswer":{"@type":"Answer","text":"全体注册用户共用同一个 1 亿 Token 余额池，注册即获得调用资格，无需单独充值即可开始体验。余额消耗与账期以后台实时统计为准。"}},{"@type":"Question","name":"GPT-6 Astra 是什么模型？怎么用上？","acceptedAnswer":{"@type":"Answer","text":"GPT-6 Astra 是模型目录中的一个具体线路标识 gpt-6-astra，也是本站视频里首位付费用户实际调用的模型。注册领密钥后在请求里把 model 填成 gpt-6-astra 即可，或用 auto 让路由自动择优。"}},{"@type":"Question","name":"在哪里看完整的模型列表？","acceptedAnswer":{"@type":"Answer","text":"注册密钥后用 OpenAI 兼容接口 GET https://pro.cowmc.net/v1/models 即可拉取当前 416 个模型的实时目录。"}},{"@type":"Question","name":"ICP 备案查询需要 API Key 吗？","acceptedAnswer":{"@type":"Answer","text":"icp.cowmc.net 网页版打开即可查询；API / MCP 接入需在该站登录获取令牌，与 AI 中转的密钥不是同一套，也不消耗 Token 余额。"}}]}</script>
 <script data-cowmc-seal="1">
@@ -397,7 +397,9 @@
       <div><h3>别有洞天</h3><p>中转站里少见的配套：同品牌 MC 服务器，API 调罢，跟奶牛们玩一局。</p></div>
     </div>
   </div>
-</section><section class="wrap">
+</section>
+
+<section class="wrap">
   <h2>如何接入</h2>
   <p class="lead">注册 pro.cowmc.net → 领一枚 64 位密钥 → 改一处 Base URL → <b data-stat="models" data-stat-fallback="416">—</b> 座模型，随你调遣。</p>
   <div class="pipe">
@@ -486,7 +488,9 @@
       <span class="go">查看模型 →</span>
     </a>
   </div>
-</section><section class="wrap faq">
+</section>
+
+<section class="wrap faq">
   <h2>常见问题</h2>
   <p class="lead">接入之前，先把疑惑解开。</p>
   <div class="acc">
@@ -699,6 +703,34 @@
   </a>
 </section>
 
+<section class="wrap" id="about">
+  <div class="sec-head">
+    <h2>站长介绍 · 屏中人</h2>
+    <span class="tag">一人 · 全栈基建</span>
+  </div>
+  <p class="lead">一枚 Key 的背后，是个不停折腾的人。主线是这座中转站，私货散落在博客与 GitHub。竖起终端，听他亲自把 <code>whoami</code> 敲给你看。</p>
+  <div class="owner-intro">
+    <div class="owner-video-frame">
+      <video id="ownerIntro" controls playsinline preload="metadata" poster="/assets/video/gavin-intro-poster.jpg?v=948b9a91e9" aria-label="站长 Gavin 的竖屏自我介绍视频，46 秒">
+        <source src="/assets/video/gavin-intro-1080x1920.mp4?v=54f068c704" type="video/mp4">
+        你的浏览器不支持内嵌视频，<a href="/assets/video/gavin-intro-1080x1920.mp4">点此下载观看</a>。
+      </video>
+    </div>
+    <div class="owner-intro-side card">
+      <span class="tag tag-purple">WHITEGAVIN · 一人全栈</span>
+      <h3>写代码，也养鱼</h3>
+      <p>Gavin，独立开发者。cowmc 由他一人搭起：从密钥路由到额度后台，从备案查询到 MC 服务器，一条主线，几处别院。</p>
+      <p>Pentest Bundle 把八百多个安全技能编成一条工作流；NetHunter Terminal Glass 把终端收进一块液态玻璃。主线之外皆是私货，却也认真。</p>
+      <p>旮旯里那条会变形的鱼，是他给自己留的彩蛋。片子共九节，从冷启动讲到全栈基建——点开便知。</p>
+      <div class="owner-links">
+        <a class="btn" href="/blog">读他的博客</a>
+        <a class="btn btn-ghost" href="https://github.com/Gavin-crazyCoding" target="_blank" rel="noopener">GitHub →</a>
+        <a class="btn btn-ghost" href="mailto:vibecoder@cowmc.net">写封信</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div class="foot-links">
@@ -723,6 +755,7 @@
 </footer>
 
 <script>window.__cowmcApiBase='https://www.cowmc.net';</script>
+<script>window.__cowmcStatSnapshot={"balance":100000000,"models":539,"providers":43,"routes":539,"updatedAt":"2026-12-12 07:02 · GitHub Pages 镜像采集","source":"本地快照"};</script>
 <script src="/assets/app.d1215d7f09.js" integrity="sha384-0lKxFbugIoIzjlrPm0uYJ51tBZRkhzfPlb/SOvz4+DnRjJonr5fAfpsKeYdZ4c/S"></script>
 </body>
 </html>

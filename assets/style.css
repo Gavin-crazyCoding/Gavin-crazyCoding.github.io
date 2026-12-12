@@ -1222,6 +1222,18 @@ body{position:relative;background:var(--background)}
 .demo-video-side p{margin:0;font-size:13.5px;line-height:1.75;color:var(--muted-foreground)}
 @media (max-width:720px){.demo-video{grid-template-columns:1fr;justify-items:center}.demo-video-frame{max-width:360px}.dv-play{opacity:1}}
 
+/* 站长介绍：竖屏自述视频 + 文字 */
+.owner-intro{display:grid;grid-template-columns:minmax(0,270px) 1fr;gap:26px;align-items:center;margin-top:22px}
+.owner-video-frame{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--border);background:var(--card);box-shadow:0 18px 46px -22px oklch(0 0 0 / 38%);transition:transform .3s var(--ease-out),box-shadow .3s var(--ease-out)}
+.owner-video-frame:hover{transform:translateY(-3px);box-shadow:0 26px 60px -28px oklch(0 0 0 / 52%)}
+.owner-video-frame video{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;background:#000}
+.owner-intro-side{padding:24px}
+.owner-intro-side .tag{align-self:flex-start}
+.owner-intro-side h3{margin:2px 0 0;font-size:22px;font-weight:650;letter-spacing:-0.025em}
+.owner-intro-side p{margin:0;color:var(--muted-foreground);font-size:13.5px;line-height:1.8}
+.owner-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+@media (max-width:720px){.owner-intro{grid-template-columns:1fr;justify-items:center;gap:20px}.owner-video-frame{max-width:300px}.owner-intro-side{width:100%}}
+
 /* 密钥提供方 / 反代线路标签云：普通描边胶囊 */
 .provider-cloud{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .provider-cloud span{
