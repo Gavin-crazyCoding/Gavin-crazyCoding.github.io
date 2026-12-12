@@ -4489,11 +4489,17 @@ cowmcBindCopy();
     ': 어느 페이지서든 오른쪽 아래에서 플로팅 패널을 소환; 세션은 유지되고 마지막 세션이 기본 복원되며 전환·이름 변경·삭제 가능, 제목은 첫 메시지에서 가져옵니다.',
     '：任意頁面右下角叫出懸浮面板；多工作階段會保存，默認還原返上次嗰個，可以切換、改名、刪除，標題用第一句訊息。');
   add('远程检查 · 自动更新', 'Remote check · auto-update', 'リモートチェック · 自動更新', '원격 확인 · 자동 업데이트', '遠端檢查 · 自動更新');
-  add('：官网 JSON 优先、GitHub Releases 兜底；root 下静默安装，覆盖升级不丢授权，更新状态就写在 AI 设置页。',
-    ': official-site JSON first, GitHub Releases as fallback; silent install under root keeps root grants intact on upgrade, and the update status lives in AI settings.',
-    '：公式サイトの JSON を優先し、GitHub Releases をフォールバックに。root 下ではサイレントインストールで権限を失わず上書き更新。更新状況は AI 設定ページに表示。',
-    ': 공식 사이트 JSON 우선, GitHub Releases 폴백; root 하에서 조용히 설치해 업그레이드해도 root 권한 유지, 업데이트 상태는 AI 설정 페이지에 표시.',
-    '：官網 JSON 優先、GitHub Releases 兜底；root 底下靜默安裝，覆蓋升級唔會丟授權，更新狀態就寫喺 AI 設定頁。');
+  add('：官网与 GitHub 双源比较，按版本号择优；单源可达就用它，同版本官网优先，选中 GitHub 会提示可能需要加速器。root 下静默安装，覆盖升级不丢授权，更新状态就写在 AI 设置页。',
+    ': it checks both the official site and GitHub, then picks the higher version; if only one source answers it uses that, ties go to the official site, and picking GitHub warns that an accelerator may be needed. Silent install under root keeps root grants intact on upgrade, and the update status lives in AI settings.',
+    '：公式サイトと GitHub の両方を確認し、バージョン番号の大きい方を選択。片方しか応答しない場合はその方を、同じバージョンなら公式サイトを優先（高速でアクセラレータ不要）。GitHub を選ぶとアクセラレータが必要な場合があると表示。root 下ではサイレントインストールで権限を失わず上書き更新。更新状況は AI 設定ページに表示。',
+    ': 공식 사이트와 GitHub를 모두 확인해 더 높은 버전을 선택. 한쪽만 응답하면 그쪽을, 버전이 같으면 공식 사이트 우선(更快·가속기 불필요). GitHub를 선택하면 가속기가 필요할 수 있다고 안내. root 하에서 조용히 설치해 덮어쓰기해도 권한 유지, 업데이트 상태는 AI 설정 페이지에 표시.',
+    '：官網同 GitHub 雙源比較，揀版本號大嗰個；得一個源就去嗰個，同版本官網優先，選中 GitHub 會提示可能要加速器。root 底下靜默安裝，覆蓋升級唔會丟授權，更新狀態就寫喺 AI 設定頁。');
+  add('开机权限提示 · 不打断', 'Permission prompt on boot · no interruptions', '起動時の権限案内 · 邪魔しない', '부팅 시 권한 안내 · 방해하지 않음', '開機權限提示 · 唔打擾');
+  add('：缺悬浮窗权限时，屏幕底部弹一张卡片说明缘由并给「去开启」；十秒不点自动淡出，正常使用不受影响。悬浮球开关与权限检查的顺序也一并理顺。',
+    ': when the overlay permission is missing, a card slides up at the bottom explaining why with a "Turn on" button; left untouched for ten seconds it fades away. The order of the floating-ball switch and the permission check is fixed too.',
+    '：オーバーレイ権限がない場合、画面下部に理由と「有効にする」ボタン付きのカードが表示。10 秒触らないと自動でフェードアウトし、通常利用に影響しません。フローティングボールのスイッチと権限チェックの順序も修正。',
+    ': 오버레이 권한이 없으면 화면 하단에 이유와 "켜기" 버튼이 담긴 카드가 올라옵니다. 10초 동안 누르지 않으면 자동으로 사라져 사용에 지장이 없습니다. 플로팅 볼 스위치와 권한 확인 순서도 함께 정리했습니다.',
+    '：缺懸浮窗權限時，屏幕底部彈張卡片講緣由，仲有「去開啟」；十秒唔撳就自動淡出，正常使用唔受影響。懸浮球開關同權限檢查嘅順序都一併理順。');
   add('真 Kali chroot', 'A real Kali chroot', '本物の Kali chroot', '진짜 Kali chroot', '真 Kali chroot');
   add('：六项自动挂载，进去就是 root；修掉 KernelSU 命名空间坑，nmap、node、claude 直接可用。',
     ': six mounts done for you; you land as root. The KernelSU namespace trap is fixed too, so nmap, node and claude just run.',
