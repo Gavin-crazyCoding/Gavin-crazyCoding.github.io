@@ -159,7 +159,17 @@ cowmcBindCopy();
     });
   }
   load();
-  setInterval(load, 60000);
+  /* 后台标签页暂停轮询：省请求与电量；切回可见时立即补一次再恢复定时器 */
+  var mcTimer = setInterval(load, 60000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      clearInterval(mcTimer);
+      mcTimer = null;
+    } else if (!mcTimer) {
+      load();
+      mcTimer = setInterval(load, 60000);
+    }
+  });
 })();
 
 /* AI 在线体验（仅 demo 页存在聊天容器时启用） */
@@ -194,7 +204,10 @@ cowmcBindCopy();
     });
     return tokenPromise;
   }
-  fetchTicket();
+  /* 票据领取推迟到浏览器空闲时：不与首屏渲染抢主线程，也不挤占票据接口的突发限流；
+     用户若立刻发消息，send() 会先 await 这张票据，不会因未领取而失败 */
+  if ('requestIdleCallback' in window) requestIdleCallback(fetchTicket, { timeout: 1500 });
+  else setTimeout(fetchTicket, 0);
   var WELCOME = '你好，我是 cowmc 在线助手。默认走 auto 智能路由（自动挑选当前最优模型），也可以在顶部下拉框切换其他免费模型。随便问我点什么吧。';
 
   /* 大肥鱼演出模式：演示区也能跑「括号动作 → 换立绘」的自动接力 */
@@ -256,7 +269,16 @@ cowmcBindCopy();
   }
 
   function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
-  function scrollBottom() { body.scrollTop = body.scrollHeight; }
+  /* 流式输出时每个 token 都写 scrollTop 会强制同步布局；合并到每帧最多一次 */
+  var scrollQueued = false;
+  function scrollBottom() {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(function () {
+      scrollQueued = false;
+      body.scrollTop = body.scrollHeight;
+    });
+  }
 
   function addMsg(role, text) {
     var wrap = el('div', 'msg ' + role);
@@ -298,7 +320,19 @@ cowmcBindCopy();
     input.style.height = 'auto';
     addMsg('user', text);
     history.push({ role: 'user', content: text });
-    run(trimHistory(), addMsg('assistant', ''), 0);
+    var bubble = addMsg('assistant', '');
+    if (chatToken) {
+      run(trimHistory(), bubble, 0);
+    } else {
+      /* 票据还在空闲领取中：等它就位再发，避免带空票据触发一次无谓的 403；
+         若这期间用户清空对话，gen 变化则放弃本次发送 */
+      var myGen = gen;
+      setBusy(true);
+      fetchTicket().then(function () {
+        if (myGen !== gen) { setBusy(false); return; }
+        run(trimHistory(), bubble, 0);
+      });
+    }
   }
 
   function run(msgs, bubble, attemptNo) {
