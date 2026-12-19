@@ -37,7 +37,7 @@
   if (reduced || !('IntersectionObserver' in window)) return;
   var els = null;
   try {
-    els = document.querySelectorAll('section h2, section .lead, section .grid > *, section .steps, section .acc > details, section .code-block, section .table-wrap, section .note, section .feature-banner, section .chat, .statband-item, .demo-video, .provider-cloud span');
+    els = document.querySelectorAll('section h2, section .lead, section .grid > *, section .steps, section .acc > details, section .code-block, section .table-wrap, section .note, section .feature-banner, section .chat, section .product, section .tl-item, section .callout, section .promo-band-card, .statband-item, .demo-video, .provider-cloud span');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
@@ -4405,6 +4405,41 @@ cowmcBindCopy();
   window.__cowmcStatsApi = { load: load };
 })();
 
+/* NetHunter Terminal Glass：运行时从 GitHub Releases 拉取最新版本号与下载链接。
+   拉取失败时保留 HTML 里的静态兜底（随构建更新），不影响页面可用性。 */
+(function () {
+  var hooks = document.querySelectorAll('[data-nh-version],[data-nh-download]');
+  if (!hooks.length) return;
+  var API = 'https://api.github.com/repos/Gavin-crazyCoding/NetHunter-Terminal-Glass/releases/latest';
+  fetch(API, { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw new Error('release HTTP ' + r.status);
+    return r.json();
+  }).then(function (d) {
+    var tag = d && d.tag_name;
+    if (!tag || !/^v?\d/.test(tag)) return;
+    var ver = tag.charAt(0) === 'v' ? tag : 'v' + tag;
+    document.querySelectorAll('[data-nh-version]').forEach(function (el) {
+      el.textContent = ver;
+      // 同步 i18n 缓存，避免切换语言后回落成构建时的旧版本号
+      if (el.firstChild) el.firstChild.__i18nRaw = ver;
+    });
+    var assets = (d.assets || []);
+    function pick(part) {
+      for (var i = 0; i < assets.length; i++) {
+        if (assets[i].name && assets[i].name.indexOf(part) !== -1) return assets[i].browser_download_url;
+      }
+      return null;
+    }
+    document.querySelectorAll('[data-nh-download]').forEach(function (a) {
+      var kind = a.getAttribute('data-nh-download');
+      var url = kind === 'release' ? pick('-release.apk')
+              : kind === 'debug' ? pick('-debug.apk')
+              : (d.html_url || null);
+      if (url) a.href = url;
+    });
+  }).catch(function () { /* 静默：GitHub 不可达时保留静态兜底版本 */ });
+})();
+
 /* i18n 增补：data-stat 数字周围的文本片段（这些节点被 <b data-stat> 切开，需单独收录才能翻译） */
 (function () {
   var api = window.__cowmcI18n; if (!api) return; var D = api.dict;
@@ -4553,11 +4588,17 @@ cowmcBindCopy();
     ': NFC, 적외선, BLE, HID를 입력 폼으로 만들었습니다. 명령을 외울 필요가 없습니다.',
     '：NFC、紅外、BLE、HID 全部做成填空式面板，唔使背指令。');
   add('玻璃是真做的', 'The glass is real', 'ガラスは本物', '유리는 진짜입니다', '玻璃係認真做嘅');
-  add('：系统级实时模糊、边缘折射与色散、Q 弹回馈，黑底字符始终清晰。',
-    ': system-level live blur, edge refraction and dispersion, springy feedback — and black-on-glass text stays crisp.',
-    '：OS レベルのリアルタイムブラー、縁の屈折と色分散、弾むフィードバック。黒背景の文字は常に鮮明。',
-    ': 시스템 수준 실시간 블러, 가장자리 굴절과 색 분산, 통통 튀는 피드백. 검은 배경의 글자는 항상 선명합니다.',
-    '：系統級實時模糊、邊緣折射同色散、Q 彈回饋，黑底字符一路清晰。');
+  add('：系统级实时模糊之外，全机型自绘高斯模糊兜底；深色玻璃卡片配可调模糊/透明度滑杆，全面去蓝、增强文字对比度，边缘折射与色散、Q 弹回馈、水波纹与液体流动，黑底字符始终清晰。',
+    ': system-level live blur plus self-drawn Gaussian blur for every device; dark glass cards with adjustable blur/opacity sliders, fully de-blued with stronger text contrast, edge refraction and dispersion, springy feedback, water ripples and liquid flow — black-on-glass text stays crisp.',
+    '：OS レベルのリアルタイムブラーに加え、全端末対応の自前ガウスブラー。ダークガラスカードはブラー/不透明度をスライダーで調整、全面脱青で文字コントラスト強化、縁の屈折と色分散、弾むフィードバック、ウォーターリップルと液体の流れ。黒背景の文字は常に鮮明。',
+    ': 시스템 수준 실시간 블러에 모든 기기용 자체 가우스 블러까지. 다크 글라스 카드는 블러/투명도 슬라이더로 조절, 완전 탈청색으로 글자 대비 강화, 가장자리 굴절과 색 분산, 통통 튀는 피드백, 물결과 액체 흐름. 검은 배경 글자는 항상 선명합니다.',
+    '：系統級實時模糊之外，全機型自繪高斯模糊兜底；深色玻璃卡片配可調模糊/透明度滑桿，全面去藍、增強文字對比度，邊緣折射同色散、Q 彈回饋、水波紋同液體流動，黑底字符一路清晰。');
+  add('SSH 连得上，也输得进', 'SSH that connects — and types', 'SSH、つながるだけじゃなく打てる', 'SSH, 연결도 되고 입력도 되는', 'SSH 連到，亦打入到');
+  add('：修掉「连上却打不了字」的线程死锁；主机密钥指纹校验、密钥生成/导入/管理（Keystore 加密）、断线自动重连、多密钥依次尝试，SFTP 传输带进度、可取消、同名冲突可替换或跳过。',
+    ': fixes the "connected but can\'t type" thread deadlock; host-key fingerprint verification, key generation/import/management (Keystore-encrypted), auto-reconnect, multiple keys tried in order, and SFTP transfers with progress, cancel, and replace-or-skip on name conflicts.',
+    '：「接続したが入力できない」スレッドデッドロックを修正。ホスト鍵フィンガープリント検証、鍵生成・インポート・管理（Keystore 暗号化）、自動再接続、複数鍵の順次試行、SFTP 転送は進捗表示・キャンセル・同名衝突の置換/スキップに対応。',
+    ': "연결됐는데 입력이 안 되는" 스레드 교착을 수정; 호스트 키 지문 검증, 키 생성/가져오기/관리(Keystore 암호화), 자동 재연결, 여러 키 순차 시도, SFTP 전송은 진행률·취소·이름 충돌 시 교체/건너뛰기 지원.',
+    '：修好「連到但打唔到字」嘅執行緒死結；主機金鑰指紋校驗、金鑰生成/匯入/管理（Keystore 加密）、斷線自動重連、多金鑰依次試，SFTP 傳輸有進度、可取消、同名衝突可替換或跳過。');
 
   add('272 个工具', '272 tools', '272 ツール', '272개 도구', '272 件工具');
   add('58 个 Agent 工具', '58 Agent tools', '58 の Agent ツール', '58개 Agent 도구', '58 個 Agent 工具');
