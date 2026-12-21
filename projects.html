@@ -8,19 +8,19 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5b2c123e2a">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>其他作品 · cowmc</title>
-<meta name="description" content="cowmc 的其他作品：闭源付费工具 Pentest Bundle（AI 渗透测试工作流，¥120）、开源的 NetHunter Terminal Glass（v2026.7.9 液态玻璃 Kali 终端，58 件工具的 Agent 与自动更新，双 APK 下载）、MT7921U NetHunter WiFi 模块（KernelSU 开机加载 22 个 USB WiFi 驱动与固件，v2.0 zip 下载）与 Kali 树莓派 Boot 修复；主业是 cowmc AI 聚合中转。">
+<meta name="description" content="cowmc 的其他作品：闭源付费工具 Pentest Bundle（AI 渗透测试工作流，¥120）、开源的 NetHunter Terminal Glass（v2026.7.9 液态玻璃 Kali 终端，58 件工具的 Agent 与自动更新，双 APK 下载）、MT7921U NetHunter WiFi 模块（KernelSU 开机加载 22 个 USB WiFi 驱动与固件，v2.1 zip 下载 · 自动切 SELinux 宽容）与 Kali 树莓派 Boot 修复；主业是 cowmc AI 聚合中转。">
 <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10141c" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://www.cowmc.net/projects">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="cowmc">
 <meta property="og:title" content="其他作品 · cowmc">
-<meta property="og:description" content="cowmc 的其他作品：闭源付费工具 Pentest Bundle（AI 渗透测试工作流，¥120）、开源的 NetHunter Terminal Glass（v2026.7.9 液态玻璃 Kali 终端，58 件工具的 Agent 与自动更新，双 APK 下载）、MT7921U NetHunter WiFi 模块（KernelSU 开机加载 22 个 USB WiFi 驱动与固件，v2.0 zip 下载）与 Kali 树莓派 Boot 修复；主业是 cowmc AI 聚合中转。">
+<meta property="og:description" content="cowmc 的其他作品：闭源付费工具 Pentest Bundle（AI 渗透测试工作流，¥120）、开源的 NetHunter Terminal Glass（v2026.7.9 液态玻璃 Kali 终端，58 件工具的 Agent 与自动更新，双 APK 下载）、MT7921U NetHunter WiFi 模块（KernelSU 开机加载 22 个 USB WiFi 驱动与固件，v2.1 zip 下载 · 自动切 SELinux 宽容）与 Kali 树莓派 Boot 修复；主业是 cowmc AI 聚合中转。">
 <meta property="og:url" content="https://www.cowmc.net/projects">
 <meta property="og:image" content="https://www.cowmc.net/assets/img/preview-models.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="其他作品 · cowmc">
-<meta name="twitter:description" content="cowmc 的其他作品：闭源付费工具 Pentest Bundle（AI 渗透测试工作流，¥120）、开源的 NetHunter Terminal Glass（v2026.7.9 液态玻璃 Kali 终端，58 件工具的 Agent 与自动更新，双 APK 下载）、MT7921U NetHunter WiFi 模块（KernelSU 开机加载 22 个 USB WiFi 驱动与固件，v2.0 zip 下载）与 Kali 树莓派 Boot 修复；主业是 cowmc AI 聚合中转。">
+<meta name="twitter:description" content="cowmc 的其他作品：闭源付费工具 Pentest Bundle（AI 渗透测试工作流，¥120）、开源的 NetHunter Terminal Glass（v2026.7.9 液态玻璃 Kali 终端，58 件工具的 Agent 与自动更新，双 APK 下载）、MT7921U NetHunter WiFi 模块（KernelSU 开机加载 22 个 USB WiFi 驱动与固件，v2.1 zip 下载 · 自动切 SELinux 宽容）与 Kali 树莓派 Boot 修复；主业是 cowmc AI 聚合中转。">
 <meta name="twitter:image" content="https://www.cowmc.net/assets/img/preview-models.png">
 
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/geist-sans-latin.woff2">
@@ -519,47 +519,53 @@ export ANTHROPIC_MODEL="deepseek-v4-flash"</code></pre>
       <div>
         <div class="card-head" style="justify-content:flex-start">
           <span class="tag tag-green">KernelSU / SukiSU 模块</span>
-          <span class="tag tag-blue">v2.0 · versionCode 200</span>
+          <span class="tag tag-blue">v2.1 · versionCode 201</span>
           <span class="tag">Android 15 · GKI 6.6.92</span>
         </div>
         <h3>开机即加载，插卡即 UP</h3>
-        <p class="p-sub">开机自动加载 22 个 USB WiFi 驱动 <code>.ko</code>，把固件挂到内核读得到的路径，最后只把「本模块驱动所拥有的」网卡接口 <code>ip link set up</code>——内置高通 wlan0 / wlan1 一根手指都不碰。后台每 5 秒巡一次，开机后才插进来的网卡也能被发现、被点亮。</p>
+        <p class="p-sub">开机自动加载 22 个 USB WiFi 驱动 <code>.ko</code>，把固件挂到内核读得到的路径，最后只把「本模块驱动所拥有的」网卡接口 <code>ip link set up</code>——内置高通 wlan0 / wlan1 一根手指都不碰。SELinux 自动切宽容，后台每 3 秒复查一次；开机后才插进来的网卡、被卸掉的驱动、被改掉的固件路径，都能自己补回来。</p>
         <ul class="p-list">
           <li><strong>22 个驱动 · 一票芯片</strong>：MT7921AU / MT7922、MT7601U、AR9271 / AR7010、RT2870 / RT3070 / RT73 / RT2500、RTL8187、RTL8188EU / 8192CU / 8192EU / 8723BU……一条 USB 网卡，认得的就是它。</li>
           <li><strong>CRC 按真内核回填</strong>：vermagic 对准 <code>6.6.92-android15-8-g3637f4904cf5-ab13944661-4k</code>（KASAN_HW_TAGS + NL80211_TESTMODE），审计 bad=0、不依赖 GKI 受保护符号，直接 <code>insmod</code>。</li>
-          <li><strong>固件一并带上</strong>：MediaTek / ath9k_htc / rtlwifi 全套与 regulatory.db；<code>firmware_class.path</code> 开机设好，<code>request_firmware</code> 不抓瞎。</li>
-          <li><strong>只动自己人</strong>：按驱动归属识别接口，不改内置 WiFi、不做 MAC 欺骗、不碰连接配置。</li>
-          <li><strong>可验可卸</strong>：<code>load.log</code> 记下加载过程；<code>-2</code> 是固件路径、<code>-13</code> 是 SELinux、版本不符是内核不对，各有说法。卸载脚本清掉临时固件与日志。</li>
+          <li><strong>SELinux 自己料理</strong>：开机与手动执行时自动 <code>setenforce 0</code>，后台每 3 秒复查，被别的程序改回 enforcing 也会切回宽容——不用再手动设置，固件不再吃 <code>-13</code>。</li>
+          <li><strong>固件一并带上</strong>：MediaTek / ath9k_htc / rtlwifi 全套与 regulatory.db；<code>firmware_class.path</code> 开机设好，被改掉会重新确认，<code>request_firmware</code> 不抓瞎。</li>
+          <li><strong>只动自己人</strong>：驱动 sysfs 与 USB 接口两条路径识别网卡，用 <code>IFF_UP</code> 判定是否需要 UP，未连 AP 不刷日志；不改内置 WiFi、不做 MAC 欺骗、不碰连接配置。</li>
+          <li><strong>可验可卸</strong>：<code>load.log</code> 记下加载过程，只留最近 200 行不无限涨；<code>-2</code> 是固件路径、<code>-13</code> 是 SELinux、版本不符是内核不对，各有说法。卸载脚本清掉临时固件与日志。</li>
         </ul>
         <div class="chips">
           <span class="chip">22 个 .ko</span>
           <span class="chip">MT7921AU</span>
           <span class="chip">KernelSU</span>
           <span class="chip">SukiSU Nova</span>
-          <span class="chip">Android 15</span>
+          <span class="chip">自动切宽容</span>
           <span class="chip">红魔 NX789J</span>
         </div>
       </div>
 
       <aside class="price-box">
         <span class="pb-label">模块 zip · 免费下载</span>
-        <div class="price"><span class="num" style="font-size:22px">v2.0</span><span class="unit">versionCode 200</span></div>
+        <div class="price"><span class="num" style="font-size:22px">v2.1</span><span class="unit">versionCode 201</span></div>
         <div class="pb-rows">
           <div><span>内核</span><b>6.6.92 · GKI</b></div>
           <div><span>root 方案</span><b>KernelSU / SukiSU</b></div>
-          <div><span>SELinux</span><b>需 permissive</b></div>
+          <div><span>SELinux</span><b>自动切宽容</b></div>
+          <div><span>后台自检</span><b>每 3 秒</b></div>
           <div><span>已验证机型</span><b>红魔 NX789J</b></div>
-          <div><span>实测</span><b>固件可 scan</b></div>
         </div>
-        <a class="btn" href="/downloads/mt7921u-nethunter-module-v2.zip" download>下载模块 zip · 16 MB</a>
+        <a class="btn" href="/downloads/mt7921u-nethunter-module-v2.1.zip" download>下载模块 zip · 16 MB</a>
         <p class="note" style="margin:0;font-size:12px">内核版本必须完全一致，换内核 / 换 KMI 不通用。刷入前先确认 uname -r。</p>
       </aside>
     </div>
     <div class="spec-grid">
       <div class="spec"><span class="n">22</span><span class="l">驱动模块</span></div>
-      <div class="spec"><span class="n">5s</span><span class="l">插卡巡检</span></div>
+      <div class="spec"><span class="n">3s</span><span class="l">后台自检</span></div>
       <div class="spec"><span class="n">0</span><span class="l">受保护符号依赖</span></div>
       <div class="spec"><span class="n">1</span><span class="l">实测机型</span></div>
+    </div>
+
+    <div class="callout ok" style="margin-top:22px">
+      <span class="ci">2.1</span>
+      <div><strong>这一版新在哪：</strong>开机与手动执行自动 <code>setenforce 0</code>，后台每 3 秒复查并切回；自动 UP 改用双路径识别 + <code>IFF_UP</code> 判定，未连 AP 不刷日志；被卸掉的驱动会重新 <code>insmod</code>、<code>fw_path</code> 会重新确认；<code>load.log</code> 只留最近 200 行。</div>
     </div>
 
     <div class="steps" style="margin-top:26px">
@@ -574,11 +580,12 @@ export ANTHROPIC_MODEL="deepseek-v4-flash"</code></pre>
         <span class="step-num">2</span>
         <div class="step-body">
           <h4>验证</h4>
-          <p>插上 MT7921AU（0e8d:7961），新接口出现即自动 UP。查加载数与固件路径：</p>
+          <p>插上 MT7921AU（0e8d:7961），新接口出现即自动 UP。查加载数、固件路径与 SELinux 状态（应为 0）：</p>
           <div class="code-block">
-            <div class="code-head"><span>sh</span><button class="copy" type="button" data-copy="grep -cE '^(ath |ath9k_|rt2x00|rt2[58]00|rt73usb|mt76|mt79|mt7601u|rtl8187|rtl8xxxu|crc_itu_t|eeprom_93cx6)' /proc/modules&#10;cat /sys/module/firmware_class/parameters/path&#10;cat /data/adb/modules/mt7921u-netHunter/load.log">复制</button></div>
+            <div class="code-head"><span>sh</span><button class="copy" type="button" data-copy="grep -cE '^(ath |ath9k_|rt2x00|rt2[58]00|rt73usb|mt76|mt79|mt7601u|rtl8187|rtl8xxxu|crc_itu_t|eeprom_93cx6)' /proc/modules&#10;cat /sys/module/firmware_class/parameters/path&#10;cat /sys/fs/selinux/enforce&#10;cat /data/adb/modules/mt7921u-netHunter/load.log">复制</button></div>
             <pre><code>grep -cE '^(ath |ath9k_|rt2x00|rt2[58]00|rt73usb|mt76|mt79|mt7601u|rtl8187|rtl8xxxu|crc_itu_t|eeprom_93cx6)' /proc/modules
 cat /sys/module/firmware_class/parameters/path
+cat /sys/fs/selinux/enforce
 cat /data/adb/modules/mt7921u-netHunter/load.log</code></pre>
           </div>
         </div>
@@ -587,7 +594,7 @@ cat /data/adb/modules/mt7921u-netHunter/load.log</code></pre>
         <span class="step-num">3</span>
         <div class="step-body">
           <h4>边界</h4>
-          <p>需要 permissive 的 SELinux（enforcing 下固件会报 <code>-13</code>）。旧版 <code>mt76compat.kpm</code> 是采集 CRC 的诊断工具，会强制所有模块加载失败——刷本模块前先重启，别加载它。</p>
+          <p>v2.1 会自动把 SELinux 切到宽容并每 3 秒复查，不用再手动 <code>setenforce</code>。旧版 <code>mt76compat.kpm</code> 是采集 CRC 的诊断工具，会强制所有模块加载失败——刷本模块前先重启，别加载它。</p>
         </div>
       </div>
     </div>
@@ -619,15 +626,15 @@ cat /data/adb/modules/mt7921u-netHunter/load.log</code></pre>
       <div class="repo-top">
         <span class="lang-dot" style="background:oklch(0.62 0.12 180)"></span>
         <span class="repo-name">mt7921u-netHunter</span>
-        <span class="tag tag-green">v2.0</span>
+        <span class="tag tag-green">v2.1</span>
       </div>
-      <p>给红魔 NX789J 写的 KernelSU 模块：开机加载 22 个 USB WiFi 驱动与固件，只把本模块的网卡接口 UP，内置 WiFi 不碰。按真内核 CRC 回填，zip 见上方新作。</p>
+      <p>给红魔 NX789J 写的 KernelSU 模块：开机加载 22 个 USB WiFi 驱动与固件，自动切 SELinux 宽容，只把本模块的网卡接口 UP，内置 WiFi 不碰。按真内核 CRC 回填，zip 见上方新作。</p>
       <div class="repo-meta">
         <span>Shell / 内核模块</span>
         <span>2026-12 更新</span>
         <span>含 zip</span>
       </div>
-      <a class="go" href="/downloads/mt7921u-nethunter-module-v2.zip" download>下载模块 zip →</a>
+      <a class="go" href="/downloads/mt7921u-nethunter-module-v2.1.zip" download>下载模块 zip →</a>
     </div>
 
     <div class="card repo-card">
@@ -697,7 +704,7 @@ cat /data/adb/modules/mt7921u-netHunter/load.log</code></pre>
 </footer>
 
 <script>window.__cowmcApiBase='https://www.cowmc.net';</script>
-<script>window.__cowmcStatSnapshot={"balance":100000000,"models":599,"providers":45,"routes":599,"updatedAt":"2026-12-21 12:52 · GitHub Pages 镜像采集","source":"本地快照"};</script>
+<script>window.__cowmcStatSnapshot={"balance":100000000,"models":599,"providers":45,"routes":599,"updatedAt":"2026-12-21 13:16 · GitHub Pages 镜像采集","source":"本地快照"};</script>
 <script src="/assets/app.8814b2460a.js" integrity="sha384-Y75rTLILW+917+FPdNpXGSrf2TB73IEH5Bo79aG4g2BVgo3rS6gowb2hgXxdObfh"></script>
 </body>
 </html>
