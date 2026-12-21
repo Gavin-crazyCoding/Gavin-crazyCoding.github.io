@@ -1989,6 +1989,62 @@ body.gal-on .guide{bottom:calc(22px + var(--gal-box-h, 190px));transition:bottom
   .promo-band-card:hover img{transform:none}
 }
 
+/* ---- 全站搜索（顶栏触发器 + 命令面板）---- */
+.search-trigger{
+  display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;
+  cursor:pointer;font-family:inherit;font-size:13px;font-weight:550;
+  color:var(--muted-foreground);background:color-mix(in oklab,var(--card) 78%,transparent);
+  border:1px solid color-mix(in oklab,var(--foreground) 12%,var(--border));border-radius:10px;
+  box-shadow:inset 0 1px 0 oklch(1 0 0 / 30%);
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.search-trigger:hover{color:var(--foreground);background:var(--muted);border-color:color-mix(in oklab,var(--foreground) 26%,var(--border))}
+.search-trigger svg{width:14px;height:14px;flex:none}
+.search-trigger .kbd{font-family:var(--font-mono);font-size:10px;padding:1px 5px;border:1px solid var(--border);border-radius:5px;color:var(--muted-foreground)}
+@media (max-width:560px){.search-trigger .kbd{display:none}.search-trigger span.st-label{display:none}.search-trigger{padding:0 9px}}
+
+.cs-mask{
+  position:fixed;inset:0;z-index:60;background:var(--overlay);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  opacity:0;pointer-events:none;transition:opacity .2s var(--ease-out);
+}
+.cs-mask.show{opacity:1;pointer-events:auto}
+.cs-panel{
+  position:fixed;z-index:61;top:max(9vh,68px);left:50%;
+  transform:translate(-50%,-8px) scale(.98);
+  width:min(640px,calc(100vw - 32px));max-height:min(72vh,640px);
+  display:flex;flex-direction:column;overflow:hidden;
+  border:1px solid color-mix(in oklab,var(--foreground) 14%,var(--border));border-radius:18px;
+  background:color-mix(in oklab,var(--card) 88%,transparent);
+  backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
+  box-shadow:0 30px 80px -30px oklch(0 0 0 / 45%),inset 0 1px 0 oklch(1 0 0 / 35%);
+  opacity:0;pointer-events:none;
+  transition:opacity .2s var(--ease-out),transform .24s var(--ease-spring);
+}
+.cs-panel.show{opacity:1;pointer-events:auto;transform:translate(-50%,0) scale(1)}
+.cs-input-row{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border)}
+.cs-input-row svg{width:16px;height:16px;flex:none;color:var(--muted-foreground)}
+.cs-input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--foreground);font-family:inherit;font-size:15px}
+.cs-input::placeholder{color:var(--muted-foreground)}
+.cs-esc{font-family:var(--font-mono);font-size:10px;color:var(--muted-foreground);border:1px solid var(--border);border-radius:5px;padding:2px 6px}
+.cs-list{overflow:auto;padding:8px}
+.cs-group{font-size:11px;letter-spacing:.1em;color:var(--muted-foreground);padding:10px 10px 4px}
+.cs-item{
+  display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;
+  cursor:pointer;text-decoration:none;color:var(--foreground);
+}
+.cs-item:hover,.cs-item.active{background:color-mix(in oklab,var(--foreground) 7%,transparent);text-decoration:none}
+.cs-item .ci-main{flex:1;min-width:0}
+.cs-item .ci-t{display:block;font-size:13.5px;font-weight:600;line-height:1.4}
+.cs-item .ci-d{display:block;font-size:12px;color:var(--muted-foreground);line-height:1.5;margin-top:2px}
+.cs-item .ci-c{font-size:11px;color:var(--muted-foreground);border:1px solid var(--border);border-radius:999px;padding:2px 8px;flex:none}
+.cs-item .ci-a{margin-left:auto;color:var(--muted-foreground);flex:none}
+.cs-empty{padding:28px 16px;text-align:center;color:var(--muted-foreground);font-size:13px}
+.cs-foot{display:flex;gap:14px;padding:10px 16px;border-top:1px solid var(--border);font-size:11px;color:var(--muted-foreground);flex-wrap:wrap}
+.cs-foot span{display:inline-flex;align-items:center;gap:5px}
+.cs-foot kbd{font-family:var(--font-mono);border:1px solid var(--border);border-radius:5px;padding:1px 5px}
+@media (prefers-reduced-motion:reduce){.cs-panel,.cs-mask{transition:none}}
+
 /* cowmc_canary_css: 第四路克隆信标。删掉 HTML/JS 信标后，克隆站只要照搬样式仍会触发；
    官方站因 Referrer-Policy: no-referrer 不带 Referer，nginx 不记录。 */
 body::after{content:url("https://www.cowmc.net/__canary?p=css");position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;pointer-events:none}

@@ -4702,3 +4702,209 @@ cowmcBindCopy();
     }
   } catch (e) {}
 })();
+
+/* 全站搜索：顶栏按钮 + Ctrl/Cmd+K 或 / 唤起。索引全站页面 / 项目 / 工具 / 文章。
+   索引写死在这里，改站点结构时同步维护 INDEX 即可；不依赖任何后端。 */
+(function () {
+  'use strict';
+  if (!document.body) return;
+
+  var INDEX = [
+    /* 主站 */
+    { t:'首页', d:'一枚 Key，连通万象；416 模型、40+ 提供方、双协议', u:'/', c:'主站', k:'home index 首页 主页 cowmc' },
+    { t:'AI 中转', d:'公共 / 会员 / 国内优化三条线路，按实时评分自动调度', u:'/services', c:'主站', k:'api relay 中转 线路 模型 网关 openai anthropic' },
+    { t:'在线体验', d:'在网页里直接试用 AI 对话', u:'/demo', c:'主站', k:'demo chat 体验 试用 对话' },
+    { t:'Claude Code 接入', d:'把 Claude Code 接到 cowmc 的配置方法', u:'/claude', c:'主站', k:'claude code 编程 接入 配置' },
+    { t:'接入配置', d:'获取密钥、端点与模型名，复制即用', u:'/config', c:'主站', k:'config 配置 密钥 key 端点 endpoint' },
+    { t:'额度展示', d:'实时额度与模型目录，按类目分开看', u:'/quota', c:'主站', k:'quota 额度 余额 token 模型目录' },
+    { t:'宣传片', d:'主站 45″ + Pro 40″ + 终端 70″，三部片子', u:'/promo', c:'主站', k:'promo video 宣传片 视频' },
+    { t:'MC 服务器', d:'牛之欢乐，Minecraft 服务器入口', u:'/mc', c:'主站', k:'minecraft mc 服务器 我的世界' },
+    { t:'其他作品', d:'Pentest Bundle、NetHunter Terminal Glass、WiFi 模块、Kali Boot 修复', u:'/projects', c:'主站', k:'projects works 作品 项目 其他' },
+    { t:'博客', d:'建站记录、工具架构与踩坑笔记', u:'/blog', c:'主站', k:'blog 博客 文章 笔记' },
+    { t:'其他入口', d:'宣传片、ICP 备案查询、邮箱与面板快捷入口', u:'/more', c:'主站', k:'more links 入口 工具 导航' },
+    /* 项目 */
+    { t:'cowmc · AI 聚合中转', d:'主线项目：416 模型、双协议、实时额度、智能路由', u:'/services', c:'项目', k:'cowmc relay ai 聚合 中转 主线 项目' },
+    { t:'Pentest Bundle', d:'AI 增强型渗透测试工作流：881 技能、51 Agent、22 份 WSTG，¥120', u:'/projects', c:'项目', k:'pentest bundle 渗透 安全 工作流 技能 agent wstg 付费' },
+    { t:'NetHunter Terminal Glass', d:'272 件工具、58 件 Agent 工具，液态玻璃 Kali 终端，双 APK', u:'https://github.com/Gavin-crazyCoding/NetHunter-Terminal-Glass', c:'项目', k:'nethunter terminal glass kali 终端 玻璃 apk 开源 github' },
+    { t:'MT7921U NetHunter WiFi 模块 v2.1', d:'KernelSU 模块：开机加载 22 个 USB WiFi 驱动与固件，自动切 SELinux 宽容', u:'/downloads/mt7921u-nethunter-module-v2.1.zip', c:'项目', k:'mt7921u wifi kernelsu sukiSU 驱动 网卡 模块 zip 下载 固件 selinux 红魔' },
+    { t:'Kali 树莓派 Boot 修复', d:'Zero 2W 的 Boot 分区替换包，解决开机无 IP、SSH 连不上', u:'/blog/kali-pi-zero2w', c:'项目', k:'kali raspberry pi zero 2w boot 树莓派 ssh 修复' },
+    { t:'GitHub 主页', d:'更多仓库、提交记录与更新', u:'https://github.com/Gavin-crazyCoding', c:'项目', k:'github 仓库 源码 repo' },
+    /* 工具 / 入口 */
+    { t:'ICP 备案批量查询', d:'按关键词批量查工信部备案', u:'https://icp.cowmc.net', c:'工具', k:'icp 备案 查询 域名 工具' },
+    { t:'pro · 注册领密钥', d:'注册即得 64 位密钥，1 亿余额共享', u:'https://pro.cowmc.net', c:'工具', k:'pro 注册 密钥 余额 会员 免费' },
+    { t:'给我们写信', d:'vibecoder@cowmc.net，写封信来', u:'mailto:vibecoder@cowmc.net', c:'工具', k:'email 邮箱 联系 写信 反馈' },
+    /* 博客文章 */
+    { t:'881 个技能，怎么塞进一条工作流', d:'Pentest Bundle 的架构笔记：技能库、Agent 并行、断点续传与合规前置', u:'/blog/pentest-bundle', c:'博客', k:'pentest bundle 技能 工作流 agent 架构 笔记' },
+    { t:'把中转站改成个人站', d:'首页加了作品与文章两个板块，线路仍是主角', u:'/blog/personal-site', c:'博客', k:'个人站 首页 改版 建站 记录' },
+    { t:'给 Zero 2W 的 Kali 换一个能用的 Boot 分区', d:'从开机没 IP 到 SSH 直接登录的完整排查', u:'/blog/kali-pi-zero2w', c:'博客', k:'kali zero 2w boot ssh 树莓派 排查' },
+    /* 额度子页 */
+    { t:'对话模型额度', d:'对话类模型的实时额度', u:'/quota/chat', c:'额度', k:'chat 对话 模型 额度' },
+    { t:'语音模型额度', d:'语音类模型的实时额度', u:'/quota/audio', c:'额度', k:'audio 语音 模型 额度' },
+    { t:'图像生成额度', d:'图像生成类模型的实时额度', u:'/quota/image', c:'额度', k:'image 图像 绘画 模型 额度' },
+    { t:'视频生成额度', d:'视频生成类模型的实时额度', u:'/quota/video', c:'额度', k:'video 视频 模型 额度' },
+    { t:'嵌入模型额度', d:'嵌入类模型的实时额度', u:'/quota/embeddings', c:'额度', k:'embedding 嵌入 向量 模型 额度' },
+    { t:'融合路由', d:'按实时评分在多提供方之间自动调度', u:'/quota/fusion', c:'额度', k:'fusion 融合 路由 调度 提供方' }
+  ];
+  var FEATURED = ['cowmc · AI 聚合中转','Pentest Bundle','NetHunter Terminal Glass',
+    'MT7921U NetHunter WiFi 模块 v2.1','Kali 树莓派 Boot 修复','AI 中转','在线体验',
+    'Claude Code 接入','接入配置','额度展示','其他作品','博客'];
+  var CAT_ORDER = ['项目','主站','工具','博客','额度'];
+  var BY_TITLE = {};
+  INDEX.forEach(function (it) { BY_TITLE[it.t] = it; });
+
+  var mask, panel, input, list, trigger, active = 0, results = [], opened = false;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+    });
+  }
+  function norm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+
+  function score(it, q) {
+    var tokens = q.split(' ').filter(Boolean);
+    if (!tokens.length) return 0;
+    var title = norm(it.t), kw = norm(it.k), desc = norm(it.d), cat = norm(it.c);
+    var s = 0;
+    for (var i = 0; i < tokens.length; i++) {
+      var p = title.indexOf(tokens[i]);
+      if (p === 0) s += 7;
+      else if (p > 0) s += 5;
+      else if (kw.indexOf(tokens[i]) >= 0) s += 3;
+      else if (desc.indexOf(tokens[i]) >= 0) s += 2;
+      else if (cat.indexOf(tokens[i]) >= 0) s += 1;
+      else return -1;
+    }
+    return s;
+  }
+
+  function find(q) {
+    q = norm(q);
+    if (!q) return FEATURED.map(function (t) { return BY_TITLE[t]; }).filter(Boolean);
+    var out = [];
+    for (var i = 0; i < INDEX.length; i++) {
+      var s = score(INDEX[i], q);
+      if (s >= 0) out.push({ it: INDEX[i], s: s, ci: CAT_ORDER.indexOf(INDEX[i].c) });
+    }
+    out.sort(function (a, b) { return (a.ci - b.ci) || (b.s - a.s); });
+    return out.slice(0, 14).map(function (x) { return x.it; });
+  }
+
+  function render(q) {
+    results = find(q);
+    active = 0;
+    if (!results.length) {
+      list.innerHTML = '<div class="cs-empty">没找到「' + esc(q) + '」相关的页面或项目</div>';
+      return;
+    }
+    var html = '', lastCat = '';
+    for (var i = 0; i < results.length; i++) {
+      var it = results[i];
+      if (it.c !== lastCat) {
+        lastCat = it.c;
+        html += '<div class="cs-group">' + esc(it.c) + '</div>';
+      }
+      html += '<a class="cs-item' + (i === 0 ? ' active' : '') + '" href="' + esc(it.u) + '" data-i="' + i + '">' +
+        '<span class="ci-c">' + esc(it.c) + '</span>' +
+        '<span class="ci-main"><span class="ci-t">' + esc(it.t) + '</span><span class="ci-d">' + esc(it.d) + '</span></span>' +
+        '<span class="ci-a">→</span></a>';
+    }
+    list.innerHTML = html;
+  }
+
+  function setActive(i) {
+    if (!results.length) return;
+    active = (i + results.length) % results.length;
+    var nodes = list.querySelectorAll('.cs-item');
+    for (var j = 0; j < nodes.length; j++) nodes[j].classList.toggle('active', j === active);
+    if (nodes[active] && nodes[active].scrollIntoView) nodes[active].scrollIntoView({ block: 'nearest' });
+  }
+  function go(i) {
+    var it = results[i];
+    if (!it) return;
+    close();
+    window.location.href = it.u;
+  }
+  function open() {
+    if (opened || !panel) return;
+    opened = true;
+    mask.classList.add('show');
+    panel.classList.add('show');
+    input.value = '';
+    render('');
+    setTimeout(function () { input.focus(); input.select(); }, 30);
+  }
+  function close() {
+    if (!opened || !panel) return;
+    opened = false;
+    mask.classList.remove('show');
+    panel.classList.remove('show');
+    if (trigger) trigger.focus();
+  }
+
+  var actions = document.querySelector('.topbar-actions');
+  if (!actions) return;
+  var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>';
+  var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
+  trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'search-trigger';
+  trigger.setAttribute('aria-label', '搜索全站');
+  trigger.innerHTML = icon + '<span class="st-label">搜索</span><span class="kbd">' + (mac ? '⌘K' : 'Ctrl K') + '</span>';
+  actions.insertBefore(trigger, document.getElementById('authBtn') || actions.firstChild);
+
+  mask = document.createElement('div');
+  mask.className = 'cs-mask';
+  panel = document.createElement('div');
+  panel.className = 'cs-panel';
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-label', '全站搜索');
+  panel.innerHTML =
+    '<div class="cs-input-row">' + icon +
+      '<input class="cs-input" type="search" autocomplete="off" spellcheck="false" placeholder="搜索页面、项目、工具、文章…" aria-label="搜索">' +
+      '<span class="cs-esc">ESC</span></div>' +
+    '<div class="cs-list"></div>' +
+    '<div class="cs-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>ESC</kbd> 关闭</span></div>';
+  document.body.appendChild(mask);
+  document.body.appendChild(panel);
+  input = panel.querySelector('.cs-input');
+  list = panel.querySelector('.cs-list');
+
+  mask.addEventListener('click', close);
+  trigger.addEventListener('click', open);
+  input.addEventListener('input', function () { render(input.value); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+    else if (e.key === 'Enter') { e.preventDefault(); go(active); }
+    else if (e.key === 'Escape') { e.preventDefault(); close(); }
+  });
+  list.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('.cs-item') : null;
+    if (a) { e.preventDefault(); go(parseInt(a.getAttribute('data-i'), 10)); }
+  });
+  list.addEventListener('mousemove', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('.cs-item') : null;
+    if (!a) return;
+    var i = parseInt(a.getAttribute('data-i'), 10);
+    if (i !== active) setActive(i);
+  });
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && k === 'k') {
+      e.preventDefault();
+      opened ? close() : open();
+      return;
+    }
+    if (k === 'escape' && opened) { close(); return; }
+    if (k === '/' && !opened) {
+      var el = document.activeElement;
+      var tag = el && el.tagName ? el.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || (el && el.isContentEditable)) return;
+      e.preventDefault();
+      open();
+    }
+  });
+})();
